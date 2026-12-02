@@ -1,0 +1,1389 @@
+{
+  "october": {
+    "summary": {
+      "answered": 40,
+      "total": 40,
+      "retrieval_hit_at_5": 38,
+      "page_hit_at_5": 31,
+      "cited_evidence_page": 30,
+      "citation_valid": 37,
+      "keyword_recall": 0.683,
+      "graded": 40,
+      "correct": 27,
+      "partial": 9,
+      "incorrect": 4,
+      "weighted_quality": 0.787
+    },
+    "per_question": {
+      "1": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": true,
+        "cited_evidence_page": true,
+        "citation_valid": true,
+        "citation_count": 1,
+        "invalid_citations": [],
+        "keyword_recall": 1.0,
+        "matched_keywords": [
+          "BART-large",
+          "generator",
+          "parametric memory",
+          "parameters"
+        ],
+        "seconds": null
+      },
+      "2": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": true,
+        "cited_evidence_page": true,
+        "citation_valid": true,
+        "citation_count": 2,
+        "invalid_citations": [],
+        "keyword_recall": 0.429,
+        "matched_keywords": [
+          "training",
+          "retriever",
+          "generator"
+        ],
+        "seconds": null
+      },
+      "3": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": true,
+        "cited_evidence_page": true,
+        "citation_valid": true,
+        "citation_count": 1,
+        "invalid_citations": [],
+        "keyword_recall": 0.714,
+        "matched_keywords": [
+          "state-of-the-art",
+          "knowledge-intensive",
+          "factual",
+          "diverse",
+          "specific"
+        ],
+        "seconds": null
+      },
+      "4": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": true,
+        "cited_evidence_page": true,
+        "citation_valid": true,
+        "citation_count": 2,
+        "invalid_citations": [],
+        "keyword_recall": 0.429,
+        "matched_keywords": [
+          "RAG-Sequence",
+          "RAG-Token",
+          "retrieved documents"
+        ],
+        "seconds": null
+      },
+      "5": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": true,
+        "cited_evidence_page": true,
+        "citation_valid": true,
+        "citation_count": 1,
+        "invalid_citations": [],
+        "keyword_recall": 0.75,
+        "matched_keywords": [
+          "Naive RAG",
+          "Advanced RAG",
+          "Modular RAG"
+        ],
+        "seconds": null
+      },
+      "6": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": true,
+        "cited_evidence_page": true,
+        "citation_valid": true,
+        "citation_count": 1,
+        "invalid_citations": [],
+        "keyword_recall": 0.8,
+        "matched_keywords": [
+          "Naive RAG",
+          "indexing",
+          "retrieval",
+          "generation"
+        ],
+        "seconds": null
+      },
+      "7": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": true,
+        "cited_evidence_page": true,
+        "citation_valid": true,
+        "citation_count": 2,
+        "invalid_citations": [],
+        "keyword_recall": 0.833,
+        "matched_keywords": [
+          "retrieval challenges",
+          "generation difficulties",
+          "augmentation hurdles",
+          "hallucination",
+          "redundancy"
+        ],
+        "seconds": null
+      },
+      "8": {
+        "retrieval_hit_at_5": false,
+        "page_hit_at_5": false,
+        "cited_evidence_page": false,
+        "citation_valid": false,
+        "citation_count": 0,
+        "invalid_citations": [],
+        "keyword_recall": 0.4,
+        "matched_keywords": [
+          "hallucination",
+          "Large Language Models"
+        ],
+        "seconds": null
+      },
+      "9": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": false,
+        "cited_evidence_page": false,
+        "citation_valid": true,
+        "citation_count": 1,
+        "invalid_citations": [],
+        "keyword_recall": 0.5,
+        "matched_keywords": [
+          "Self-RAG",
+          "7B"
+        ],
+        "seconds": null
+      },
+      "10": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": true,
+        "cited_evidence_page": true,
+        "citation_valid": true,
+        "citation_count": 1,
+        "invalid_citations": [],
+        "keyword_recall": 0.6,
+        "matched_keywords": [
+          "Self-RAG",
+          "retrieval token",
+          "critique token"
+        ],
+        "seconds": null
+      },
+      "11": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": true,
+        "cited_evidence_page": true,
+        "citation_valid": true,
+        "citation_count": 2,
+        "invalid_citations": [],
+        "keyword_recall": 0.833,
+        "matched_keywords": [
+          "Self-RAG",
+          "factuality",
+          "citation accuracy",
+          "LLMs",
+          "RAG"
+        ],
+        "seconds": null
+      },
+      "12": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": true,
+        "cited_evidence_page": true,
+        "citation_valid": true,
+        "citation_count": 5,
+        "invalid_citations": [],
+        "keyword_recall": 0.6,
+        "matched_keywords": [
+          "reflection tokens",
+          "Self-RAG",
+          "special tokens"
+        ],
+        "seconds": null
+      },
+      "13": {
+        "retrieval_hit_at_5": false,
+        "page_hit_at_5": false,
+        "cited_evidence_page": false,
+        "citation_valid": false,
+        "citation_count": 0,
+        "invalid_citations": [],
+        "keyword_recall": 0.667,
+        "matched_keywords": [
+          "RAG framework",
+          "mathematical formulation"
+        ],
+        "seconds": null
+      },
+      "14": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": false,
+        "cited_evidence_page": false,
+        "citation_valid": true,
+        "citation_count": 3,
+        "invalid_citations": [],
+        "keyword_recall": 0.5,
+        "matched_keywords": [
+          "retrieval evaluator",
+          "knowledge retrieval actions"
+        ],
+        "seconds": null
+      },
+      "15": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": true,
+        "cited_evidence_page": true,
+        "citation_valid": true,
+        "citation_count": 4,
+        "invalid_citations": [],
+        "keyword_recall": 0.6,
+        "matched_keywords": [
+          "performance",
+          "datasets",
+          "generalizability"
+        ],
+        "seconds": null
+      },
+      "16": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": true,
+        "cited_evidence_page": false,
+        "citation_valid": false,
+        "citation_count": 0,
+        "invalid_citations": [],
+        "keyword_recall": 0.25,
+        "matched_keywords": [
+          "decompose-then-recompose algorithm"
+        ],
+        "seconds": null
+      },
+      "17": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": false,
+        "cited_evidence_page": false,
+        "citation_valid": true,
+        "citation_count": 3,
+        "invalid_citations": [],
+        "keyword_recall": 0.75,
+        "matched_keywords": [
+          "in-context examples",
+          "ALFWorld",
+          "WebShop"
+        ],
+        "seconds": null
+      },
+      "18": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": true,
+        "cited_evidence_page": true,
+        "citation_valid": true,
+        "citation_count": 4,
+        "invalid_citations": [],
+        "keyword_recall": 0.8,
+        "matched_keywords": [
+          "interleaved",
+          "reasoning traces",
+          "actions",
+          "methodology"
+        ],
+        "seconds": null
+      },
+      "19": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": true,
+        "cited_evidence_page": true,
+        "citation_valid": true,
+        "citation_count": 5,
+        "invalid_citations": [],
+        "keyword_recall": 0.857,
+        "matched_keywords": [
+          "performance gains",
+          "interpretability",
+          "hallucination",
+          "HotpotQA",
+          "ALFWorld",
+          "WebShop"
+        ],
+        "seconds": null
+      },
+      "20": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": true,
+        "cited_evidence_page": true,
+        "citation_valid": true,
+        "citation_count": 2,
+        "invalid_citations": [],
+        "keyword_recall": 0.8,
+        "matched_keywords": [
+          "ReAct",
+          "reasoning",
+          "acting",
+          "language models"
+        ],
+        "seconds": null
+      },
+      "21": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": false,
+        "cited_evidence_page": false,
+        "citation_valid": true,
+        "citation_count": 1,
+        "invalid_citations": [],
+        "keyword_recall": 0.6,
+        "matched_keywords": [
+          "Transformer",
+          "sequence length",
+          "memory"
+        ],
+        "seconds": null
+      },
+      "22": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": true,
+        "cited_evidence_page": true,
+        "citation_valid": true,
+        "citation_count": 3,
+        "invalid_citations": [],
+        "keyword_recall": 0.6,
+        "matched_keywords": [
+          "multi-document question answering",
+          "input context length",
+          "position of relevant information"
+        ],
+        "seconds": null
+      },
+      "23": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": true,
+        "cited_evidence_page": true,
+        "citation_valid": true,
+        "citation_count": 3,
+        "invalid_citations": [],
+        "keyword_recall": 0.333,
+        "matched_keywords": [
+          "primacy bias",
+          "recency bias"
+        ],
+        "seconds": null
+      },
+      "24": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": true,
+        "cited_evidence_page": true,
+        "citation_valid": true,
+        "citation_count": 1,
+        "invalid_citations": [],
+        "keyword_recall": 0.833,
+        "matched_keywords": [
+          "primacy bias",
+          "recency bias",
+          "relevant information",
+          "input context",
+          "performance"
+        ],
+        "seconds": null
+      },
+      "25": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": true,
+        "cited_evidence_page": true,
+        "citation_valid": true,
+        "citation_count": 1,
+        "invalid_citations": [],
+        "keyword_recall": 0.8,
+        "matched_keywords": [
+          "faithfulness",
+          "score",
+          "formula",
+          "statements"
+        ],
+        "seconds": null
+      },
+      "26": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": true,
+        "cited_evidence_page": true,
+        "citation_valid": true,
+        "citation_count": 1,
+        "invalid_citations": [],
+        "keyword_recall": 0.667,
+        "matched_keywords": [
+          "faithfulness",
+          "LLM",
+          "statements",
+          "context"
+        ],
+        "seconds": null
+      },
+      "27": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": true,
+        "cited_evidence_page": true,
+        "citation_valid": true,
+        "citation_count": 1,
+        "invalid_citations": [],
+        "keyword_recall": 0.571,
+        "matched_keywords": [
+          "Ragas",
+          "limitations",
+          "RAG",
+          "evaluation"
+        ],
+        "seconds": null
+      },
+      "28": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": false,
+        "cited_evidence_page": false,
+        "citation_valid": true,
+        "citation_count": 1,
+        "invalid_citations": [],
+        "keyword_recall": 0.8,
+        "matched_keywords": [
+          "Context Relevance",
+          "RAG",
+          "evaluation",
+          "retrieved context"
+        ],
+        "seconds": null
+      },
+      "29": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": false,
+        "cited_evidence_page": false,
+        "citation_valid": true,
+        "citation_count": 2,
+        "invalid_citations": [],
+        "keyword_recall": 0.833,
+        "matched_keywords": [
+          "LoRA",
+          "rank",
+          "GPT-3",
+          "d",
+          "r"
+        ],
+        "seconds": null
+      },
+      "30": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": true,
+        "cited_evidence_page": true,
+        "citation_valid": true,
+        "citation_count": 2,
+        "invalid_citations": [],
+        "keyword_recall": 0.857,
+        "matched_keywords": [
+          "LoRA",
+          "initialization",
+          "rank decomposition",
+          "adaptation",
+          "A",
+          "B"
+        ],
+        "seconds": null
+      },
+      "31": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": true,
+        "cited_evidence_page": true,
+        "citation_valid": true,
+        "citation_count": 5,
+        "invalid_citations": [],
+        "keyword_recall": 1.0,
+        "matched_keywords": [
+          "LoRA",
+          "fine-tuning",
+          "adapters",
+          "efficiency",
+          "inference latency",
+          "model quality",
+          "memory",
+          "parameters",
+          "training throughput"
+        ],
+        "seconds": null
+      },
+      "32": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": true,
+        "cited_evidence_page": true,
+        "citation_valid": true,
+        "citation_count": 2,
+        "invalid_citations": [],
+        "keyword_recall": 0.667,
+        "matched_keywords": [
+          "LoRA",
+          "Low-Rank Adaptation",
+          "rank decomposition matrices",
+          "adaptation"
+        ],
+        "seconds": null
+      },
+      "33": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": true,
+        "cited_evidence_page": true,
+        "citation_valid": true,
+        "citation_count": 3,
+        "invalid_citations": [],
+        "keyword_recall": 1.0,
+        "matched_keywords": [
+          "IO complexity",
+          "HBM accesses",
+          "SRAM",
+          "head dimension",
+          "sequence length"
+        ],
+        "seconds": null
+      },
+      "34": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": true,
+        "cited_evidence_page": true,
+        "citation_valid": true,
+        "citation_count": 2,
+        "invalid_citations": [],
+        "keyword_recall": 0.8,
+        "matched_keywords": [
+          "backward pass",
+          "recompute",
+          "softmax normalization factor",
+          "HBM"
+        ],
+        "seconds": null
+      },
+      "35": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": true,
+        "cited_evidence_page": true,
+        "citation_valid": true,
+        "citation_count": 5,
+        "invalid_citations": [],
+        "keyword_recall": 0.6,
+        "matched_keywords": [
+          "training speed",
+          "model quality",
+          "perplexity"
+        ],
+        "seconds": null
+      },
+      "36": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": true,
+        "cited_evidence_page": true,
+        "citation_valid": true,
+        "citation_count": 1,
+        "invalid_citations": [],
+        "keyword_recall": 0.2,
+        "matched_keywords": [
+          "GPU memory"
+        ],
+        "seconds": null
+      },
+      "37": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": true,
+        "cited_evidence_page": true,
+        "citation_valid": true,
+        "citation_count": 1,
+        "invalid_citations": [],
+        "keyword_recall": 0.8,
+        "matched_keywords": [
+          "BERT",
+          "encoders",
+          "dimensionality",
+          "768"
+        ],
+        "seconds": null
+      },
+      "38": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": true,
+        "cited_evidence_page": true,
+        "citation_valid": true,
+        "citation_count": 2,
+        "invalid_citations": [],
+        "keyword_recall": 0.8,
+        "matched_keywords": [
+          "negative passages",
+          "training",
+          "objective function",
+          "loss function"
+        ],
+        "seconds": null
+      },
+      "39": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": false,
+        "cited_evidence_page": false,
+        "citation_valid": true,
+        "citation_count": 3,
+        "invalid_citations": [],
+        "keyword_recall": 0.714,
+        "matched_keywords": [
+          "DPR",
+          "BM25",
+          "ORQA",
+          "state-of-the-art",
+          "pretraining"
+        ],
+        "seconds": null
+      },
+      "40": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": true,
+        "cited_evidence_page": true,
+        "citation_valid": true,
+        "citation_count": 3,
+        "invalid_citations": [],
+        "keyword_recall": 0.714,
+        "matched_keywords": [
+          "DPR",
+          "sparse retrieval",
+          "dense representations",
+          "TF-IDF",
+          "BM25"
+        ],
+        "seconds": null
+      }
+    },
+    "grades": {
+      "1": "correct",
+      "2": "partial",
+      "3": "correct",
+      "4": "correct",
+      "5": "correct",
+      "6": "correct",
+      "7": "correct",
+      "8": "incorrect",
+      "9": "partial",
+      "10": "correct",
+      "11": "correct",
+      "12": "correct",
+      "13": "incorrect",
+      "14": "correct",
+      "15": "correct",
+      "16": "incorrect",
+      "17": "partial",
+      "18": "correct",
+      "19": "partial",
+      "20": "correct",
+      "21": "correct",
+      "22": "correct",
+      "23": "partial",
+      "24": "correct",
+      "25": "incorrect",
+      "26": "correct",
+      "27": "partial",
+      "28": "partial",
+      "29": "partial",
+      "30": "correct",
+      "31": "correct",
+      "32": "correct",
+      "33": "correct",
+      "34": "correct",
+      "35": "correct",
+      "36": "correct",
+      "37": "correct",
+      "38": "correct",
+      "39": "partial",
+      "40": "correct"
+    }
+  },
+  "final": {
+    "summary": {
+      "answered": 40,
+      "total": 40,
+      "retrieval_hit_at_5": 39,
+      "page_hit_at_5": 37,
+      "cited_evidence_page": 36,
+      "citation_valid": 39,
+      "keyword_recall": 0.71,
+      "graded": 40,
+      "correct": 32,
+      "partial": 6,
+      "incorrect": 2,
+      "weighted_quality": 0.875
+    },
+    "per_question": {
+      "1": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": true,
+        "cited_evidence_page": true,
+        "citation_valid": true,
+        "citation_count": 1,
+        "invalid_citations": [],
+        "keyword_recall": 1.0,
+        "matched_keywords": [
+          "BART-large",
+          "generator",
+          "parametric memory",
+          "parameters"
+        ],
+        "seconds": 25.7
+      },
+      "2": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": true,
+        "cited_evidence_page": true,
+        "citation_valid": true,
+        "citation_count": 3,
+        "invalid_citations": [],
+        "keyword_recall": 0.429,
+        "matched_keywords": [
+          "training",
+          "retriever",
+          "generator"
+        ],
+        "seconds": 16.8
+      },
+      "3": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": true,
+        "cited_evidence_page": true,
+        "citation_valid": true,
+        "citation_count": 2,
+        "invalid_citations": [],
+        "keyword_recall": 1.0,
+        "matched_keywords": [
+          "state-of-the-art",
+          "knowledge-intensive",
+          "QA tasks",
+          "language generation",
+          "factual",
+          "diverse",
+          "specific"
+        ],
+        "seconds": 19.0
+      },
+      "4": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": true,
+        "cited_evidence_page": true,
+        "citation_valid": true,
+        "citation_count": 2,
+        "invalid_citations": [],
+        "keyword_recall": 0.571,
+        "matched_keywords": [
+          "RAG-Sequence",
+          "RAG-Token",
+          "retrieved documents",
+          "latent variable"
+        ],
+        "seconds": 10.8
+      },
+      "5": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": true,
+        "cited_evidence_page": true,
+        "citation_valid": true,
+        "citation_count": 2,
+        "invalid_citations": [],
+        "keyword_recall": 0.75,
+        "matched_keywords": [
+          "Naive RAG",
+          "Advanced RAG",
+          "Modular RAG"
+        ],
+        "seconds": 15.2
+      },
+      "6": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": true,
+        "cited_evidence_page": true,
+        "citation_valid": true,
+        "citation_count": 1,
+        "invalid_citations": [],
+        "keyword_recall": 0.8,
+        "matched_keywords": [
+          "Naive RAG",
+          "indexing",
+          "retrieval",
+          "generation"
+        ],
+        "seconds": 17.5
+      },
+      "7": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": true,
+        "cited_evidence_page": true,
+        "citation_valid": true,
+        "citation_count": 2,
+        "invalid_citations": [],
+        "keyword_recall": 0.833,
+        "matched_keywords": [
+          "retrieval challenges",
+          "generation difficulties",
+          "augmentation hurdles",
+          "hallucination",
+          "redundancy"
+        ],
+        "seconds": 30.3
+      },
+      "8": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": true,
+        "cited_evidence_page": true,
+        "citation_valid": true,
+        "citation_count": 1,
+        "invalid_citations": [],
+        "keyword_recall": 0.6,
+        "matched_keywords": [
+          "hallucination",
+          "Large Language Models",
+          "LLMs"
+        ],
+        "seconds": 51.1
+      },
+      "9": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": true,
+        "cited_evidence_page": true,
+        "citation_valid": true,
+        "citation_count": 1,
+        "invalid_citations": [],
+        "keyword_recall": 0.75,
+        "matched_keywords": [
+          "Self-RAG",
+          "7B",
+          "13B"
+        ],
+        "seconds": 13.3
+      },
+      "10": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": true,
+        "cited_evidence_page": true,
+        "citation_valid": true,
+        "citation_count": 1,
+        "invalid_citations": [],
+        "keyword_recall": 0.6,
+        "matched_keywords": [
+          "Self-RAG",
+          "retrieval token",
+          "critique token"
+        ],
+        "seconds": 18.6
+      },
+      "11": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": true,
+        "cited_evidence_page": true,
+        "citation_valid": true,
+        "citation_count": 2,
+        "invalid_citations": [],
+        "keyword_recall": 0.833,
+        "matched_keywords": [
+          "Self-RAG",
+          "factuality",
+          "citation accuracy",
+          "LLMs",
+          "RAG"
+        ],
+        "seconds": 35.5
+      },
+      "12": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": true,
+        "cited_evidence_page": true,
+        "citation_valid": true,
+        "citation_count": 5,
+        "invalid_citations": [],
+        "keyword_recall": 0.6,
+        "matched_keywords": [
+          "reflection tokens",
+          "Self-RAG",
+          "special tokens"
+        ],
+        "seconds": 25.4
+      },
+      "13": {
+        "retrieval_hit_at_5": false,
+        "page_hit_at_5": false,
+        "cited_evidence_page": false,
+        "citation_valid": false,
+        "citation_count": 0,
+        "invalid_citations": [],
+        "keyword_recall": 0.667,
+        "matched_keywords": [
+          "RAG framework",
+          "mathematical formulation"
+        ],
+        "seconds": 11.9
+      },
+      "14": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": true,
+        "cited_evidence_page": false,
+        "citation_valid": true,
+        "citation_count": 3,
+        "invalid_citations": [],
+        "keyword_recall": 0.75,
+        "matched_keywords": [
+          "retrieval evaluator",
+          "confidence degree",
+          "knowledge retrieval actions"
+        ],
+        "seconds": 32.6
+      },
+      "15": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": true,
+        "cited_evidence_page": true,
+        "citation_valid": true,
+        "citation_count": 4,
+        "invalid_citations": [],
+        "keyword_recall": 0.6,
+        "matched_keywords": [
+          "performance",
+          "datasets",
+          "generalizability"
+        ],
+        "seconds": 14.8
+      },
+      "16": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": true,
+        "cited_evidence_page": true,
+        "citation_valid": true,
+        "citation_count": 2,
+        "invalid_citations": [],
+        "keyword_recall": 0.75,
+        "matched_keywords": [
+          "decompose-then-recompose algorithm",
+          "key insights",
+          "retrieved documents"
+        ],
+        "seconds": 24.3
+      },
+      "17": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": true,
+        "cited_evidence_page": true,
+        "citation_valid": true,
+        "citation_count": 3,
+        "invalid_citations": [],
+        "keyword_recall": 0.75,
+        "matched_keywords": [
+          "in-context examples",
+          "ALFWorld",
+          "WebShop"
+        ],
+        "seconds": 14.4
+      },
+      "18": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": true,
+        "cited_evidence_page": true,
+        "citation_valid": true,
+        "citation_count": 3,
+        "invalid_citations": [],
+        "keyword_recall": 0.8,
+        "matched_keywords": [
+          "interleaved",
+          "reasoning traces",
+          "actions",
+          "methodology"
+        ],
+        "seconds": 15.0
+      },
+      "19": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": true,
+        "cited_evidence_page": true,
+        "citation_valid": true,
+        "citation_count": 4,
+        "invalid_citations": [],
+        "keyword_recall": 1.0,
+        "matched_keywords": [
+          "performance gains",
+          "interpretability",
+          "hallucination",
+          "error propagation",
+          "HotpotQA",
+          "ALFWorld",
+          "WebShop"
+        ],
+        "seconds": 13.1
+      },
+      "20": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": true,
+        "cited_evidence_page": true,
+        "citation_valid": true,
+        "citation_count": 2,
+        "invalid_citations": [],
+        "keyword_recall": 0.8,
+        "matched_keywords": [
+          "ReAct",
+          "reasoning",
+          "acting",
+          "language models"
+        ],
+        "seconds": 10.3
+      },
+      "21": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": true,
+        "cited_evidence_page": true,
+        "citation_valid": true,
+        "citation_count": 2,
+        "invalid_citations": [],
+        "keyword_recall": 0.8,
+        "matched_keywords": [
+          "Transformer",
+          "sequence length",
+          "memory",
+          "compute"
+        ],
+        "seconds": 17.8
+      },
+      "22": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": true,
+        "cited_evidence_page": true,
+        "citation_valid": true,
+        "citation_count": 2,
+        "invalid_citations": [],
+        "keyword_recall": 0.4,
+        "matched_keywords": [
+          "multi-document question answering",
+          "input context length"
+        ],
+        "seconds": 14.0
+      },
+      "23": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": true,
+        "cited_evidence_page": true,
+        "citation_valid": true,
+        "citation_count": 5,
+        "invalid_citations": [],
+        "keyword_recall": 0.833,
+        "matched_keywords": [
+          "long contexts",
+          "primacy bias",
+          "recency bias",
+          "trade-off",
+          "performance degradation"
+        ],
+        "seconds": 19.7
+      },
+      "24": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": true,
+        "cited_evidence_page": true,
+        "citation_valid": true,
+        "citation_count": 1,
+        "invalid_citations": [],
+        "keyword_recall": 0.833,
+        "matched_keywords": [
+          "primacy bias",
+          "recency bias",
+          "relevant information",
+          "input context",
+          "performance"
+        ],
+        "seconds": 15.3
+      },
+      "25": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": true,
+        "cited_evidence_page": true,
+        "citation_valid": true,
+        "citation_count": 1,
+        "invalid_citations": [],
+        "keyword_recall": 1.0,
+        "matched_keywords": [
+          "faithfulness",
+          "score",
+          "calculation",
+          "formula",
+          "statements"
+        ],
+        "seconds": 10.9
+      },
+      "26": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": true,
+        "cited_evidence_page": true,
+        "citation_valid": true,
+        "citation_count": 1,
+        "invalid_citations": [],
+        "keyword_recall": 0.5,
+        "matched_keywords": [
+          "faithfulness",
+          "LLM",
+          "statements"
+        ],
+        "seconds": 10.8
+      },
+      "27": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": true,
+        "cited_evidence_page": true,
+        "citation_valid": true,
+        "citation_count": 2,
+        "invalid_citations": [],
+        "keyword_recall": 0.714,
+        "matched_keywords": [
+          "Ragas",
+          "limitations",
+          "LLMs",
+          "RAG",
+          "evaluation"
+        ],
+        "seconds": 6.8
+      },
+      "28": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": false,
+        "cited_evidence_page": false,
+        "citation_valid": true,
+        "citation_count": 1,
+        "invalid_citations": [],
+        "keyword_recall": 0.4,
+        "matched_keywords": [
+          "Context Relevance",
+          "RAG"
+        ],
+        "seconds": 7.9
+      },
+      "29": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": true,
+        "cited_evidence_page": true,
+        "citation_valid": true,
+        "citation_count": 1,
+        "invalid_citations": [],
+        "keyword_recall": 0.667,
+        "matched_keywords": [
+          "LoRA",
+          "rank",
+          "d",
+          "r"
+        ],
+        "seconds": 17.1
+      },
+      "30": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": true,
+        "cited_evidence_page": true,
+        "citation_valid": true,
+        "citation_count": 2,
+        "invalid_citations": [],
+        "keyword_recall": 0.714,
+        "matched_keywords": [
+          "LoRA",
+          "initialization",
+          "adaptation",
+          "A",
+          "B"
+        ],
+        "seconds": 20.3
+      },
+      "31": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": true,
+        "cited_evidence_page": true,
+        "citation_valid": true,
+        "citation_count": 5,
+        "invalid_citations": [],
+        "keyword_recall": 0.667,
+        "matched_keywords": [
+          "LoRA",
+          "fine-tuning",
+          "efficiency",
+          "inference latency",
+          "memory",
+          "parameters"
+        ],
+        "seconds": 12.1
+      },
+      "32": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": true,
+        "cited_evidence_page": true,
+        "citation_valid": true,
+        "citation_count": 1,
+        "invalid_citations": [],
+        "keyword_recall": 0.833,
+        "matched_keywords": [
+          "LoRA",
+          "Low-Rank Adaptation",
+          "rank decomposition matrices",
+          "Transformer",
+          "adaptation"
+        ],
+        "seconds": 9.7
+      },
+      "33": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": true,
+        "cited_evidence_page": true,
+        "citation_valid": true,
+        "citation_count": 1,
+        "invalid_citations": [],
+        "keyword_recall": 0.8,
+        "matched_keywords": [
+          "HBM accesses",
+          "SRAM",
+          "head dimension",
+          "sequence length"
+        ],
+        "seconds": 8.5
+      },
+      "34": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": true,
+        "cited_evidence_page": true,
+        "citation_valid": true,
+        "citation_count": 3,
+        "invalid_citations": [],
+        "keyword_recall": 0.6,
+        "matched_keywords": [
+          "backward pass",
+          "recompute",
+          "softmax normalization factor"
+        ],
+        "seconds": 10.1
+      },
+      "35": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": true,
+        "cited_evidence_page": true,
+        "citation_valid": true,
+        "citation_count": 4,
+        "invalid_citations": [],
+        "keyword_recall": 0.4,
+        "matched_keywords": [
+          "training speed",
+          "perplexity"
+        ],
+        "seconds": 6.8
+      },
+      "36": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": true,
+        "cited_evidence_page": true,
+        "citation_valid": true,
+        "citation_count": 2,
+        "invalid_citations": [],
+        "keyword_recall": 0.4,
+        "matched_keywords": [
+          "GPU memory",
+          "SRAM"
+        ],
+        "seconds": 9.0
+      },
+      "37": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": true,
+        "cited_evidence_page": true,
+        "citation_valid": true,
+        "citation_count": 1,
+        "invalid_citations": [],
+        "keyword_recall": 0.8,
+        "matched_keywords": [
+          "BERT",
+          "encoders",
+          "dimensionality",
+          "768"
+        ],
+        "seconds": 8.3
+      },
+      "38": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": true,
+        "cited_evidence_page": true,
+        "citation_valid": true,
+        "citation_count": 1,
+        "invalid_citations": [],
+        "keyword_recall": 0.6,
+        "matched_keywords": [
+          "negative passages",
+          "training",
+          "objective function"
+        ],
+        "seconds": 7.9
+      },
+      "39": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": false,
+        "cited_evidence_page": false,
+        "citation_valid": true,
+        "citation_count": 4,
+        "invalid_citations": [],
+        "keyword_recall": 0.571,
+        "matched_keywords": [
+          "DPR",
+          "BM25",
+          "ORQA",
+          "pretraining"
+        ],
+        "seconds": 8.1
+      },
+      "40": {
+        "retrieval_hit_at_5": true,
+        "page_hit_at_5": true,
+        "cited_evidence_page": true,
+        "citation_valid": true,
+        "citation_count": 3,
+        "invalid_citations": [],
+        "keyword_recall": 1.0,
+        "matched_keywords": [
+          "Dense Passage Retrieval",
+          "DPR",
+          "sparse retrieval",
+          "dense representations",
+          "embeddings",
+          "TF-IDF",
+          "BM25"
+        ],
+        "seconds": 7.3
+      }
+    },
+    "grades": {
+      "1": "correct",
+      "2": "partial",
+      "3": "correct",
+      "4": "correct",
+      "5": "correct",
+      "6": "correct",
+      "7": "correct",
+      "8": "partial",
+      "9": "correct",
+      "10": "correct",
+      "11": "correct",
+      "12": "correct",
+      "13": "incorrect",
+      "14": "correct",
+      "15": "correct",
+      "16": "correct",
+      "17": "partial",
+      "18": "correct",
+      "19": "correct",
+      "20": "correct",
+      "21": "correct",
+      "22": "correct",
+      "23": "correct",
+      "24": "correct",
+      "25": "incorrect",
+      "26": "partial",
+      "27": "correct",
+      "28": "partial",
+      "29": "correct",
+      "30": "correct",
+      "31": "correct",
+      "32": "correct",
+      "33": "correct",
+      "34": "correct",
+      "35": "correct",
+      "36": "correct",
+      "37": "correct",
+      "38": "correct",
+      "39": "partial",
+      "40": "correct"
+    }
+  }
+}

@@ -1,0 +1,2980 @@
+[
+  {
+    "index": 1,
+    "question": "What is the parameter count of the BART-large generator used as the parametric memory in the RAG models?",
+    "expected_answer": "The BART-large generator, which serves as the parametric memory in RAG models, has 400 million parameters.",
+    "expected_paper_id": "2005.11401",
+    "expected_pages": [
+      3
+    ],
+    "run": {
+      "date": "2026-12-01",
+      "model": "gemini-3.5-flash-lite",
+      "k": 5,
+      "rerank": true,
+      "rerank_pool": 40
+    },
+    "generated_answer": "The BART-large generator used as the parametric memory in the RAG models has 400M parameters [S2].",
+    "sources": [
+      {
+        "n": 1,
+        "paper_title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+        "paper_id": "2005.11401",
+        "page_start": 19,
+        "page_end": 19,
+        "chunk_id": "2005.11401_dcd1d776_c0046"
+      },
+      {
+        "n": 2,
+        "paper_title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+        "paper_id": "2005.11401",
+        "page_start": 3,
+        "page_end": 3,
+        "chunk_id": "2005.11401_dcd1d776_c0006"
+      },
+      {
+        "n": 3,
+        "paper_title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+        "paper_id": "2005.11401",
+        "page_start": 2,
+        "page_end": 2,
+        "chunk_id": "2005.11401_dcd1d776_c0003"
+      },
+      {
+        "n": 4,
+        "paper_title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+        "paper_id": "2005.11401",
+        "page_start": 2,
+        "page_end": 2,
+        "chunk_id": "2005.11401_dcd1d776_c0004"
+      },
+      {
+        "n": 5,
+        "paper_title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+        "paper_id": "2005.11401",
+        "page_start": 6,
+        "page_end": 6,
+        "chunk_id": "2005.11401_dcd1d776_c0015"
+      }
+    ],
+    "seconds": 25.7,
+    "status": "success",
+    "retrieval_hit_at_5": true,
+    "page_hit_at_5": true,
+    "cited_evidence_page": true,
+    "citation_valid": true,
+    "citation_count": 1,
+    "invalid_citations": [],
+    "keyword_recall": 1.0,
+    "matched_keywords": [
+      "BART-large",
+      "generator",
+      "parametric memory",
+      "parameters"
+    ]
+  },
+  {
+    "index": 2,
+    "question": "How do the RAG models handle the training of the retriever and generator components, particularly regarding direct supervision and updates to the document index?",
+    "expected_answer": "RAG models jointly train the retriever and generator without any direct supervision on what document should be retrieved. Training involves minimizing the negative marginal log-likelihood using stochastic gradient descent with Adam. During this process, the document encoder and index are kept fixed, with only the query encoder (BERTq) and the BART generator being fine-tuned.",
+    "expected_paper_id": "2005.11401",
+    "expected_pages": [
+      3,
+      4
+    ],
+    "run": {
+      "date": "2026-12-01",
+      "model": "gemini-3.5-flash-lite",
+      "k": 5,
+      "rerank": true,
+      "rerank_pool": 40
+    },
+    "generated_answer": "- **Training and Direct Supervision:** The retriever and generator components are jointly trained without any direct supervision regarding which specific document should be retrieved [S2].\n- **Updates to the Document Index:** The document index (referred to as the non-parametric memory) can be dynamically updated by editing it or hot-swapping it without requiring any retraining [S3][S4], enabling the model's knowledge to be updated as the world changes [S4].",
+    "sources": [
+      {
+        "n": 1,
+        "paper_title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+        "paper_id": "2005.11401",
+        "page_start": 3,
+        "page_end": 3,
+        "chunk_id": "2005.11401_dcd1d776_c0005"
+      },
+      {
+        "n": 2,
+        "paper_title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+        "paper_id": "2005.11401",
+        "page_start": 3,
+        "page_end": 3,
+        "chunk_id": "2005.11401_dcd1d776_c0006"
+      },
+      {
+        "n": 3,
+        "paper_title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+        "paper_id": "2005.11401",
+        "page_start": 9,
+        "page_end": 9,
+        "chunk_id": "2005.11401_dcd1d776_c0022"
+      },
+      {
+        "n": 4,
+        "paper_title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+        "paper_id": "2005.11401",
+        "page_start": 2,
+        "page_end": 2,
+        "chunk_id": "2005.11401_dcd1d776_c0004"
+      },
+      {
+        "n": 5,
+        "paper_title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "paper_id": "2310.11511",
+        "page_start": 2,
+        "page_end": 2,
+        "chunk_id": "2310.11511_dcd1d776_c0003"
+      }
+    ],
+    "seconds": 16.8,
+    "status": "success",
+    "retrieval_hit_at_5": true,
+    "page_hit_at_5": true,
+    "cited_evidence_page": true,
+    "citation_valid": true,
+    "citation_count": 3,
+    "invalid_citations": [],
+    "keyword_recall": 0.429,
+    "matched_keywords": [
+      "training",
+      "retriever",
+      "generator"
+    ]
+  },
+  {
+    "index": 3,
+    "question": "According to the paper, what are the primary performance benefits of RAG models on knowledge-intensive NLP tasks compared to parametric-only seq2seq models and retrieve-and-extract architectures?",
+    "expected_answer": "RAG models achieve state-of-the-art results on several open-domain QA tasks (Natural Questions, WebQuestions, CuratedTrec), outperforming both parametric seq2seq models and task-specific retrieve-and-extract architectures. For language generation tasks, RAG models generate language that is more specific, diverse, and factual than a state-of-the-art parametric-only seq2seq baseline like BART.",
+    "expected_paper_id": "2005.11401",
+    "expected_pages": [
+      1
+    ],
+    "run": {
+      "date": "2026-12-01",
+      "model": "gemini-3.5-flash-lite",
+      "k": 5,
+      "rerank": true,
+      "rerank_pool": 40
+    },
+    "generated_answer": "Based on the provided excerpts, RAG models achieve the following performance benefits:\n\n* **State-of-the-Art Results:** RAG models set the state of the art on three open-domain QA tasks (outperforming parametric seq2seq models and task-specific retrieve-and-extract architectures), specifically achieving top results on Natural Questions, WebQuestions, and CuratedTrec, while strongly supporting TriviaQA [S1][S3].\n* **Factual, Specific, and Diverse Generation:** For language generation tasks (such as knowledge-intensive generation like MS-MARCO and Jeopardy question generation), RAG models generate more specific, diverse, and factual language than a parametric-only seq2seq (BART) baseline [S1][S3].",
+    "sources": [
+      {
+        "n": 1,
+        "paper_title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+        "paper_id": "2005.11401",
+        "page_start": 1,
+        "page_end": 1,
+        "chunk_id": "2005.11401_dcd1d776_c0000"
+      },
+      {
+        "n": 2,
+        "paper_title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+        "paper_id": "2312.10997",
+        "page_start": 17,
+        "page_end": 17,
+        "chunk_id": "2312.10997_dcd1d776_c0040"
+      },
+      {
+        "n": 3,
+        "paper_title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+        "paper_id": "2005.11401",
+        "page_start": 2,
+        "page_end": 2,
+        "chunk_id": "2005.11401_dcd1d776_c0003"
+      },
+      {
+        "n": 4,
+        "paper_title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+        "paper_id": "2312.10997",
+        "page_start": 16,
+        "page_end": 16,
+        "chunk_id": "2312.10997_dcd1d776_c0039"
+      },
+      {
+        "n": 5,
+        "paper_title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+        "paper_id": "2005.11401",
+        "page_start": 17,
+        "page_end": 17,
+        "chunk_id": "2005.11401_dcd1d776_c0042"
+      }
+    ],
+    "seconds": 19.0,
+    "status": "success",
+    "retrieval_hit_at_5": true,
+    "page_hit_at_5": true,
+    "cited_evidence_page": true,
+    "citation_valid": true,
+    "citation_count": 2,
+    "invalid_citations": [],
+    "keyword_recall": 1.0,
+    "matched_keywords": [
+      "state-of-the-art",
+      "knowledge-intensive",
+      "QA tasks",
+      "language generation",
+      "factual",
+      "diverse",
+      "specific"
+    ]
+  },
+  {
+    "index": 4,
+    "question": "What is the key conceptual difference between the RAG-Sequence and RAG-Token models concerning how they use retrieved documents during generation?",
+    "expected_answer": "The RAG-Sequence model uses a single retrieved document, treated as a latent variable, to generate the complete output sequence. In contrast, the RAG-Token model can draw a different latent document for each target token, allowing it to select content from multiple retrieved documents across the generated sequence.",
+    "expected_paper_id": "2005.11401",
+    "expected_pages": [
+      3
+    ],
+    "run": {
+      "date": "2026-12-01",
+      "model": "gemini-3.5-flash-lite",
+      "k": 5,
+      "rerank": true,
+      "rerank_pool": 40
+    },
+    "generated_answer": "The key conceptual difference between the RAG-Sequence and RAG-Token models lies in how they handle retrieved documents when generating target tokens:\n\n* **RAG-Sequence Model:** This model uses the exact same retrieved document to generate the complete target sequence, treating the retrieved document as a single latent variable that is marginalized to obtain the sequence-to-sequence probability [S1].\n* **RAG-Token Model:** This model can draw a different latent document for each target token and marginalize accordingly, which allows the generator to combine content from several different documents when producing an answer [S1][S4].",
+    "sources": [
+      {
+        "n": 1,
+        "paper_title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+        "paper_id": "2005.11401",
+        "page_start": 3,
+        "page_end": 3,
+        "chunk_id": "2005.11401_dcd1d776_c0005"
+      },
+      {
+        "n": 2,
+        "paper_title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+        "paper_id": "2005.11401",
+        "page_start": 17,
+        "page_end": 17,
+        "chunk_id": "2005.11401_dcd1d776_c0042"
+      },
+      {
+        "n": 3,
+        "paper_title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+        "paper_id": "2312.10997",
+        "page_start": 14,
+        "page_end": 14,
+        "chunk_id": "2312.10997_dcd1d776_c0035"
+      },
+      {
+        "n": 4,
+        "paper_title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+        "paper_id": "2005.11401",
+        "page_start": 6,
+        "page_end": 6,
+        "chunk_id": "2005.11401_dcd1d776_c0014"
+      },
+      {
+        "n": 5,
+        "paper_title": "Corrective Retrieval Augmented Generation (CRAG)",
+        "paper_id": "2401.15884",
+        "page_start": 2,
+        "page_end": 2,
+        "chunk_id": "2401.15884_dcd1d776_c0002"
+      }
+    ],
+    "seconds": 10.8,
+    "status": "success",
+    "retrieval_hit_at_5": true,
+    "page_hit_at_5": true,
+    "cited_evidence_page": true,
+    "citation_valid": true,
+    "citation_count": 2,
+    "invalid_citations": [],
+    "keyword_recall": 0.571,
+    "matched_keywords": [
+      "RAG-Sequence",
+      "RAG-Token",
+      "retrieved documents",
+      "latent variable"
+    ]
+  },
+  {
+    "index": 5,
+    "question": "What are the three stages into which the RAG research paradigm is categorized in this survey?",
+    "expected_answer": "The RAG research paradigm is categorized into three stages: Naive RAG, Advanced RAG, and Modular RAG.",
+    "expected_paper_id": "2312.10997",
+    "expected_pages": [
+      1,
+      2,
+      4
+    ],
+    "run": {
+      "date": "2026-12-01",
+      "model": "gemini-3.5-flash-lite",
+      "k": 5,
+      "rerank": true,
+      "rerank_pool": 40
+    },
+    "generated_answer": "Based on the provided survey, the RAG research paradigm is categorized into the following three stages:\n\n1. **Naive RAG** [S1][S5]\n2. **Advanced RAG** [S1][S5]\n3. **Modular RAG** [S1][S5]",
+    "sources": [
+      {
+        "n": 1,
+        "paper_title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+        "paper_id": "2312.10997",
+        "page_start": 2,
+        "page_end": 2,
+        "chunk_id": "2312.10997_dcd1d776_c0004"
+      },
+      {
+        "n": 2,
+        "paper_title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+        "paper_id": "2312.10997",
+        "page_start": 2,
+        "page_end": 2,
+        "chunk_id": "2312.10997_dcd1d776_c0003"
+      },
+      {
+        "n": 3,
+        "paper_title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+        "paper_id": "2312.10997",
+        "page_start": 1,
+        "page_end": 1,
+        "chunk_id": "2312.10997_dcd1d776_c0001"
+      },
+      {
+        "n": 4,
+        "paper_title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+        "paper_id": "2312.10997",
+        "page_start": 4,
+        "page_end": 4,
+        "chunk_id": "2312.10997_dcd1d776_c0007"
+      },
+      {
+        "n": 5,
+        "paper_title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+        "paper_id": "2312.10997",
+        "page_start": 16,
+        "page_end": 16,
+        "chunk_id": "2312.10997_dcd1d776_c0039"
+      }
+    ],
+    "seconds": 15.2,
+    "status": "success",
+    "retrieval_hit_at_5": true,
+    "page_hit_at_5": true,
+    "cited_evidence_page": true,
+    "citation_valid": true,
+    "citation_count": 2,
+    "invalid_citations": [],
+    "keyword_recall": 0.75,
+    "matched_keywords": [
+      "Naive RAG",
+      "Advanced RAG",
+      "Modular RAG"
+    ]
+  },
+  {
+    "index": 6,
+    "question": "Detail the three fundamental steps involved in the Naive RAG process.",
+    "expected_answer": "The Naive RAG process involves three steps: Indexing, Retrieval, and Generation. Indexing prepares raw data by cleaning, splitting it into chunks, encoding them into vectors, and storing them in a vector database. Retrieval then transforms a user query into a vector, computes similarity scores, and retrieves the top K most relevant chunks. Finally, Generation synthesizes the original query and selected documents into a prompt for a Large Language Model to formulate a response.",
+    "expected_paper_id": "2312.10997",
+    "expected_pages": [
+      3
+    ],
+    "run": {
+      "date": "2026-12-01",
+      "model": "gemini-3.5-flash-lite",
+      "k": 5,
+      "rerank": true,
+      "rerank_pool": 40
+    },
+    "generated_answer": "The Naive RAG process consists of three main steps:\n\n1. **Indexing:** Raw data in formats like PDF, HTML, Word, and Markdown are cleaned, extracted, and converted into a uniform plain text format [S1]. To fit language model context limitations, the text is segmented into smaller chunks [S1]. These chunks are then encoded into vector representations using an embedding model and stored in a vector database for efficient similarity searching [S1].\n2. **Retrieval:** Upon receiving a user query, the system uses the same encoding model from the indexing phase to convert the query into a vector representation [S1]. It computes similarity scores between the query vector and the chunk vectors in the corpus, and retrieves the top $K$ chunks that show the greatest similarity to the query [S1].\n3. **Generation:** The user's query and the selected documents are synthesized into a coherent prompt, which is given to a large language model to formulate a response [S1]. Depending on task-specific criteria, the model may draw on its inherent parametric knowledge or restrict its answers to the provided documents [S1].",
+    "sources": [
+      {
+        "n": 1,
+        "paper_title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+        "paper_id": "2312.10997",
+        "page_start": 3,
+        "page_end": 3,
+        "chunk_id": "2312.10997_dcd1d776_c0005"
+      },
+      {
+        "n": 2,
+        "paper_title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+        "paper_id": "2312.10997",
+        "page_start": 4,
+        "page_end": 4,
+        "chunk_id": "2312.10997_dcd1d776_c0007"
+      },
+      {
+        "n": 3,
+        "paper_title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+        "paper_id": "2312.10997",
+        "page_start": 2,
+        "page_end": 2,
+        "chunk_id": "2312.10997_dcd1d776_c0004"
+      },
+      {
+        "n": 4,
+        "paper_title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+        "paper_id": "2312.10997",
+        "page_start": 2,
+        "page_end": 2,
+        "chunk_id": "2312.10997_dcd1d776_c0003"
+      },
+      {
+        "n": 5,
+        "paper_title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+        "paper_id": "2312.10997",
+        "page_start": 16,
+        "page_end": 16,
+        "chunk_id": "2312.10997_dcd1d776_c0039"
+      }
+    ],
+    "seconds": 17.5,
+    "status": "success",
+    "retrieval_hit_at_5": true,
+    "page_hit_at_5": true,
+    "cited_evidence_page": true,
+    "citation_valid": true,
+    "citation_count": 1,
+    "invalid_citations": [],
+    "keyword_recall": 0.8,
+    "matched_keywords": [
+      "Naive RAG",
+      "indexing",
+      "retrieval",
+      "generation"
+    ]
+  },
+  {
+    "index": 7,
+    "question": "Summarize the primary challenges faced by Naive RAG across its retrieval, generation, and augmentation phases.",
+    "expected_answer": "Naive RAG encounters significant challenges. In retrieval, it struggles with precision and recall, leading to misaligned or irrelevant chunks. During generation, issues like hallucination, irrelevance, toxicity, and bias compromise output quality. For augmentation, integrating information can result in disjointed outputs, redundancy, and difficulties in determining significance or ensuring stylistic consistency.",
+    "expected_paper_id": "2312.10997",
+    "expected_pages": [
+      3
+    ],
+    "run": {
+      "date": "2026-12-01",
+      "model": "gemini-3.5-flash-lite",
+      "k": 5,
+      "rerank": true,
+      "rerank_pool": 40
+    },
+    "generated_answer": "Based on the provided excerpts, Naive RAG faces the following challenges across its phases:\n\n* **Retrieval Challenges:** The retrieval phase frequently struggles with precision and recall. This results in the selection of misaligned or irrelevant chunks, as well as the omission of crucial information [S2].\n* **Generation Difficulties:** During generation, the model may suffer from hallucinations (producing content not supported by the retrieved context), irrelevance, toxicity, or bias in its outputs, which reduces the reliability and quality of the responses [S1][S2].\n* **Augmentation Hurdles:** Integrating retrieved information with different tasks can be challenging, sometimes producing disjointed or incoherent outputs [S1]. The process can also suffer from redundancy when similar information is retrieved from multiple sources (leading to repetitive responses), difficulties in determining the significance and relevance of various passages, and a lack of stylistic and tonal consistency [S1]. Additionally, facing complex issues, a single retrieval based on the original query may be insufficient to acquire adequate context, and models may overly rely on augmented information, merely echoing retrieved content without adding synthesized or insightful information [S1].",
+    "sources": [
+      {
+        "n": 1,
+        "paper_title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+        "paper_id": "2312.10997",
+        "page_start": 3,
+        "page_end": 3,
+        "chunk_id": "2312.10997_dcd1d776_c0006"
+      },
+      {
+        "n": 2,
+        "paper_title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+        "paper_id": "2312.10997",
+        "page_start": 3,
+        "page_end": 3,
+        "chunk_id": "2312.10997_dcd1d776_c0005"
+      },
+      {
+        "n": 3,
+        "paper_title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+        "paper_id": "2312.10997",
+        "page_start": 1,
+        "page_end": 1,
+        "chunk_id": "2312.10997_dcd1d776_c0000"
+      },
+      {
+        "n": 4,
+        "paper_title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+        "paper_id": "2312.10997",
+        "page_start": 2,
+        "page_end": 2,
+        "chunk_id": "2312.10997_dcd1d776_c0003"
+      },
+      {
+        "n": 5,
+        "paper_title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+        "paper_id": "2312.10997",
+        "page_start": 4,
+        "page_end": 4,
+        "chunk_id": "2312.10997_dcd1d776_c0007"
+      }
+    ],
+    "seconds": 30.3,
+    "status": "success",
+    "retrieval_hit_at_5": true,
+    "page_hit_at_5": true,
+    "cited_evidence_page": true,
+    "citation_valid": true,
+    "citation_count": 2,
+    "invalid_citations": [],
+    "keyword_recall": 0.833,
+    "matched_keywords": [
+      "retrieval challenges",
+      "generation difficulties",
+      "augmentation hurdles",
+      "hallucination",
+      "redundancy"
+    ]
+  },
+  {
+    "index": 8,
+    "question": "What is the definition of 'hallucination' as it relates to Large Language Models in the context of this paper?",
+    "expected_answer": "Hallucination, in the context of Large Language Models, refers to the phenomenon where the model produces content not supported by the provided retrieved context, or generates factually incorrect information, especially when queries go beyond its training data or require current knowledge.",
+    "expected_paper_id": "2312.10997",
+    "expected_pages": [
+      1,
+      3
+    ],
+    "run": {
+      "date": "2026-12-01",
+      "model": "gemini-3.5-flash-lite",
+      "k": 5,
+      "rerank": true,
+      "rerank_pool": 40
+    },
+    "generated_answer": "Based on the provided excerpts, Large Language Models (LLMs) encounter challenges involving \"hallucinations\" (or producing \"factually incorrect content\" and \"hallucinating\") particularly when handling queries that require current information, go beyond their training data, or occur in domain-specific or knowledge-intensive tasks [S2].",
+    "sources": [
+      {
+        "n": 1,
+        "paper_title": "Corrective Retrieval Augmented Generation (CRAG)",
+        "paper_id": "2401.15884",
+        "page_start": 12,
+        "page_end": 12,
+        "chunk_id": "2401.15884_dcd1d776_c0030"
+      },
+      {
+        "n": 2,
+        "paper_title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+        "paper_id": "2312.10997",
+        "page_start": 1,
+        "page_end": 1,
+        "chunk_id": "2312.10997_dcd1d776_c0000"
+      },
+      {
+        "n": 3,
+        "paper_title": "Corrective Retrieval Augmented Generation (CRAG)",
+        "paper_id": "2401.15884",
+        "page_start": 11,
+        "page_end": 11,
+        "chunk_id": "2401.15884_dcd1d776_c0025"
+      },
+      {
+        "n": 4,
+        "paper_title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "paper_id": "2310.11511",
+        "page_start": 11,
+        "page_end": 11,
+        "chunk_id": "2310.11511_dcd1d776_c0030"
+      },
+      {
+        "n": 5,
+        "paper_title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+        "paper_id": "2210.03629",
+        "page_start": 1,
+        "page_end": 1,
+        "chunk_id": "2210.03629_dcd1d776_c0000"
+      }
+    ],
+    "seconds": 51.1,
+    "status": "success",
+    "retrieval_hit_at_5": true,
+    "page_hit_at_5": true,
+    "cited_evidence_page": true,
+    "citation_valid": true,
+    "citation_count": 1,
+    "invalid_citations": [],
+    "keyword_recall": 0.6,
+    "matched_keywords": [
+      "hallucination",
+      "Large Language Models",
+      "LLMs"
+    ]
+  },
+  {
+    "index": 9,
+    "question": "What parameter sizes were primarily used for the Self-RAG models evaluated in the paper?",
+    "expected_answer": "The Self-RAG models evaluated in the paper had 7B and 13B parameters.",
+    "expected_paper_id": "2310.11511",
+    "expected_pages": [
+      1
+    ],
+    "run": {
+      "date": "2026-12-01",
+      "model": "gemini-3.5-flash-lite",
+      "k": 5,
+      "rerank": true,
+      "rerank_pool": 40
+    },
+    "generated_answer": "Based on the provided excerpts, the Self-RAG models evaluated in the paper had parameter sizes of **7B and 13B** [S3].",
+    "sources": [
+      {
+        "n": 1,
+        "paper_title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "paper_id": "2310.11511",
+        "page_start": 10,
+        "page_end": 10,
+        "chunk_id": "2310.11511_dcd1d776_c0026"
+      },
+      {
+        "n": 2,
+        "paper_title": "Corrective Retrieval Augmented Generation (CRAG)",
+        "paper_id": "2401.15884",
+        "page_start": 15,
+        "page_end": 15,
+        "chunk_id": "2401.15884_dcd1d776_c0035"
+      },
+      {
+        "n": 3,
+        "paper_title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "paper_id": "2310.11511",
+        "page_start": 1,
+        "page_end": 1,
+        "chunk_id": "2310.11511_dcd1d776_c0000"
+      },
+      {
+        "n": 4,
+        "paper_title": "Corrective Retrieval Augmented Generation (CRAG)",
+        "paper_id": "2401.15884",
+        "page_start": 15,
+        "page_end": 15,
+        "chunk_id": "2401.15884_dcd1d776_c0036"
+      },
+      {
+        "n": 5,
+        "paper_title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+        "paper_id": "2005.11401",
+        "page_start": 19,
+        "page_end": 19,
+        "chunk_id": "2005.11401_dcd1d776_c0046"
+      }
+    ],
+    "seconds": 13.3,
+    "status": "success",
+    "retrieval_hit_at_5": true,
+    "page_hit_at_5": true,
+    "cited_evidence_page": true,
+    "citation_valid": true,
+    "citation_count": 1,
+    "invalid_citations": [],
+    "keyword_recall": 0.75,
+    "matched_keywords": [
+      "Self-RAG",
+      "7B",
+      "13B"
+    ]
+  },
+  {
+    "index": 10,
+    "question": "Describe the three main steps of the Self-Reflective Retrieval-Augmented Generation (Self-RAG) process as detailed in the introduction.",
+    "expected_answer": "The Self-RAG process involves three main steps: first, determining if retrieval is helpful and outputting a retrieval token to call a retriever on demand; second, concurrently processing multiple retrieved passages, evaluating their relevance, and generating corresponding task outputs; and third, generating critique tokens to criticize its own output and choose the best one in terms of factuality and overall quality.",
+    "expected_paper_id": "2310.11511",
+    "expected_pages": [
+      1
+    ],
+    "run": {
+      "date": "2026-12-01",
+      "model": "gemini-3.5-flash-lite",
+      "k": 5,
+      "rerank": true,
+      "rerank_pool": 40
+    },
+    "generated_answer": "Based on the provided excerpts, the three main steps of the Self-Reflective Retrieval-Augmented Generation (Self-RAG) process are:\n\n1. **Step 1:** Given an input prompt and preceding generations, Self-RAG determines if augmenting the continued generation with retrieved passages would be helpful. If so, it outputs a retrieval token that calls a retriever model on-demand [S1].\n2. **Step 2:** It concurrently processes multiple retrieved passages, evaluates their relevance, and generates corresponding task outputs [S1].\n3. **Step 3:** It generates critique tokens to criticize its own output and chooses the best one based on factuality and overall quality [S1].",
+    "sources": [
+      {
+        "n": 1,
+        "paper_title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "paper_id": "2310.11511",
+        "page_start": 1,
+        "page_end": 1,
+        "chunk_id": "2310.11511_dcd1d776_c0001"
+      },
+      {
+        "n": 2,
+        "paper_title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+        "paper_id": "2312.10997",
+        "page_start": 4,
+        "page_end": 4,
+        "chunk_id": "2312.10997_dcd1d776_c0007"
+      },
+      {
+        "n": 3,
+        "paper_title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "paper_id": "2310.11511",
+        "page_start": 2,
+        "page_end": 2,
+        "chunk_id": "2310.11511_dcd1d776_c0003"
+      },
+      {
+        "n": 4,
+        "paper_title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "paper_id": "2310.11511",
+        "page_start": 1,
+        "page_end": 1,
+        "chunk_id": "2310.11511_dcd1d776_c0000"
+      },
+      {
+        "n": 5,
+        "paper_title": "Corrective Retrieval Augmented Generation (CRAG)",
+        "paper_id": "2401.15884",
+        "page_start": 10,
+        "page_end": 10,
+        "chunk_id": "2401.15884_dcd1d776_c0022"
+      }
+    ],
+    "seconds": 18.6,
+    "status": "success",
+    "retrieval_hit_at_5": true,
+    "page_hit_at_5": true,
+    "cited_evidence_page": true,
+    "citation_valid": true,
+    "citation_count": 1,
+    "invalid_citations": [],
+    "keyword_recall": 0.6,
+    "matched_keywords": [
+      "Self-RAG",
+      "retrieval token",
+      "critique token"
+    ]
+  },
+  {
+    "index": 11,
+    "question": "According to the paper, how does Self-RAG's performance compare to state-of-the-art LLMs and retrieval-augmented models, and what key generation quality aspects does it specifically improve?",
+    "expected_answer": "Self-RAG significantly outperforms state-of-the-art LLMs and retrieval-augmented models, including ChatGPT and retrieval-augmented Llama2-chat, on a diverse set of tasks such as Open-domain QA, reasoning, and fact verification. It shows significant gains in improving factuality and citation accuracy for long-form generations.",
+    "expected_paper_id": "2310.11511",
+    "expected_pages": [
+      1,
+      2
+    ],
+    "run": {
+      "date": "2026-12-01",
+      "model": "gemini-3.5-flash-lite",
+      "k": 5,
+      "rerank": true,
+      "rerank_pool": 40
+    },
+    "generated_answer": "According to the provided excerpts, Self-RAG (in 7B and 13B parameter versions) significantly outperforms state-of-the-art LLMs (such as ChatGPT) and retrieval-augmented models (such as retrieval-augmented Llama2-chat) on a diverse set of tasks, including open-domain QA, reasoning, and fact verification tasks [S2]. \n\nSpecifically, Self-RAG improves generation quality by enhancing:\n- **Factuality** (and reducing factual inaccuracies/errors) [S1, S2]\n- **Citation accuracy for long-form generations** [S2]\n- **Overall quality** [S1]",
+    "sources": [
+      {
+        "n": 1,
+        "paper_title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "paper_id": "2310.11511",
+        "page_start": 1,
+        "page_end": 1,
+        "chunk_id": "2310.11511_dcd1d776_c0001"
+      },
+      {
+        "n": 2,
+        "paper_title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "paper_id": "2310.11511",
+        "page_start": 1,
+        "page_end": 1,
+        "chunk_id": "2310.11511_dcd1d776_c0000"
+      },
+      {
+        "n": 3,
+        "paper_title": "Corrective Retrieval Augmented Generation (CRAG)",
+        "paper_id": "2401.15884",
+        "page_start": 8,
+        "page_end": 8,
+        "chunk_id": "2401.15884_dcd1d776_c0016"
+      },
+      {
+        "n": 4,
+        "paper_title": "Corrective Retrieval Augmented Generation (CRAG)",
+        "paper_id": "2401.15884",
+        "page_start": 9,
+        "page_end": 9,
+        "chunk_id": "2401.15884_dcd1d776_c0020"
+      },
+      {
+        "n": 5,
+        "paper_title": "Corrective Retrieval Augmented Generation (CRAG)",
+        "paper_id": "2401.15884",
+        "page_start": 2,
+        "page_end": 2,
+        "chunk_id": "2401.15884_dcd1d776_c0003"
+      }
+    ],
+    "seconds": 35.5,
+    "status": "success",
+    "retrieval_hit_at_5": true,
+    "page_hit_at_5": true,
+    "cited_evidence_page": true,
+    "citation_valid": true,
+    "citation_count": 2,
+    "invalid_citations": [],
+    "keyword_recall": 0.833,
+    "matched_keywords": [
+      "Self-RAG",
+      "factuality",
+      "citation accuracy",
+      "LLMs",
+      "RAG"
+    ]
+  },
+  {
+    "index": 12,
+    "question": "What are \"reflection tokens\" in the Self-RAG framework, and what are their two main categories?",
+    "expected_answer": "Reflection tokens are special tokens that the Self-RAG LM generates to reflect on retrieved passages and its own generations. They are categorized into retrieval tokens, which indicate the need for retrieval, and critique tokens, which indicate the generation quality.",
+    "expected_paper_id": "2310.11511",
+    "expected_pages": [
+      1,
+      2
+    ],
+    "run": {
+      "date": "2026-12-01",
+      "model": "gemini-3.5-flash-lite",
+      "k": 5,
+      "rerank": true,
+      "rerank_pool": 40
+    },
+    "generated_answer": "In the Self-RAG framework, \"reflection tokens\" are special tokens generated by the model (treated as next-token predictions from the expanded model vocabulary) that allow the model to assess and critique its own predictions, retrieved passages, and generated text segments after each segment [S2][S3][S4]. They make the model controllable during the inference phase and eliminate the need to host a separate critic model during training [S2][S5].\n\nBased on the provided text, reflection tokens come in two main varieties or categories: **“retrieve”** and **“critic”** [S1]. \n\n* **Retrieve (Retrieval-on-demand):** Used to determine whether the continuation requires factual grounding (e.g., indicating whether retrieval is necessary, unnecessary, or whether to continue using previously retrieved evidence) [S1][S4].\n* **Critic:** Used to evaluate aspects of the generated text and retrieved passages, which include whether the retrieved evidence is relevant (*ISREL*), whether the output is supported by the evidence (*ISSUP*), and how useful/informative the response is (*ISUSE*) [S1][S4].",
+    "sources": [
+      {
+        "n": 1,
+        "paper_title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+        "paper_id": "2312.10997",
+        "page_start": 12,
+        "page_end": 12,
+        "chunk_id": "2312.10997_dcd1d776_c0028"
+      },
+      {
+        "n": 2,
+        "paper_title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "paper_id": "2310.11511",
+        "page_start": 2,
+        "page_end": 2,
+        "chunk_id": "2310.11511_dcd1d776_c0003"
+      },
+      {
+        "n": 3,
+        "paper_title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "paper_id": "2310.11511",
+        "page_start": 10,
+        "page_end": 10,
+        "chunk_id": "2310.11511_dcd1d776_c0027"
+      },
+      {
+        "n": 4,
+        "paper_title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "paper_id": "2310.11511",
+        "page_start": 17,
+        "page_end": 17,
+        "chunk_id": "2310.11511_dcd1d776_c0043"
+      },
+      {
+        "n": 5,
+        "paper_title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "paper_id": "2310.11511",
+        "page_start": 1,
+        "page_end": 1,
+        "chunk_id": "2310.11511_dcd1d776_c0000"
+      }
+    ],
+    "seconds": 25.4,
+    "status": "success",
+    "retrieval_hit_at_5": true,
+    "page_hit_at_5": true,
+    "cited_evidence_page": true,
+    "citation_valid": true,
+    "citation_count": 5,
+    "invalid_citations": [],
+    "keyword_recall": 0.6,
+    "matched_keywords": [
+      "reflection tokens",
+      "Self-RAG",
+      "special tokens"
+    ]
+  },
+  {
+    "index": 13,
+    "question": "What is the mathematical formulation presented in the paper for the RAG framework?",
+    "expected_answer": "The RAG framework is formulated as P(Y|X) = P(D|X)P(Y, D|X), where X is the input, Y is the output, and D represents the retrieved documents.",
+    "expected_paper_id": "2401.15884",
+    "expected_pages": [
+      3
+    ],
+    "run": {
+      "date": "2026-12-01",
+      "model": "gemini-3.5-flash-lite",
+      "k": 5,
+      "rerank": true,
+      "rerank_pool": 40
+    },
+    "generated_answer": "Based on the provided excerpts, there is no mathematical formulation presented for the RAG framework. The excerpts discuss the conceptual overview, evolutionary paradigms, components, and applications of RAG, but do not include its mathematical formulas.",
+    "sources": [
+      {
+        "n": 1,
+        "paper_title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+        "paper_id": "2312.10997",
+        "page_start": 1,
+        "page_end": 1,
+        "chunk_id": "2312.10997_dcd1d776_c0002"
+      },
+      {
+        "n": 2,
+        "paper_title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+        "paper_id": "2312.10997",
+        "page_start": 1,
+        "page_end": 1,
+        "chunk_id": "2312.10997_dcd1d776_c0000"
+      },
+      {
+        "n": 3,
+        "paper_title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+        "paper_id": "2312.10997",
+        "page_start": 16,
+        "page_end": 16,
+        "chunk_id": "2312.10997_dcd1d776_c0039"
+      },
+      {
+        "n": 4,
+        "paper_title": "RAGAS: Automated Evaluation of Retrieval Augmented Generation",
+        "paper_id": "2309.15217",
+        "page_start": 2,
+        "page_end": 2,
+        "chunk_id": "2309.15217_dcd1d776_c0002"
+      },
+      {
+        "n": 5,
+        "paper_title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+        "paper_id": "2312.10997",
+        "page_start": 2,
+        "page_end": 2,
+        "chunk_id": "2312.10997_dcd1d776_c0003"
+      }
+    ],
+    "seconds": 11.9,
+    "status": "success",
+    "retrieval_hit_at_5": false,
+    "page_hit_at_5": false,
+    "cited_evidence_page": false,
+    "citation_valid": false,
+    "citation_count": 0,
+    "invalid_citations": [],
+    "keyword_recall": 0.667,
+    "matched_keywords": [
+      "RAG framework",
+      "mathematical formulation"
+    ]
+  },
+  {
+    "index": 14,
+    "question": "What specific knowledge retrieval actions can be triggered by the confidence degree from CRAG's retrieval evaluator, and what is done for some of these actions?",
+    "expected_answer": "The confidence degree from CRAG's retrieval evaluator can trigger knowledge retrieval actions of {Correct, Incorrect, Ambiguous}. For the 'Incorrect' and 'Ambiguous' actions, large-scale web searches are integrated as a strategic extension to broaden the spectrum of retrieved information and complement the initially obtained documents.",
+    "expected_paper_id": "2401.15884",
+    "expected_pages": [
+      1,
+      2
+    ],
+    "run": {
+      "date": "2026-12-01",
+      "model": "gemini-3.5-flash-lite",
+      "k": 5,
+      "rerank": true,
+      "rerank_pool": 40
+    },
+    "generated_answer": "Based on the provided excerpts, the retrieval evaluator's confidence degree triggers three specific knowledge retrieval actions: **[CORRECT]**, **[INCORRECT]**, and **[AMBIGUOUS]** [S1][S4]. \n\nHere is what is done for each action:\n\n* **[CORRECT]**: When the confidence score of at least one retrieved document is above the upper threshold, the retrieval is deemed correct [S1]. Because retrieved documents inevitably contain some noisy knowledge strips, a knowledge refinement method is used to extract the most critical knowledge strips [S1].\n* **[INCORRECT]**: When the confidence scores of all retrieved documents are below the lower threshold, the retrieval is judged to be inaccurate or irrelevant [S1][S5]. To correct this, a web search is introduced to find and seek new sources of knowledge from the Internet [S1][S5].\n* **[AMBIGUOUS]**: When the retrieval accuracy is hard to distinguish and falls between the thresholds, an intermediate \"Ambiguous\" action is executed [S1][S5]. Because the evaluator is not confident, both internal knowledge refinement (as done in the Correct action) and external web search (as done in the Incorrect action) are combined to complement each other [S1][S5].",
+    "sources": [
+      {
+        "n": 1,
+        "paper_title": "Corrective Retrieval Augmented Generation (CRAG)",
+        "paper_id": "2401.15884",
+        "page_start": 5,
+        "page_end": 5,
+        "chunk_id": "2401.15884_dcd1d776_c0010"
+      },
+      {
+        "n": 2,
+        "paper_title": "Corrective Retrieval Augmented Generation (CRAG)",
+        "paper_id": "2401.15884",
+        "page_start": 10,
+        "page_end": 10,
+        "chunk_id": "2401.15884_dcd1d776_c0022"
+      },
+      {
+        "n": 3,
+        "paper_title": "Corrective Retrieval Augmented Generation (CRAG)",
+        "paper_id": "2401.15884",
+        "page_start": 1,
+        "page_end": 1,
+        "chunk_id": "2401.15884_dcd1d776_c0000"
+      },
+      {
+        "n": 4,
+        "paper_title": "Corrective Retrieval Augmented Generation (CRAG)",
+        "paper_id": "2401.15884",
+        "page_start": 4,
+        "page_end": 4,
+        "chunk_id": "2401.15884_dcd1d776_c0008"
+      },
+      {
+        "n": 5,
+        "paper_title": "Corrective Retrieval Augmented Generation (CRAG)",
+        "paper_id": "2401.15884",
+        "page_start": 5,
+        "page_end": 5,
+        "chunk_id": "2401.15884_dcd1d776_c0011"
+      }
+    ],
+    "seconds": 32.6,
+    "status": "success",
+    "retrieval_hit_at_5": true,
+    "page_hit_at_5": true,
+    "cited_evidence_page": false,
+    "citation_valid": true,
+    "citation_count": 3,
+    "invalid_citations": [],
+    "keyword_recall": 0.75,
+    "matched_keywords": [
+      "retrieval evaluator",
+      "confidence degree",
+      "knowledge retrieval actions"
+    ]
+  },
+  {
+    "index": 15,
+    "question": "On what types of tasks and datasets was CRAG evaluated, and what were the general findings regarding its performance compared to other RAG approaches?",
+    "expected_answer": "CRAG was evaluated on four datasets (PopQA, Biography, Pub Health, and Arc-Challenge) covering both short- and long-form generation tasks. The general findings were that CRAG significantly improves the performance of RAG-based approaches, including standard RAG and state-of-the-art Self-RAG, demonstrating its generalizability.",
+    "expected_paper_id": "2401.15884",
+    "expected_pages": [
+      1,
+      2
+    ],
+    "run": {
+      "date": "2026-12-01",
+      "model": "gemini-3.5-flash-lite",
+      "k": 5,
+      "rerank": true,
+      "rerank_pool": 40
+    },
+    "generated_answer": "Based on the provided excerpts, CRAG was evaluated on four datasets covering both short- and long-form generation tasks [S4]:\n\n1. **PopQA**: A short-form entity generation task evaluated using accuracy [S1][S3].\n2. **Biography**: A long-form generation task evaluated using FactScore [S1][S3].\n3. **PubHealth**: A true-or-false health care domain question task evaluated using accuracy [S1][S3].\n4. **Arc-Challenge**: A multiple-choice commonsense science question task evaluated using accuracy [S1][S3].\n\n**General findings regarding its performance:**\n* CRAG significantly improves the performance of standard RAG and state-of-the-art Self-RAG, demonstrating generalizability across short- and long-form generation tasks [S2][S3].\n* When based on SelfRAG-LLaMA2-7b, CRAG outperformed RAG by margins of 7.0% on PopQA, 14.9% FactScore on Biography, 36.6% on PubHealth, and 15.4% on Arc-Challenge [S3]. When based on LLaMA2-hf-7b, it outperformed RAG by 4.4% on PopQA, 2.8% FactScore on Biography, and 10.3% on Arc-Challenge [S3].\n* Compared directly to the state-of-the-art Self-RAG, Self-CRAG achieved higher performance margins across these benchmarks depending on the underlying model configuration (e.g., outperforming Self-RAG by 20.0% accuracy on PopQA and 36.9% FactScore on Biography when based on LLaMA2-hf-7b) [S3].\n* CRAG also exhibited greater flexibility and robustness when replacing the underlying LLM generator compared to Self-RAG [S3].",
+    "sources": [
+      {
+        "n": 1,
+        "paper_title": "Corrective Retrieval Augmented Generation (CRAG)",
+        "paper_id": "2401.15884",
+        "page_start": 15,
+        "page_end": 15,
+        "chunk_id": "2401.15884_dcd1d776_c0035"
+      },
+      {
+        "n": 2,
+        "paper_title": "Corrective Retrieval Augmented Generation (CRAG)",
+        "paper_id": "2401.15884",
+        "page_start": 2,
+        "page_end": 2,
+        "chunk_id": "2401.15884_dcd1d776_c0003"
+      },
+      {
+        "n": 3,
+        "paper_title": "Corrective Retrieval Augmented Generation (CRAG)",
+        "paper_id": "2401.15884",
+        "page_start": 8,
+        "page_end": 8,
+        "chunk_id": "2401.15884_dcd1d776_c0016"
+      },
+      {
+        "n": 4,
+        "paper_title": "Corrective Retrieval Augmented Generation (CRAG)",
+        "paper_id": "2401.15884",
+        "page_start": 1,
+        "page_end": 1,
+        "chunk_id": "2401.15884_dcd1d776_c0000"
+      },
+      {
+        "n": 5,
+        "paper_title": "Corrective Retrieval Augmented Generation (CRAG)",
+        "paper_id": "2401.15884",
+        "page_start": 6,
+        "page_end": 6,
+        "chunk_id": "2401.15884_dcd1d776_c0013"
+      }
+    ],
+    "seconds": 14.8,
+    "status": "success",
+    "retrieval_hit_at_5": true,
+    "page_hit_at_5": true,
+    "cited_evidence_page": true,
+    "citation_valid": true,
+    "citation_count": 4,
+    "invalid_citations": [],
+    "keyword_recall": 0.6,
+    "matched_keywords": [
+      "performance",
+      "datasets",
+      "generalizability"
+    ]
+  },
+  {
+    "index": 16,
+    "question": "What is the primary function of the \"decompose-then-recompose algorithm\" in CRAG?",
+    "expected_answer": "The \"decompose-then-recompose algorithm\" is designed for retrieved documents to selectively focus on key information and filter out irrelevant information, thereby optimizing the extraction of key insights and minimizing the inclusion of non-essential elements to enhance the utilization of retrieved data.",
+    "expected_paper_id": "2401.15884",
+    "expected_pages": [
+      1,
+      2
+    ],
+    "run": {
+      "date": "2026-12-01",
+      "model": "gemini-3.5-flash-lite",
+      "k": 5,
+      "rerank": true,
+      "rerank_pool": 40
+    },
+    "generated_answer": "Based on the provided excerpts, the primary functions of the decompose-then-recompose algorithm in CRAG are to:\n\n* Eliminate redundant and non-essential contexts contained in retrieved documents that are unhelpful for RAG [S1].\n* Refine retrieved information to optimize the extraction of key insights [S1].\n* Selectively focus on key information and filter out irrelevant information in the retrieved documents [S2].",
+    "sources": [
+      {
+        "n": 1,
+        "paper_title": "Corrective Retrieval Augmented Generation (CRAG)",
+        "paper_id": "2401.15884",
+        "page_start": 2,
+        "page_end": 2,
+        "chunk_id": "2401.15884_dcd1d776_c0002"
+      },
+      {
+        "n": 2,
+        "paper_title": "Corrective Retrieval Augmented Generation (CRAG)",
+        "paper_id": "2401.15884",
+        "page_start": 1,
+        "page_end": 1,
+        "chunk_id": "2401.15884_dcd1d776_c0000"
+      },
+      {
+        "n": 3,
+        "paper_title": "Corrective Retrieval Augmented Generation (CRAG)",
+        "paper_id": "2401.15884",
+        "page_start": 5,
+        "page_end": 5,
+        "chunk_id": "2401.15884_dcd1d776_c0010"
+      },
+      {
+        "n": 4,
+        "paper_title": "Corrective Retrieval Augmented Generation (CRAG)",
+        "paper_id": "2401.15884",
+        "page_start": 2,
+        "page_end": 2,
+        "chunk_id": "2401.15884_dcd1d776_c0003"
+      },
+      {
+        "n": 5,
+        "paper_title": "Corrective Retrieval Augmented Generation (CRAG)",
+        "paper_id": "2401.15884",
+        "page_start": 10,
+        "page_end": 10,
+        "chunk_id": "2401.15884_dcd1d776_c0021"
+      }
+    ],
+    "seconds": 24.3,
+    "status": "success",
+    "retrieval_hit_at_5": true,
+    "page_hit_at_5": true,
+    "cited_evidence_page": true,
+    "citation_valid": true,
+    "citation_count": 2,
+    "invalid_citations": [],
+    "keyword_recall": 0.75,
+    "matched_keywords": [
+      "decompose-then-recompose algorithm",
+      "key insights",
+      "retrieved documents"
+    ]
+  },
+  {
+    "index": 17,
+    "question": "How many in-context examples does ReAct typically require to achieve its reported performance advantages on interactive decision-making benchmarks like ALFWorld and WebShop?",
+    "expected_answer": "ReAct typically requires only one or two in-context examples to outperform imitation and reinforcement learning methods on interactive decision-making benchmarks like ALFWorld and WebShop.",
+    "expected_paper_id": "2210.03629",
+    "expected_pages": [
+      1
+    ],
+    "run": {
+      "date": "2026-12-01",
+      "model": "gemini-3.5-flash-lite",
+      "k": 5,
+      "rerank": true,
+      "rerank_pool": 40
+    },
+    "generated_answer": "To achieve its reported performance advantages on the interactive decision-making benchmarks ALFWorld and WebShop, ReAct requires only one to two (or up to three) in-context examples [S2, S4, S5]. Specifically:\n- On WebShop and ALFWorld, ReAct is prompted using one or two in-context examples [S2, S5]. \n- On ALFWorld specifically, three trajectories from the training set are randomly annotated as prompts for each task type [S4].",
+    "sources": [
+      {
+        "n": 1,
+        "paper_title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+        "paper_id": "2210.03629",
+        "page_start": 8,
+        "page_end": 8,
+        "chunk_id": "2210.03629_dcd1d776_c0020"
+      },
+      {
+        "n": 2,
+        "paper_title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+        "paper_id": "2210.03629",
+        "page_start": 3,
+        "page_end": 3,
+        "chunk_id": "2210.03629_dcd1d776_c0007"
+      },
+      {
+        "n": 3,
+        "paper_title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+        "paper_id": "2210.03629",
+        "page_start": 4,
+        "page_end": 4,
+        "chunk_id": "2210.03629_dcd1d776_c0010"
+      },
+      {
+        "n": 4,
+        "paper_title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+        "paper_id": "2210.03629",
+        "page_start": 7,
+        "page_end": 7,
+        "chunk_id": "2210.03629_dcd1d776_c0017"
+      },
+      {
+        "n": 5,
+        "paper_title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+        "paper_id": "2210.03629",
+        "page_start": 1,
+        "page_end": 1,
+        "chunk_id": "2210.03629_dcd1d776_c0000"
+      }
+    ],
+    "seconds": 14.4,
+    "status": "success",
+    "retrieval_hit_at_5": true,
+    "page_hit_at_5": true,
+    "cited_evidence_page": true,
+    "citation_valid": true,
+    "citation_count": 3,
+    "invalid_citations": [],
+    "keyword_recall": 0.75,
+    "matched_keywords": [
+      "in-context examples",
+      "ALFWorld",
+      "WebShop"
+    ]
+  },
+  {
+    "index": 18,
+    "question": "What is the core methodology of the ReAct paradigm for task solving with language models?",
+    "expected_answer": "ReAct prompts large language models (LLMs) to generate both verbal reasoning traces and task-specific actions in an interleaved manner. This allows for dynamic reasoning to create, maintain, and adjust plans, while also interacting with external environments to gather additional information.",
+    "expected_paper_id": "2210.03629",
+    "expected_pages": [
+      1,
+      2
+    ],
+    "run": {
+      "date": "2026-12-01",
+      "model": "gemini-3.5-flash-lite",
+      "k": 5,
+      "rerank": true,
+      "rerank_pool": 40
+    },
+    "generated_answer": "The core methodology of the ReAct paradigm is to prompt language models to generate both verbal reasoning traces (thoughts) and actions pertaining to a task in an interleaved manner [S1]. \n\nSpecifically, ReAct augments an agent's standard action space ($\\mathcal{A}$) with a language space ($\\mathcal{L}$), creating an augmented action space of $\\hat{\\mathcal{A}} = \\mathcal{A} \\cup \\mathcal{L}$ [S2]. An action in the language space (a thought or reasoning trace) does not affect the external environment or provide observation feedback; instead, it allows the model to:\n* Perform dynamic reasoning to create, maintain, and adjust high-level plans for acting (**reason to act**) [S1, S2].\n* Interact with external environments (such as a Wikipedia API) to incorporate additional information into its reasoning (**act to reason**) [S1, S5].",
+    "sources": [
+      {
+        "n": 1,
+        "paper_title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+        "paper_id": "2210.03629",
+        "page_start": 2,
+        "page_end": 2,
+        "chunk_id": "2210.03629_dcd1d776_c0006"
+      },
+      {
+        "n": 2,
+        "paper_title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+        "paper_id": "2210.03629",
+        "page_start": 3,
+        "page_end": 3,
+        "chunk_id": "2210.03629_dcd1d776_c0008"
+      },
+      {
+        "n": 3,
+        "paper_title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+        "paper_id": "2210.03629",
+        "page_start": 9,
+        "page_end": 9,
+        "chunk_id": "2210.03629_dcd1d776_c0024"
+      },
+      {
+        "n": 4,
+        "paper_title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+        "paper_id": "2210.03629",
+        "page_start": 3,
+        "page_end": 3,
+        "chunk_id": "2210.03629_dcd1d776_c0007"
+      },
+      {
+        "n": 5,
+        "paper_title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+        "paper_id": "2210.03629",
+        "page_start": 4,
+        "page_end": 4,
+        "chunk_id": "2210.03629_dcd1d776_c0010"
+      }
+    ],
+    "seconds": 15.0,
+    "status": "success",
+    "retrieval_hit_at_5": true,
+    "page_hit_at_5": true,
+    "cited_evidence_page": true,
+    "citation_valid": true,
+    "citation_count": 3,
+    "invalid_citations": [],
+    "keyword_recall": 0.8,
+    "matched_keywords": [
+      "interleaved",
+      "reasoning traces",
+      "actions",
+      "methodology"
+    ]
+  },
+  {
+    "index": 19,
+    "question": "Summarize the primary benefits and performance gains of ReAct compared to baseline methods like Chain-of-Thought (CoT) and Act-only approaches, across the evaluated benchmarks.",
+    "expected_answer": "ReAct demonstrates improved performance across question answering (HotpotQA) and fact verification (Fever) by overcoming hallucination and error propagation, and on interactive decision-making (ALFWorld, WebShop) with absolute success rate improvements of 34% and 10% respectively over imitation/reinforcement learning. It also offers enhanced human interpretability, trustworthiness, and diagnosability due to its explicit reasoning traces.",
+    "expected_paper_id": "2210.03629",
+    "expected_pages": [
+      1,
+      3
+    ],
+    "run": {
+      "date": "2026-12-01",
+      "model": "gemini-3.5-flash-lite",
+      "k": 5,
+      "rerank": true,
+      "rerank_pool": 40
+    },
+    "generated_answer": "Based on the provided excerpts, the primary benefits and performance gains of ReAct compared to baseline methods include:\n\n* **Synergy of Internal and External Information:** Unlike Chain-of-Thought (CoT), which relies solely on internal knowledge and can suffer from hallucinated facts or thoughts, ReAct synergizes verbal reasoning with task-specific actions (such as interacting with a Wikipedia API) to gather external information, resulting in a more factual and grounded problem-solving process [S1][S2][S5].\n* **Performance on Question Answering and Fact Verification:** On HotPotQA and Fever, ReAct outperforms vanilla action-generation models (Act) and is competitive with CoT [S1]. Combining ReAct with CoT-SC yields the best overall performance [S1]. Specifically, ReAct overcomes prevalent issues of hallucination and error propagation found in CoT reasoning [S5].\n* **Performance on Interactive Decision Making:** On the ALFWorld and WebShop benchmarks, one- or two-shot ReAct prompting outperforms imitation or reinforcement learning methods trained with $10^3 \\sim 10^5$ task instances, achieving absolute improvements in success rates of 34% and 10%, respectively [S1]. On WebShop, ReAct's sparse reasoning helps bridge the gap between noisy observations and actions to identify instruction-relevant products [S3].\n* **Advantages over Acting-Only (Act):** ReAct consistently outperforms the Act baseline on HotpotQA and Fever, demonstrating that reasoning traces are valuable for guiding actions and synthesizing final answers [S2]. \n* **Advantages over Dense Feedback / Inner Monologue (ReAct-IM):** ReAct substantially outperforms Inner Monologue-style prompting (71 vs. 53 overall success rate across tasks) because its flexible and sparse reasoning allows for high-level goal decomposition and commonsense reasoning, whereas IM-style prompts often make mistakes regarding subgoal completion and object placement [S3].\n* **Interpretability, Trustworthiness, and Diagnosability:** The combination of reasoning and acting improves model interpretability, trustworthiness, and diagnosability. Humans can readily distinguish between the model's internal knowledge and external environment observations, as well as inspect reasoning traces to understand the basis of the model's actions [S1].",
+    "sources": [
+      {
+        "n": 1,
+        "paper_title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+        "paper_id": "2210.03629",
+        "page_start": 3,
+        "page_end": 3,
+        "chunk_id": "2210.03629_dcd1d776_c0007"
+      },
+      {
+        "n": 2,
+        "paper_title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+        "paper_id": "2210.03629",
+        "page_start": 5,
+        "page_end": 5,
+        "chunk_id": "2210.03629_dcd1d776_c0013"
+      },
+      {
+        "n": 3,
+        "paper_title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+        "paper_id": "2210.03629",
+        "page_start": 8,
+        "page_end": 8,
+        "chunk_id": "2210.03629_dcd1d776_c0020"
+      },
+      {
+        "n": 4,
+        "paper_title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+        "paper_id": "2210.03629",
+        "page_start": 5,
+        "page_end": 5,
+        "chunk_id": "2210.03629_dcd1d776_c0012"
+      },
+      {
+        "n": 5,
+        "paper_title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+        "paper_id": "2210.03629",
+        "page_start": 1,
+        "page_end": 1,
+        "chunk_id": "2210.03629_dcd1d776_c0000"
+      }
+    ],
+    "seconds": 13.1,
+    "status": "success",
+    "retrieval_hit_at_5": true,
+    "page_hit_at_5": true,
+    "cited_evidence_page": true,
+    "citation_valid": true,
+    "citation_count": 4,
+    "invalid_citations": [],
+    "keyword_recall": 1.0,
+    "matched_keywords": [
+      "performance gains",
+      "interpretability",
+      "hallucination",
+      "error propagation",
+      "HotpotQA",
+      "ALFWorld",
+      "WebShop"
+    ]
+  },
+  {
+    "index": 20,
+    "question": "What core abilities does the ReAct paradigm aim to synergize within language models?",
+    "expected_answer": "The ReAct paradigm aims to synergize reasoning and acting in language models by enabling them to generate both verbal reasoning traces and task-specific actions in an interleaved fashion.",
+    "expected_paper_id": "2210.03629",
+    "expected_pages": [
+      1,
+      2,
+      3
+    ],
+    "run": {
+      "date": "2026-12-01",
+      "model": "gemini-3.5-flash-lite",
+      "k": 5,
+      "rerank": true,
+      "rerank_pool": 40
+    },
+    "generated_answer": "The ReAct paradigm aims to synergize **reasoning** and **acting** within language models [S2][S4]. Specifically, it prompts models to generate both verbal reasoning traces (thoughts) and task-specific actions in an interleaved manner, allowing the model to reason in order to act (create, maintain, and adjust high-level plans) and act in order to reason (interact with external environments to incorporate additional information into reasoning) [S4].",
+    "sources": [
+      {
+        "n": 1,
+        "paper_title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+        "paper_id": "2210.03629",
+        "page_start": 4,
+        "page_end": 4,
+        "chunk_id": "2210.03629_dcd1d776_c0010"
+      },
+      {
+        "n": 2,
+        "paper_title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+        "paper_id": "2210.03629",
+        "page_start": 9,
+        "page_end": 9,
+        "chunk_id": "2210.03629_dcd1d776_c0024"
+      },
+      {
+        "n": 3,
+        "paper_title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+        "paper_id": "2210.03629",
+        "page_start": 3,
+        "page_end": 3,
+        "chunk_id": "2210.03629_dcd1d776_c0007"
+      },
+      {
+        "n": 4,
+        "paper_title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+        "paper_id": "2210.03629",
+        "page_start": 2,
+        "page_end": 2,
+        "chunk_id": "2210.03629_dcd1d776_c0006"
+      },
+      {
+        "n": 5,
+        "paper_title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+        "paper_id": "2210.03629",
+        "page_start": 3,
+        "page_end": 3,
+        "chunk_id": "2210.03629_dcd1d776_c0008"
+      }
+    ],
+    "seconds": 10.3,
+    "status": "success",
+    "retrieval_hit_at_5": true,
+    "page_hit_at_5": true,
+    "cited_evidence_page": true,
+    "citation_valid": true,
+    "citation_count": 2,
+    "invalid_citations": [],
+    "keyword_recall": 0.8,
+    "matched_keywords": [
+      "ReAct",
+      "reasoning",
+      "acting",
+      "language models"
+    ]
+  },
+  {
+    "index": 21,
+    "question": "How does the memory and compute requirement of Transformer-based language models scale with sequence length?",
+    "expected_answer": "Transformer-based language models typically require memory and compute that increases quadratically in sequence length.",
+    "expected_paper_id": "2307.03172",
+    "expected_pages": [
+      1
+    ],
+    "run": {
+      "date": "2026-12-01",
+      "model": "gemini-3.5-flash-lite",
+      "k": 5,
+      "rerank": true,
+      "rerank_pool": 40
+    },
+    "generated_answer": "The memory and compute requirements of Transformer-based language models scale quadratically with sequence length [S1, S4].",
+    "sources": [
+      {
+        "n": 1,
+        "paper_title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+        "paper_id": "2205.14135",
+        "page_start": 1,
+        "page_end": 1,
+        "chunk_id": "2205.14135_dcd1d776_c0001"
+      },
+      {
+        "n": 2,
+        "paper_title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+        "paper_id": "2205.14135",
+        "page_start": 7,
+        "page_end": 7,
+        "chunk_id": "2205.14135_dcd1d776_c0018"
+      },
+      {
+        "n": 3,
+        "paper_title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+        "paper_id": "2205.14135",
+        "page_start": 3,
+        "page_end": 3,
+        "chunk_id": "2205.14135_dcd1d776_c0005"
+      },
+      {
+        "n": 4,
+        "paper_title": "Lost in the Middle: How Language Models Use Long Contexts",
+        "paper_id": "2307.03172",
+        "page_start": 1,
+        "page_end": 1,
+        "chunk_id": "2307.03172_dcd1d776_c0001"
+      },
+      {
+        "n": 5,
+        "paper_title": "LoRA: Low-Rank Adaptation of Large Language Models",
+        "paper_id": "2106.09685",
+        "page_start": 4,
+        "page_end": 4,
+        "chunk_id": "2106.09685_dcd1d776_c0007"
+      }
+    ],
+    "seconds": 17.8,
+    "status": "success",
+    "retrieval_hit_at_5": true,
+    "page_hit_at_5": true,
+    "cited_evidence_page": true,
+    "citation_valid": true,
+    "citation_count": 2,
+    "invalid_citations": [],
+    "keyword_recall": 0.8,
+    "matched_keywords": [
+      "Transformer",
+      "sequence length",
+      "memory",
+      "compute"
+    ]
+  },
+  {
+    "index": 22,
+    "question": "In the multi-document question answering task, how did the authors control the input context length and the position of the relevant information?",
+    "expected_answer": "The authors controlled the input context length by changing the number of documents in the input context (akin to retrieving more or fewer documents in RAG) and controlled the position of the relevant information by changing the order of the documents to place the relevant document at the beginning, middle, or end of the context.",
+    "expected_paper_id": "2307.03172",
+    "expected_pages": [
+      2
+    ],
+    "run": {
+      "date": "2026-12-01",
+      "model": "gemini-3.5-flash-lite",
+      "k": 5,
+      "rerank": true,
+      "rerank_pool": 40
+    },
+    "generated_answer": "In the multi-document question answering task, the authors controlled the input context length and the position of the relevant information as follows:\n\n* **Input context length:** Controlled by changing the number of documents in the input context (akin to retrieving more or less documents in retrieval-augmented generation) [S1, S2].\n* **Position of the relevant information:** Controlled by changing the order of the documents to place the relevant document at the beginning, middle, or end of the input context [S1].",
+    "sources": [
+      {
+        "n": 1,
+        "paper_title": "Lost in the Middle: How Language Models Use Long Contexts",
+        "paper_id": "2307.03172",
+        "page_start": 2,
+        "page_end": 2,
+        "chunk_id": "2307.03172_dcd1d776_c0002"
+      },
+      {
+        "n": 2,
+        "paper_title": "Lost in the Middle: How Language Models Use Long Contexts",
+        "paper_id": "2307.03172",
+        "page_start": 3,
+        "page_end": 3,
+        "chunk_id": "2307.03172_dcd1d776_c0005"
+      },
+      {
+        "n": 3,
+        "paper_title": "Lost in the Middle: How Language Models Use Long Contexts",
+        "paper_id": "2307.03172",
+        "page_start": 2,
+        "page_end": 2,
+        "chunk_id": "2307.03172_dcd1d776_c0003"
+      },
+      {
+        "n": 4,
+        "paper_title": "Lost in the Middle: How Language Models Use Long Contexts",
+        "paper_id": "2307.03172",
+        "page_start": 5,
+        "page_end": 5,
+        "chunk_id": "2307.03172_dcd1d776_c0011"
+      },
+      {
+        "n": 5,
+        "paper_title": "Lost in the Middle: How Language Models Use Long Contexts",
+        "paper_id": "2307.03172",
+        "page_start": 6,
+        "page_end": 6,
+        "chunk_id": "2307.03172_dcd1d776_c0014"
+      }
+    ],
+    "seconds": 14.0,
+    "status": "success",
+    "retrieval_hit_at_5": true,
+    "page_hit_at_5": true,
+    "cited_evidence_page": true,
+    "citation_valid": true,
+    "citation_count": 2,
+    "invalid_citations": [],
+    "keyword_recall": 0.4,
+    "matched_keywords": [
+      "multi-document question answering",
+      "input context length"
+    ]
+  },
+  {
+    "index": 23,
+    "question": "What is the primary finding regarding how language models use long contexts, and what trade-off does it highlight for prompting LMs with extensive information?",
+    "expected_answer": "The primary finding is a distinctive U-shaped performance curve, where language models perform best when relevant information occurs at the very beginning (primacy bias) or end (recency bias) of the input context, and significantly degrade when models must access information in the middle. This highlights a trade-off: providing more information may help perform the downstream task, but it also increases the amount of content the model must reason over, potentially decreasing accuracy, especially if critical information is lost in the middle.",
+    "expected_paper_id": "2307.03172",
+    "expected_pages": [
+      1,
+      2
+    ],
+    "run": {
+      "date": "2026-12-01",
+      "model": "gemini-3.5-flash-lite",
+      "k": 5,
+      "rerank": true,
+      "rerank_pool": 40
+    },
+    "generated_answer": "Based on the provided excerpts, the primary findings and trade-offs regarding how language models use long contexts are:\n\n* **Performance Degradation and U-Shaped Curves:** Language models do not robustly use information in long input contexts [S2, S3]. Model performance exhibits a distinctive U-shaped curve, being highest when relevant information is placed at the very beginning (primacy bias) or the end (recency bias) of the input context, and significantly degrading when models must access and use information located in the middle of long contexts [S2, S4, S5]. \n* **The Prompting Trade-Off:** Providing language models with longer input contexts involves a trade-off: while more information may help perform a downstream task, it also increases the amount of content the model must reason over, which can potentially decrease accuracy [S1]. Furthermore, current models fail to effectively use additional retrieved documents (e.g., performance saturates long before retriever recall does) [S1].",
+    "sources": [
+      {
+        "n": 1,
+        "paper_title": "Lost in the Middle: How Language Models Use Long Contexts",
+        "paper_id": "2307.03172",
+        "page_start": 3,
+        "page_end": 3,
+        "chunk_id": "2307.03172_dcd1d776_c0005"
+      },
+      {
+        "n": 2,
+        "paper_title": "Lost in the Middle: How Language Models Use Long Contexts",
+        "paper_id": "2307.03172",
+        "page_start": 1,
+        "page_end": 1,
+        "chunk_id": "2307.03172_dcd1d776_c0000"
+      },
+      {
+        "n": 3,
+        "paper_title": "Lost in the Middle: How Language Models Use Long Contexts",
+        "paper_id": "2307.03172",
+        "page_start": 11,
+        "page_end": 11,
+        "chunk_id": "2307.03172_dcd1d776_c0026"
+      },
+      {
+        "n": 4,
+        "paper_title": "Lost in the Middle: How Language Models Use Long Contexts",
+        "paper_id": "2307.03172",
+        "page_start": 2,
+        "page_end": 2,
+        "chunk_id": "2307.03172_dcd1d776_c0002"
+      },
+      {
+        "n": 5,
+        "paper_title": "Lost in the Middle: How Language Models Use Long Contexts",
+        "paper_id": "2307.03172",
+        "page_start": 2,
+        "page_end": 2,
+        "chunk_id": "2307.03172_dcd1d776_c0003"
+      }
+    ],
+    "seconds": 19.7,
+    "status": "success",
+    "retrieval_hit_at_5": true,
+    "page_hit_at_5": true,
+    "cited_evidence_page": true,
+    "citation_valid": true,
+    "citation_count": 5,
+    "invalid_citations": [],
+    "keyword_recall": 0.833,
+    "matched_keywords": [
+      "long contexts",
+      "primacy bias",
+      "recency bias",
+      "trade-off",
+      "performance degradation"
+    ]
+  },
+  {
+    "index": 24,
+    "question": "The paper identifies 'primacy bias' and 'recency bias' in language models' use of long contexts. What do these terms refer to in this context?",
+    "expected_answer": "In the context of language models using long inputs, 'primacy bias' refers to the phenomenon where models perform better when relevant information is placed at the very beginning of the input context, while 'recency bias' refers to better performance when relevant information is at the very end of the input context.",
+    "expected_paper_id": "2307.03172",
+    "expected_pages": [
+      1,
+      2
+    ],
+    "run": {
+      "date": "2026-12-01",
+      "model": "gemini-3.5-flash-lite",
+      "k": 5,
+      "rerank": true,
+      "rerank_pool": 40
+    },
+    "generated_answer": "In the context of language models using long input contexts, **primacy bias** refers to the phenomenon where model performance is highest when relevant information occurs at the very beginning of the input context [S1]. **Recency bias** refers to the phenomenon where model performance is similarly highest when relevant information is placed at the very end of the input context [S1].",
+    "sources": [
+      {
+        "n": 1,
+        "paper_title": "Lost in the Middle: How Language Models Use Long Contexts",
+        "paper_id": "2307.03172",
+        "page_start": 2,
+        "page_end": 2,
+        "chunk_id": "2307.03172_dcd1d776_c0003"
+      },
+      {
+        "n": 2,
+        "paper_title": "Lost in the Middle: How Language Models Use Long Contexts",
+        "paper_id": "2307.03172",
+        "page_start": 1,
+        "page_end": 1,
+        "chunk_id": "2307.03172_dcd1d776_c0001"
+      },
+      {
+        "n": 3,
+        "paper_title": "Lost in the Middle: How Language Models Use Long Contexts",
+        "paper_id": "2307.03172",
+        "page_start": 2,
+        "page_end": 2,
+        "chunk_id": "2307.03172_dcd1d776_c0002"
+      },
+      {
+        "n": 4,
+        "paper_title": "Lost in the Middle: How Language Models Use Long Contexts",
+        "paper_id": "2307.03172",
+        "page_start": 1,
+        "page_end": 1,
+        "chunk_id": "2307.03172_dcd1d776_c0000"
+      },
+      {
+        "n": 5,
+        "paper_title": "Lost in the Middle: How Language Models Use Long Contexts",
+        "paper_id": "2307.03172",
+        "page_start": 11,
+        "page_end": 11,
+        "chunk_id": "2307.03172_dcd1d776_c0026"
+      }
+    ],
+    "seconds": 15.3,
+    "status": "success",
+    "retrieval_hit_at_5": true,
+    "page_hit_at_5": true,
+    "cited_evidence_page": true,
+    "citation_valid": true,
+    "citation_count": 1,
+    "invalid_citations": [],
+    "keyword_recall": 0.833,
+    "matched_keywords": [
+      "primacy bias",
+      "recency bias",
+      "relevant information",
+      "input context",
+      "performance"
+    ]
+  },
+  {
+    "index": 25,
+    "question": "How is the final faithfulness score (F) computed in the Ragas framework, based on the verified statements from the generated answer and the retrieved context?",
+    "expected_answer": "The final faithfulness score, F, is computed as the ratio of the number of statements (si) from the generated answer that can be inferred from the context (c(q)) to the total number of statements extracted from the answer. Mathematically, F = |{si ∈ S | v(si, c(q)) = Yes}| / |S(as(q))|.",
+    "expected_paper_id": "2309.15217",
+    "expected_pages": [
+      3
+    ],
+    "run": {
+      "date": "2026-12-01",
+      "model": "gemini-3.5-flash-lite",
+      "k": 5,
+      "rerank": true,
+      "rerank_pool": 40
+    },
+    "generated_answer": "Based on the provided excerpts, there is no mention of the specific formula or calculation method for the final faithfulness score ($F$) using the verified statements and retrieved context. The excerpts only state that faithfulness is estimated by first using an LLM to extract a set of statements $S(as(q))$ from the generated answer [S4].",
+    "sources": [
+      {
+        "n": 1,
+        "paper_title": "RAGAS: Automated Evaluation of Retrieval Augmented Generation",
+        "paper_id": "2309.15217",
+        "page_start": 5,
+        "page_end": 5,
+        "chunk_id": "2309.15217_dcd1d776_c0009"
+      },
+      {
+        "n": 2,
+        "paper_title": "RAGAS: Automated Evaluation of Retrieval Augmented Generation",
+        "paper_id": "2309.15217",
+        "page_start": 2,
+        "page_end": 2,
+        "chunk_id": "2309.15217_dcd1d776_c0002"
+      },
+      {
+        "n": 3,
+        "paper_title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+        "paper_id": "2312.10997",
+        "page_start": 12,
+        "page_end": 12,
+        "chunk_id": "2312.10997_dcd1d776_c0030"
+      },
+      {
+        "n": 4,
+        "paper_title": "RAGAS: Automated Evaluation of Retrieval Augmented Generation",
+        "paper_id": "2309.15217",
+        "page_start": 3,
+        "page_end": 3,
+        "chunk_id": "2309.15217_dcd1d776_c0005"
+      },
+      {
+        "n": 5,
+        "paper_title": "Corrective Retrieval Augmented Generation (CRAG)",
+        "paper_id": "2401.15884",
+        "page_start": 3,
+        "page_end": 3,
+        "chunk_id": "2401.15884_dcd1d776_c0006"
+      }
+    ],
+    "seconds": 10.9,
+    "status": "success",
+    "retrieval_hit_at_5": true,
+    "page_hit_at_5": true,
+    "cited_evidence_page": true,
+    "citation_valid": true,
+    "citation_count": 1,
+    "invalid_citations": [],
+    "keyword_recall": 1.0,
+    "matched_keywords": [
+      "faithfulness",
+      "score",
+      "calculation",
+      "formula",
+      "statements"
+    ]
+  },
+  {
+    "index": 26,
+    "question": "What are the two main steps involved in estimating the 'Faithfulness' metric within the Ragas framework?",
+    "expected_answer": "The two main steps involved in estimating faithfulness are: first, using an LLM to extract a set of individual statements from each sentence in the generated answer; and second, for each extracted statement, using another LLM to determine if it can be inferred from the provided context.",
+    "expected_paper_id": "2309.15217",
+    "expected_pages": [
+      3
+    ],
+    "run": {
+      "date": "2026-12-01",
+      "model": "gemini-3.5-flash-lite",
+      "k": 5,
+      "rerank": true,
+      "rerank_pool": 40
+    },
+    "generated_answer": "Based on the provided excerpts, the first step involved in estimating faithfulness within the Ragas framework is to use an LLM to extract a set of statements ($S(as(q))$) from the answer, decomposing longer sentences into shorter and more focused assertions [S1]. \n\n*(Note: The provided excerpts only describe the first step and its prompt in detail [S1], and do not contain the subsequent steps for estimating the faithfulness metric.)*",
+    "sources": [
+      {
+        "n": 1,
+        "paper_title": "RAGAS: Automated Evaluation of Retrieval Augmented Generation",
+        "paper_id": "2309.15217",
+        "page_start": 3,
+        "page_end": 3,
+        "chunk_id": "2309.15217_dcd1d776_c0005"
+      },
+      {
+        "n": 2,
+        "paper_title": "RAGAS: Automated Evaluation of Retrieval Augmented Generation",
+        "paper_id": "2309.15217",
+        "page_start": 5,
+        "page_end": 5,
+        "chunk_id": "2309.15217_dcd1d776_c0010"
+      },
+      {
+        "n": 3,
+        "paper_title": "RAGAS: Automated Evaluation of Retrieval Augmented Generation",
+        "paper_id": "2309.15217",
+        "page_start": 2,
+        "page_end": 2,
+        "chunk_id": "2309.15217_dcd1d776_c0002"
+      },
+      {
+        "n": 4,
+        "paper_title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+        "paper_id": "2312.10997",
+        "page_start": 12,
+        "page_end": 12,
+        "chunk_id": "2312.10997_dcd1d776_c0029"
+      },
+      {
+        "n": 5,
+        "paper_title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+        "paper_id": "2312.10997",
+        "page_start": 15,
+        "page_end": 15,
+        "chunk_id": "2312.10997_dcd1d776_c0036"
+      }
+    ],
+    "seconds": 10.8,
+    "status": "success",
+    "retrieval_hit_at_5": true,
+    "page_hit_at_5": true,
+    "cited_evidence_page": true,
+    "citation_valid": true,
+    "citation_count": 1,
+    "invalid_citations": [],
+    "keyword_recall": 0.5,
+    "matched_keywords": [
+      "faithfulness",
+      "LLM",
+      "statements"
+    ]
+  },
+  {
+    "index": 27,
+    "question": "What core limitations of existing language models and their traditional evaluation methods does the Ragas framework aim to address for Retrieval Augmented Generation (RAG) systems?",
+    "expected_answer": "Ragas addresses the limitations of LLMs regarding their inability to answer questions about recent events or rare knowledge, which RAG systems aim to solve. It also tackles the shortcomings of traditional RAG evaluation methods, such as perplexity or short QA benchmarks, which are often not predictive of downstream performance, inaccessible for closed models (e.g., ChatGPT/GPT-4), or not representative of how the system will be used in practice. Ragas provides a reference-free, automated evaluation framework.",
+    "expected_paper_id": "2309.15217",
+    "expected_pages": [
+      1
+    ],
+    "run": {
+      "date": "2026-12-01",
+      "model": "gemini-3.5-flash-lite",
+      "k": 5,
+      "rerank": true,
+      "rerank_pool": 40
+    },
+    "generated_answer": "Based on the provided excerpts, the Ragas framework aims to address several limitations regarding language models, RAG systems, and their traditional evaluations:\n\n* **Fundamental limitations of LLMs as knowledge bases:** LLMs cannot answer questions about events that occur after their training, and even the largest models struggle to memorize knowledge that is rarely mentioned in their training corpus [S1].\n* **Challenges in evaluating RAG architectures:** Evaluating RAG systems is difficult because it involves multiple dimensions—such as the retrieval system's ability to find relevant and focused context passages, the LLM's faithfulness in exploiting those passages, and the overall generation quality [S1]. Furthermore, implementing RAG requires significant tuning, and traditional evaluation methods like measuring perplexity on a reference corpus are often not predictive of downstream performance and rely on LM probabilities that are inaccessible for closed models like ChatGPT and GPT-4 [S5]. \n* **Limitations of alternative traditional tasks:** Question answering is another common evaluation task, but it usually relies only on datasets with short extractive answers, which may not accurately represent how the system will actually be used [S5].\n* **Reliance on ground truth human annotations:** Traditional evaluation approaches often depend on ground truth human annotations, whereas Ragas provides a suite of metrics to evaluate different dimensions without needing them [S1].",
+    "sources": [
+      {
+        "n": 1,
+        "paper_title": "RAGAS: Automated Evaluation of Retrieval Augmented Generation",
+        "paper_id": "2309.15217",
+        "page_start": 1,
+        "page_end": 1,
+        "chunk_id": "2309.15217_dcd1d776_c0000"
+      },
+      {
+        "n": 2,
+        "paper_title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+        "paper_id": "2312.10997",
+        "page_start": 1,
+        "page_end": 1,
+        "chunk_id": "2312.10997_dcd1d776_c0000"
+      },
+      {
+        "n": 3,
+        "paper_title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+        "paper_id": "2312.10997",
+        "page_start": 15,
+        "page_end": 15,
+        "chunk_id": "2312.10997_dcd1d776_c0036"
+      },
+      {
+        "n": 4,
+        "paper_title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+        "paper_id": "2312.10997",
+        "page_start": 3,
+        "page_end": 3,
+        "chunk_id": "2312.10997_dcd1d776_c0005"
+      },
+      {
+        "n": 5,
+        "paper_title": "RAGAS: Automated Evaluation of Retrieval Augmented Generation",
+        "paper_id": "2309.15217",
+        "page_start": 1,
+        "page_end": 1,
+        "chunk_id": "2309.15217_dcd1d776_c0001"
+      }
+    ],
+    "seconds": 6.8,
+    "status": "success",
+    "retrieval_hit_at_5": true,
+    "page_hit_at_5": true,
+    "cited_evidence_page": true,
+    "citation_valid": true,
+    "citation_count": 2,
+    "invalid_citations": [],
+    "keyword_recall": 0.714,
+    "matched_keywords": [
+      "Ragas",
+      "limitations",
+      "LLMs",
+      "RAG",
+      "evaluation"
+    ]
+  },
+  {
+    "index": 28,
+    "question": "According to the Ragas paper, what does 'Context Relevance' refer to in the evaluation of Retrieval Augmented Generation (RAG) systems?",
+    "expected_answer": "'Context Relevance' refers to the idea that the retrieved context should be focused and contain as little irrelevant information as possible. This is important because feeding long context passages to LLMs incurs cost, and LLMs are often less effective in exploiting information from overly long contexts.",
+    "expected_paper_id": "2309.15217",
+    "expected_pages": [
+      3
+    ],
+    "run": {
+      "date": "2026-12-01",
+      "model": "gemini-3.5-flash-lite",
+      "k": 5,
+      "rerank": true,
+      "rerank_pool": 40
+    },
+    "generated_answer": "Based on the provided excerpts, the Ragas paper introduces \"Context Relevance\" as one of the metrics used to evaluate the dimension of the retrieval system's ability to identify relevant and focused context passages [S1]. However, the specific definition or explanation of what \"Context Relevance\" refers to is not contained within the provided excerpts.",
+    "sources": [
+      {
+        "n": 1,
+        "paper_title": "RAGAS: Automated Evaluation of Retrieval Augmented Generation",
+        "paper_id": "2309.15217",
+        "page_start": 1,
+        "page_end": 1,
+        "chunk_id": "2309.15217_dcd1d776_c0000"
+      },
+      {
+        "n": 2,
+        "paper_title": "Corrective Retrieval Augmented Generation (CRAG)",
+        "paper_id": "2401.15884",
+        "page_start": 2,
+        "page_end": 2,
+        "chunk_id": "2401.15884_dcd1d776_c0002"
+      },
+      {
+        "n": 3,
+        "paper_title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+        "paper_id": "2312.10997",
+        "page_start": 14,
+        "page_end": 14,
+        "chunk_id": "2312.10997_dcd1d776_c0035"
+      },
+      {
+        "n": 4,
+        "paper_title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+        "paper_id": "2312.10997",
+        "page_start": 15,
+        "page_end": 15,
+        "chunk_id": "2312.10997_dcd1d776_c0036"
+      },
+      {
+        "n": 5,
+        "paper_title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+        "paper_id": "2312.10997",
+        "page_start": 1,
+        "page_end": 1,
+        "chunk_id": "2312.10997_dcd1d776_c0000"
+      }
+    ],
+    "seconds": 7.9,
+    "status": "success",
+    "retrieval_hit_at_5": true,
+    "page_hit_at_5": false,
+    "cited_evidence_page": false,
+    "citation_valid": true,
+    "citation_count": 1,
+    "invalid_citations": [],
+    "keyword_recall": 0.4,
+    "matched_keywords": [
+      "Context Relevance",
+      "RAG"
+    ]
+  },
+  {
+    "index": 29,
+    "question": "According to the LoRA paper, for GPT-3 175B, what is an example of a sufficiently low rank (r) for LoRA modules compared to the full rank (d)?",
+    "expected_answer": "For GPT-3 175B, a very low rank (r) can be one or two and still suffice, even when the full rank (d) is as high as 12,288.",
+    "expected_paper_id": "2106.09685",
+    "expected_pages": [
+      2
+    ],
+    "run": {
+      "date": "2026-12-01",
+      "model": "gemini-3.5-flash-lite",
+      "k": 5,
+      "rerank": true,
+      "rerank_pool": 40
+    },
+    "generated_answer": "According to the paper, a very low rank ($r$) for LoRA modules can be one or two, even when the full rank ($d$) is as high as 12,288 [S5].",
+    "sources": [
+      {
+        "n": 1,
+        "paper_title": "LoRA: Low-Rank Adaptation of Large Language Models",
+        "paper_id": "2106.09685",
+        "page_start": 1,
+        "page_end": 1,
+        "chunk_id": "2106.09685_dcd1d776_c0000"
+      },
+      {
+        "n": 2,
+        "paper_title": "LoRA: Low-Rank Adaptation of Large Language Models",
+        "paper_id": "2106.09685",
+        "page_start": 5,
+        "page_end": 5,
+        "chunk_id": "2106.09685_dcd1d776_c0011"
+      },
+      {
+        "n": 3,
+        "paper_title": "LoRA: Low-Rank Adaptation of Large Language Models",
+        "paper_id": "2106.09685",
+        "page_start": 9,
+        "page_end": 9,
+        "chunk_id": "2106.09685_dcd1d776_c0024"
+      },
+      {
+        "n": 4,
+        "paper_title": "LoRA: Low-Rank Adaptation of Large Language Models",
+        "paper_id": "2106.09685",
+        "page_start": 9,
+        "page_end": 9,
+        "chunk_id": "2106.09685_dcd1d776_c0022"
+      },
+      {
+        "n": 5,
+        "paper_title": "LoRA: Low-Rank Adaptation of Large Language Models",
+        "paper_id": "2106.09685",
+        "page_start": 2,
+        "page_end": 2,
+        "chunk_id": "2106.09685_dcd1d776_c0002"
+      }
+    ],
+    "seconds": 17.1,
+    "status": "success",
+    "retrieval_hit_at_5": true,
+    "page_hit_at_5": true,
+    "cited_evidence_page": true,
+    "citation_valid": true,
+    "citation_count": 1,
+    "invalid_citations": [],
+    "keyword_recall": 0.667,
+    "matched_keywords": [
+      "LoRA",
+      "rank",
+      "d",
+      "r"
+    ]
+  },
+  {
+    "index": 30,
+    "question": "How does LoRA initialize its low-rank matrices A and B, and what is its strategy for handling the pre-trained weights during adaptation?",
+    "expected_answer": "LoRA initializes the matrix A with a Gaussian distribution (𝒩(0, 𝜎^2)) and the matrix B to zero. During adaptation, it freezes the pre-trained model weights (W) and only optimizes the injected low-rank matrices A and B.",
+    "expected_paper_id": "2106.09685",
+    "expected_pages": [
+      4
+    ],
+    "run": {
+      "date": "2026-12-01",
+      "model": "gemini-3.5-flash-lite",
+      "k": 5,
+      "rerank": true,
+      "rerank_pool": 40
+    },
+    "generated_answer": "To initialize its low-rank matrices, LoRA uses a random Gaussian initialization for matrix $A$ and a zero initialization for matrix $B$, which ensures that the update $\\Delta W = BA$ is zero at the beginning of training [S1]. \n\nRegarding the pre-trained weights, LoRA keeps them frozen during adaptation so that they do not receive gradient updates [S1][S2].",
+    "sources": [
+      {
+        "n": 1,
+        "paper_title": "LoRA: Low-Rank Adaptation of Large Language Models",
+        "paper_id": "2106.09685",
+        "page_start": 4,
+        "page_end": 4,
+        "chunk_id": "2106.09685_dcd1d776_c0008"
+      },
+      {
+        "n": 2,
+        "paper_title": "LoRA: Low-Rank Adaptation of Large Language Models",
+        "paper_id": "2106.09685",
+        "page_start": 2,
+        "page_end": 2,
+        "chunk_id": "2106.09685_dcd1d776_c0002"
+      },
+      {
+        "n": 3,
+        "paper_title": "LoRA: Low-Rank Adaptation of Large Language Models",
+        "paper_id": "2106.09685",
+        "page_start": 9,
+        "page_end": 9,
+        "chunk_id": "2106.09685_dcd1d776_c0024"
+      },
+      {
+        "n": 4,
+        "paper_title": "LoRA: Low-Rank Adaptation of Large Language Models",
+        "paper_id": "2106.09685",
+        "page_start": 18,
+        "page_end": 18,
+        "chunk_id": "2106.09685_dcd1d776_c0047"
+      },
+      {
+        "n": 5,
+        "paper_title": "LoRA: Low-Rank Adaptation of Large Language Models",
+        "paper_id": "2106.09685",
+        "page_start": 10,
+        "page_end": 10,
+        "chunk_id": "2106.09685_dcd1d776_c0027"
+      }
+    ],
+    "seconds": 20.3,
+    "status": "success",
+    "retrieval_hit_at_5": true,
+    "page_hit_at_5": true,
+    "cited_evidence_page": true,
+    "citation_valid": true,
+    "citation_count": 2,
+    "invalid_citations": [],
+    "keyword_recall": 0.714,
+    "matched_keywords": [
+      "LoRA",
+      "initialization",
+      "adaptation",
+      "A",
+      "B"
+    ]
+  },
+  {
+    "index": 31,
+    "question": "What are the primary efficiency and performance advantages of LoRA compared to full fine-tuning and prior parameter-efficient adaptation methods like adapters?",
+    "expected_answer": "LoRA reduces the number of trainable parameters by up to 10,000 times and GPU memory requirement by 3 times compared to full fine-tuning, while performing on-par or better in model quality. Unlike adapters, LoRA introduces no additional inference latency, offers higher training throughput, and reduces storage/task-switching overhead.",
+    "expected_paper_id": "2106.09685",
+    "expected_pages": [
+      1,
+      2
+    ],
+    "run": {
+      "date": "2026-12-01",
+      "model": "gemini-3.5-flash-lite",
+      "k": 5,
+      "rerank": true,
+      "rerank_pool": 40
+    },
+    "generated_answer": "Based on the provided excerpts, the primary efficiency and performance advantages of LoRA compared to full fine-tuning and prior parameter-efficient adaptation methods include:\n\n* **No Inference Latency:** Unlike adapter layers (which introduce inference latency by extending model depth) or prompt-based methods (which can reduce usable sequence length), LoRA's linear design allows trainable matrices to be merged with frozen weights during deployment, introducing no additional inference latency compared to a fully fine-tuned model [S1][S4][S5].\n* **Storage and Checkpoint Efficiency:** LoRA dramatically reduces checkpoint sizes and storage requirements. For example, with $r = 4$ on GPT-3 175B, the checkpoint size is reduced by roughly 10,000× (from 350GB to 35MB) [S5]. Pre-trained models can also be shared and paired with many small, easily swappable LoRA modules for different tasks, significantly lowering task-switching overhead and storage needs [S1][S5].\n* **Memory (VRAM) and Hardware Efficiency:** By keeping pre-trained weights frozen and avoiding the need to calculate gradients or maintain optimizer states for the vast majority of parameters, LoRA reduces VRAM consumption during training (e.g., lowering GPT-3 175B VRAM usage from 1.2TB to 350GB) and lowers the hardware barrier to entry by up to 3 times when using adaptive optimizers [S1][S5].\n* **Training Speed:** LoRA provides a 25% training speedup on GPT-3 175B compared to full fine-tuning because gradients do not need to be calculated for most parameters [S5].\n* **Strong Performance and Sample Efficiency:** Unlike many prior parameter-efficient methods that fail to match fine-tuning baselines, LoRA matches or outperforms fine-tuning baselines while using significantly fewer trainable parameters and exhibiting favorable sample efficiency [S1][S2][S3].",
+    "sources": [
+      {
+        "n": 1,
+        "paper_title": "LoRA: Low-Rank Adaptation of Large Language Models",
+        "paper_id": "2106.09685",
+        "page_start": 2,
+        "page_end": 2,
+        "chunk_id": "2106.09685_dcd1d776_c0002"
+      },
+      {
+        "n": 2,
+        "paper_title": "LoRA: Low-Rank Adaptation of Large Language Models",
+        "paper_id": "2106.09685",
+        "page_start": 7,
+        "page_end": 7,
+        "chunk_id": "2106.09685_dcd1d776_c0018"
+      },
+      {
+        "n": 3,
+        "paper_title": "LoRA: Low-Rank Adaptation of Large Language Models",
+        "paper_id": "2106.09685",
+        "page_start": 23,
+        "page_end": 23,
+        "chunk_id": "2106.09685_dcd1d776_c0057"
+      },
+      {
+        "n": 4,
+        "paper_title": "LoRA: Low-Rank Adaptation of Large Language Models",
+        "paper_id": "2106.09685",
+        "page_start": 9,
+        "page_end": 9,
+        "chunk_id": "2106.09685_dcd1d776_c0022"
+      },
+      {
+        "n": 5,
+        "paper_title": "LoRA: Low-Rank Adaptation of Large Language Models",
+        "paper_id": "2106.09685",
+        "page_start": 5,
+        "page_end": 5,
+        "chunk_id": "2106.09685_dcd1d776_c0010"
+      }
+    ],
+    "seconds": 12.1,
+    "status": "success",
+    "retrieval_hit_at_5": true,
+    "page_hit_at_5": true,
+    "cited_evidence_page": true,
+    "citation_valid": true,
+    "citation_count": 5,
+    "invalid_citations": [],
+    "keyword_recall": 0.667,
+    "matched_keywords": [
+      "LoRA",
+      "fine-tuning",
+      "efficiency",
+      "inference latency",
+      "memory",
+      "parameters"
+    ]
+  },
+  {
+    "index": 32,
+    "question": "What is the core concept of Low-Rank Adaptation (LoRA) as introduced in the paper?",
+    "expected_answer": "LoRA is a method that freezes the pre-trained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture. This allows for adapting large language models to downstream tasks by optimizing a greatly reduced number of parameters (the low-rank matrices) instead of all model parameters.",
+    "expected_paper_id": "2106.09685",
+    "expected_pages": [
+      1,
+      2
+    ],
+    "run": {
+      "date": "2026-12-01",
+      "model": "gemini-3.5-flash-lite",
+      "k": 5,
+      "rerank": true,
+      "rerank_pool": 40
+    },
+    "generated_answer": "The core concept of Low-Rank Adaptation (LoRA) is to freeze the pre-trained model weights and inject trainable rank decomposition matrices into the layers of the Transformer architecture, allowing models to be adapted to downstream tasks by optimizing these much smaller low-rank matrices rather than retraining all model parameters [S4].",
+    "sources": [
+      {
+        "n": 1,
+        "paper_title": "LoRA: Low-Rank Adaptation of Large Language Models",
+        "paper_id": "2106.09685",
+        "page_start": 9,
+        "page_end": 9,
+        "chunk_id": "2106.09685_dcd1d776_c0024"
+      },
+      {
+        "n": 2,
+        "paper_title": "LoRA: Low-Rank Adaptation of Large Language Models",
+        "paper_id": "2106.09685",
+        "page_start": 2,
+        "page_end": 2,
+        "chunk_id": "2106.09685_dcd1d776_c0002"
+      },
+      {
+        "n": 3,
+        "paper_title": "LoRA: Low-Rank Adaptation of Large Language Models",
+        "paper_id": "2106.09685",
+        "page_start": 9,
+        "page_end": 9,
+        "chunk_id": "2106.09685_dcd1d776_c0023"
+      },
+      {
+        "n": 4,
+        "paper_title": "LoRA: Low-Rank Adaptation of Large Language Models",
+        "paper_id": "2106.09685",
+        "page_start": 1,
+        "page_end": 1,
+        "chunk_id": "2106.09685_dcd1d776_c0000"
+      },
+      {
+        "n": 5,
+        "paper_title": "LoRA: Low-Rank Adaptation of Large Language Models",
+        "paper_id": "2106.09685",
+        "page_start": 10,
+        "page_end": 10,
+        "chunk_id": "2106.09685_dcd1d776_c0027"
+      }
+    ],
+    "seconds": 9.7,
+    "status": "success",
+    "retrieval_hit_at_5": true,
+    "page_hit_at_5": true,
+    "cited_evidence_page": true,
+    "citation_valid": true,
+    "citation_count": 1,
+    "invalid_citations": [],
+    "keyword_recall": 0.833,
+    "matched_keywords": [
+      "LoRA",
+      "Low-Rank Adaptation",
+      "rank decomposition matrices",
+      "Transformer",
+      "adaptation"
+    ]
+  },
+  {
+    "index": 33,
+    "question": "What is the IO complexity of FlashAttention in terms of HBM accesses, as compared to standard attention?",
+    "expected_answer": "FlashAttention requires O(N^2 * d^2 / M) HBM accesses, where N is sequence length, d is the head dimension, and M is the size of SRAM. This is compared to Ω(N*d + N^2) of standard attention.",
+    "expected_paper_id": "2205.14135",
+    "expected_pages": [
+      2,
+      6
+    ],
+    "run": {
+      "date": "2026-12-01",
+      "model": "gemini-3.5-flash-lite",
+      "k": 5,
+      "rerank": true,
+      "rerank_pool": 40
+    },
+    "generated_answer": "FlashAttention requires $\\mathcal{O}\\left(N^2 d^2 M^{-1}\\right)$ HBM accesses (where $N$ is the sequence length, $d$ is the head dimension, and $M$ is the size of SRAM), compared to $\\Omega\\left(N d + N^2\\right)$ for standard attention [S1].",
+    "sources": [
+      {
+        "n": 1,
+        "paper_title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+        "paper_id": "2205.14135",
+        "page_start": 2,
+        "page_end": 2,
+        "chunk_id": "2205.14135_dcd1d776_c0003"
+      },
+      {
+        "n": 2,
+        "paper_title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+        "paper_id": "2205.14135",
+        "page_start": 4,
+        "page_end": 4,
+        "chunk_id": "2205.14135_dcd1d776_c0009"
+      },
+      {
+        "n": 3,
+        "paper_title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+        "paper_id": "2205.14135",
+        "page_start": 7,
+        "page_end": 7,
+        "chunk_id": "2205.14135_dcd1d776_c0017"
+      },
+      {
+        "n": 4,
+        "paper_title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+        "paper_id": "2205.14135",
+        "page_start": 1,
+        "page_end": 1,
+        "chunk_id": "2205.14135_dcd1d776_c0000"
+      },
+      {
+        "n": 5,
+        "paper_title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+        "paper_id": "2205.14135",
+        "page_start": 6,
+        "page_end": 6,
+        "chunk_id": "2205.14135_dcd1d776_c0015"
+      }
+    ],
+    "seconds": 8.5,
+    "status": "success",
+    "retrieval_hit_at_5": true,
+    "page_hit_at_5": true,
+    "cited_evidence_page": true,
+    "citation_valid": true,
+    "citation_count": 1,
+    "invalid_citations": [],
+    "keyword_recall": 0.8,
+    "matched_keywords": [
+      "HBM accesses",
+      "SRAM",
+      "head dimension",
+      "sequence length"
+    ]
+  },
+  {
+    "index": 34,
+    "question": "How does FlashAttention address the challenge of not storing the large intermediate attention matrix for the backward pass?",
+    "expected_answer": "FlashAttention addresses this by storing the softmax normalization factor from the forward pass, which allows it to quickly recompute attention on-chip in the backward pass, rather than reading the intermediate attention matrix from HBM.",
+    "expected_paper_id": "2205.14135",
+    "expected_pages": [
+      2
+    ],
+    "run": {
+      "date": "2026-12-01",
+      "model": "gemini-3.5-flash-lite",
+      "k": 5,
+      "rerank": true,
+      "rerank_pool": 40
+    },
+    "generated_answer": "FlashAttention addresses the challenge of not storing the large intermediate attention matrix for the backward pass by:\n\n1. Storing the softmax normalization factor from the forward pass so it can quickly recompute the attention matrix on-chip during the backward pass [S1, S3].\n2. Simplifying the backward pass analytically rather than using gradient checkpointing, which avoids recomputing the temporary output of each block [S2, S3].",
+    "sources": [
+      {
+        "n": 1,
+        "paper_title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+        "paper_id": "2205.14135",
+        "page_start": 2,
+        "page_end": 2,
+        "chunk_id": "2205.14135_dcd1d776_c0003"
+      },
+      {
+        "n": 2,
+        "paper_title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+        "paper_id": "2205.14135",
+        "page_start": 22,
+        "page_end": 22,
+        "chunk_id": "2205.14135_dcd1d776_c0055"
+      },
+      {
+        "n": 3,
+        "paper_title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+        "paper_id": "2205.14135",
+        "page_start": 22,
+        "page_end": 22,
+        "chunk_id": "2205.14135_dcd1d776_c0054"
+      },
+      {
+        "n": 4,
+        "paper_title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+        "paper_id": "2205.14135",
+        "page_start": 4,
+        "page_end": 4,
+        "chunk_id": "2205.14135_dcd1d776_c0009"
+      },
+      {
+        "n": 5,
+        "paper_title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+        "paper_id": "2205.14135",
+        "page_start": 4,
+        "page_end": 4,
+        "chunk_id": "2205.14135_dcd1d776_c0008"
+      }
+    ],
+    "seconds": 10.1,
+    "status": "success",
+    "retrieval_hit_at_5": true,
+    "page_hit_at_5": true,
+    "cited_evidence_page": true,
+    "citation_valid": true,
+    "citation_count": 3,
+    "invalid_citations": [],
+    "keyword_recall": 0.6,
+    "matched_keywords": [
+      "backward pass",
+      "recompute",
+      "softmax normalization factor"
+    ]
+  },
+  {
+    "index": 35,
+    "question": "Summarize the key empirical benefits of FlashAttention in terms of model training speed and quality improvements for Transformers.",
+    "expected_answer": "FlashAttention empirically provides significant benefits: it trains BERT-large 15% faster, GPT-2 3x faster, and long-range arena 2.4x faster. It also improves model quality, yielding a 0.7 better perplexity on GPT-2 and 6.4 points of lift on long-document classification, and enables better-than-chance performance on Path-X (16K sequence length) and Path-256 (64K sequence length) challenges.",
+    "expected_paper_id": "2205.14135",
+    "expected_pages": [
+      1,
+      3
+    ],
+    "run": {
+      "date": "2026-12-01",
+      "model": "gemini-3.5-flash-lite",
+      "k": 5,
+      "rerank": true,
+      "rerank_pool": 40
+    },
+    "generated_answer": "Based on the provided excerpts, the key empirical benefits of FlashAttention for Transformers include:\n\n**Model Training Speed:**\n* **BERT-large:** Trains 15% faster than the training speed record in MLPerf 1.1 (reaching target accuracy in 17.4 minutes instead of 20.0 minutes) [S1][S2][S3].\n* **GPT-2:** Trains 3 times faster than baseline implementations from HuggingFace and Megatron-LM [S1][S3]. FlashAttention can also train GPT-2 with a 4K context length faster than Megatron trains it with a 1K context length [S2].\n* **Long-Range Arena:** Achieves a 2.4 times speedup on sequences of length 1K–4K [S1][S3].\n* **General Benchmarking:** Is up to 3 times faster than standard attention across common sequence lengths ranging from 128 to 2K, with its memory footprint scaling linearly with sequence length [S1][S2].\n\n**Quality Improvements and New Capabilities:**\n* **GPT-2 Perplexity:** Yields a 0.7 improvement in perplexity [S1][S3].\n* **Long-Document Classification:** Provides 6.4 points of performance lift by enabling models to process longer sequences on tasks such as MIMIC-III and ECtHR [S1][S2][S3][S4].\n* **Path-X Challenge:** Enables the first Transformer to achieve better-than-chance performance (61.4% accuracy) solely from using a longer sequence length of 16K [S1][S3].\n* **Path-256 Challenge:** Block-sparse FlashAttention enables the first sequence model to achieve better-than-chance performance (63.1% accuracy) at a sequence length of 64K [S1][S2][S3].",
+    "sources": [
+      {
+        "n": 1,
+        "paper_title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+        "paper_id": "2205.14135",
+        "page_start": 3,
+        "page_end": 3,
+        "chunk_id": "2205.14135_dcd1d776_c0005"
+      },
+      {
+        "n": 2,
+        "paper_title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+        "paper_id": "2205.14135",
+        "page_start": 7,
+        "page_end": 7,
+        "chunk_id": "2205.14135_dcd1d776_c0018"
+      },
+      {
+        "n": 3,
+        "paper_title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+        "paper_id": "2205.14135",
+        "page_start": 1,
+        "page_end": 1,
+        "chunk_id": "2205.14135_dcd1d776_c0000"
+      },
+      {
+        "n": 4,
+        "paper_title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+        "paper_id": "2205.14135",
+        "page_start": 8,
+        "page_end": 8,
+        "chunk_id": "2205.14135_dcd1d776_c0022"
+      },
+      {
+        "n": 5,
+        "paper_title": "LoRA: Low-Rank Adaptation of Large Language Models",
+        "paper_id": "2106.09685",
+        "page_start": 9,
+        "page_end": 9,
+        "chunk_id": "2106.09685_dcd1d776_c0022"
+      }
+    ],
+    "seconds": 6.8,
+    "status": "success",
+    "retrieval_hit_at_5": true,
+    "page_hit_at_5": true,
+    "cited_evidence_page": true,
+    "citation_valid": true,
+    "citation_count": 4,
+    "invalid_citations": [],
+    "keyword_recall": 0.4,
+    "matched_keywords": [
+      "training speed",
+      "perplexity"
+    ]
+  },
+  {
+    "index": 36,
+    "question": "According to the paper, what is the 'missing principle' that FlashAttention addresses by being 'IO-aware'?",
+    "expected_answer": "The missing principle is making attention algorithms 'IO-aware,' which means carefully accounting for reads and writes between different levels of GPU memory, specifically between fast GPU on-chip SRAM and relatively slow GPU high bandwidth memory (HBM).",
+    "expected_paper_id": "2205.14135",
+    "expected_pages": [
+      1,
+      2
+    ],
+    "run": {
+      "date": "2026-12-01",
+      "model": "gemini-3.5-flash-lite",
+      "k": 5,
+      "rerank": true,
+      "rerank_pool": 40
+    },
+    "generated_answer": "According to the paper, the missing principle that FlashAttention addresses is accounting for reads and writes (or memory accesses) between levels of GPU memory (specifically between GPU high bandwidth memory and GPU on-chip SRAM) [S1, S2].",
+    "sources": [
+      {
+        "n": 1,
+        "paper_title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+        "paper_id": "2205.14135",
+        "page_start": 1,
+        "page_end": 1,
+        "chunk_id": "2205.14135_dcd1d776_c0000"
+      },
+      {
+        "n": 2,
+        "paper_title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+        "paper_id": "2205.14135",
+        "page_start": 2,
+        "page_end": 2,
+        "chunk_id": "2205.14135_dcd1d776_c0003"
+      },
+      {
+        "n": 3,
+        "paper_title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+        "paper_id": "2205.14135",
+        "page_start": 10,
+        "page_end": 10,
+        "chunk_id": "2205.14135_dcd1d776_c0025"
+      },
+      {
+        "n": 4,
+        "paper_title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+        "paper_id": "2205.14135",
+        "page_start": 17,
+        "page_end": 17,
+        "chunk_id": "2205.14135_dcd1d776_c0042"
+      },
+      {
+        "n": 5,
+        "paper_title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+        "paper_id": "2205.14135",
+        "page_start": 10,
+        "page_end": 10,
+        "chunk_id": "2205.14135_dcd1d776_c0026"
+      }
+    ],
+    "seconds": 9.0,
+    "status": "success",
+    "retrieval_hit_at_5": true,
+    "page_hit_at_5": true,
+    "cited_evidence_page": true,
+    "citation_valid": true,
+    "citation_count": 2,
+    "invalid_citations": [],
+    "keyword_recall": 0.4,
+    "matched_keywords": [
+      "GPU memory",
+      "SRAM"
+    ]
+  },
+  {
+    "index": 37,
+    "question": "What is the dimensionality of the vectors produced by the encoders in DPR, and what type of neural network is used for these encoders?",
+    "expected_answer": "The DPR system uses two independent BERT (base, uncased) networks for its question and passage encoders. These encoders produce d-dimensional real-valued vectors, where d = 768, by taking the representation at the [CLS] token as the output.",
+    "expected_paper_id": "2004.04906",
+    "expected_pages": [
+      3
+    ],
+    "run": {
+      "date": "2026-12-01",
+      "model": "gemini-3.5-flash-lite",
+      "k": 5,
+      "rerank": true,
+      "rerank_pool": 40
+    },
+    "generated_answer": "In DPR, the encoders produce vectors with a dimensionality of $d = 768$ [S1]. The encoders are implemented using two independent BERT (base, uncased) networks, taking the representation at the [CLS] token as the output [S1].",
+    "sources": [
+      {
+        "n": 1,
+        "paper_title": "Dense Passage Retrieval for Open-Domain Question Answering",
+        "paper_id": "2004.04906",
+        "page_start": 3,
+        "page_end": 3,
+        "chunk_id": "2004.04906_dcd1d776_c0005"
+      },
+      {
+        "n": 2,
+        "paper_title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+        "paper_id": "2005.11401",
+        "page_start": 3,
+        "page_end": 3,
+        "chunk_id": "2005.11401_dcd1d776_c0006"
+      },
+      {
+        "n": 3,
+        "paper_title": "Dense Passage Retrieval for Open-Domain Question Answering",
+        "paper_id": "2004.04906",
+        "page_start": 1,
+        "page_end": 1,
+        "chunk_id": "2004.04906_dcd1d776_c0001"
+      },
+      {
+        "n": 4,
+        "paper_title": "Dense Passage Retrieval for Open-Domain Question Answering",
+        "paper_id": "2004.04906",
+        "page_start": 5,
+        "page_end": 5,
+        "chunk_id": "2004.04906_dcd1d776_c0012"
+      },
+      {
+        "n": 5,
+        "paper_title": "Dense Passage Retrieval for Open-Domain Question Answering",
+        "paper_id": "2004.04906",
+        "page_start": 8,
+        "page_end": 8,
+        "chunk_id": "2004.04906_dcd1d776_c0021"
+      }
+    ],
+    "seconds": 8.3,
+    "status": "success",
+    "retrieval_hit_at_5": true,
+    "page_hit_at_5": true,
+    "cited_evidence_page": true,
+    "citation_valid": true,
+    "citation_count": 1,
+    "invalid_citations": [],
+    "keyword_recall": 0.8,
+    "matched_keywords": [
+      "BERT",
+      "encoders",
+      "dimensionality",
+      "768"
+    ]
+  },
+  {
+    "index": 38,
+    "question": "How does DPR handle the selection of negative passages during training, and what is the objective function used?",
+    "expected_answer": "During training, each instance includes one question, one relevant (positive) passage, and 'n' irrelevant (negative) passages. The objective function optimized is the negative log likelihood of the positive passage, defined as L = - log (esim(qi,p+i) / (esim(qi,p+i) + ∑nj=1 esim(qi,p−i,j))).",
+    "expected_paper_id": "2004.04906",
+    "expected_pages": [
+      3
+    ],
+    "run": {
+      "date": "2026-12-01",
+      "model": "gemini-3.5-flash-lite",
+      "k": 5,
+      "rerank": true,
+      "rerank_pool": 40
+    },
+    "generated_answer": "During training, DPR selects negative passages from three different types:\n1. **Random**: Any random passage from the corpus [S3].\n2. **BM25**: The top passages returned by BM25 that match most question tokens but do not contain the answer [S3].\n3. **Gold**: Positive passages paired with other questions appearing in the training set (specifically, the model's best-performing setup uses gold passages from the same mini-batch along with one BM25 negative passage) [S3].\n\nThe objective function is optimized as the negative log-likelihood of the positive passage [S3]:\n\n$$\\mathcal{L}(q_i, p^+_i, p^-_{i,1}, \\dots, p^-_{i,n}) = - \\log \\frac{e^{\\text{sim}(q_i, p^+_i)}}{e^{\\text{sim}(q_i, p^+_i)} + \\sum_{j=1}^n e^{\\text{sim}(q_i, p^-_{i,j})}}$$",
+    "sources": [
+      {
+        "n": 1,
+        "paper_title": "Dense Passage Retrieval for Open-Domain Question Answering",
+        "paper_id": "2004.04906",
+        "page_start": 9,
+        "page_end": 9,
+        "chunk_id": "2004.04906_dcd1d776_c0024"
+      },
+      {
+        "n": 2,
+        "paper_title": "Dense Passage Retrieval for Open-Domain Question Answering",
+        "paper_id": "2004.04906",
+        "page_start": 12,
+        "page_end": 12,
+        "chunk_id": "2004.04906_dcd1d776_c0032"
+      },
+      {
+        "n": 3,
+        "paper_title": "Dense Passage Retrieval for Open-Domain Question Answering",
+        "paper_id": "2004.04906",
+        "page_start": 3,
+        "page_end": 3,
+        "chunk_id": "2004.04906_dcd1d776_c0006"
+      },
+      {
+        "n": 4,
+        "paper_title": "Dense Passage Retrieval for Open-Domain Question Answering",
+        "paper_id": "2004.04906",
+        "page_start": 7,
+        "page_end": 7,
+        "chunk_id": "2004.04906_dcd1d776_c0019"
+      },
+      {
+        "n": 5,
+        "paper_title": "Dense Passage Retrieval for Open-Domain Question Answering",
+        "paper_id": "2004.04906",
+        "page_start": 12,
+        "page_end": 12,
+        "chunk_id": "2004.04906_dcd1d776_c0033"
+      }
+    ],
+    "seconds": 7.9,
+    "status": "success",
+    "retrieval_hit_at_5": true,
+    "page_hit_at_5": true,
+    "cited_evidence_page": true,
+    "citation_valid": true,
+    "citation_count": 1,
+    "invalid_citations": [],
+    "keyword_recall": 0.6,
+    "matched_keywords": [
+      "negative passages",
+      "training",
+      "objective function"
+    ]
+  },
+  {
+    "index": 39,
+    "question": "What are the main advantages and performance improvements of DPR compared to traditional sparse retrieval methods like BM25 and previous dense retrieval approaches like ORQA?",
+    "expected_answer": "DPR significantly outperforms BM25, showing 9%-19% absolute improvement in top-20 passage retrieval accuracy and 65.2% vs. 42.9% in Top-5 accuracy. Compared to ORQA, DPR results in a substantial improvement in end-to-end QA accuracy (41.5% vs. 33.3%). A key advantage is achieving this without needing computationally intensive additional pretraining, instead relying on fine-tuning BERT-based encoders with question-passage pairs.",
+    "expected_paper_id": "2004.04906",
+    "expected_pages": [
+      1,
+      2
+    ],
+    "run": {
+      "date": "2026-12-01",
+      "model": "gemini-3.5-flash-lite",
+      "k": 5,
+      "rerank": true,
+      "rerank_pool": 40
+    },
+    "generated_answer": "Based on the provided excerpts, the comparisons between DPR, BM25, and previous dense retrieval/joint training approaches are as follows:\n\n* **Comparison with BM25 (Qualitative and Performance):**\n  * While term-matching methods like BM25 are sensitive to highly selective keywords and phrases, DPR better captures lexical variations and semantic relationships [S1].\n  * DPR performs consistently better than BM25 across almost all QA datasets (with the exception of SQuAD, where annotators wrote questions after seeing the passage, giving BM25 a high-lexical-overlap advantage) [S3][S5]. The performance gap is especially large when $k$ is small (e.g., a top-20 accuracy of 78.4% vs. 59.1% on Natural Questions) [S5]. \n  * DPR trained with as few as 1,000 examples already outperforms BM25 [S5].\n  * Results can sometimes be further improved by combining DPR with BM25 [S3][S5].\n\n* **Comparison with BM25 (Run-time Efficiency):**\n  * Using a FAISS in-memory index, DPR is extremely efficient at retrieval time, processing 995.0 questions per second and returning top 100 passages per question [S1]. In contrast, BM25/Lucene processes 23.7 questions per second per CPU thread [S1].\n  * However, building the index for dense vectors is resource-intensive and takes much longer (8.8 hours on 8 GPUs to compute embeddings on 21-million passages, plus 8.5 hours to build the FAISS index on a single server), whereas building a Lucene inverted index is cheaper and takes only about 30 minutes [S1].\n\n* **Comparison with Previous Approaches (like Lee et al. / ORQA):**\n  * Previous joint-training approaches like Lee et al. (2019) outperform the BM25 plus reader paradigm and were further extended by REALM [S2]. \n  * In contrast to those methods, DPR provides a simple yet effective solution with stronger empirical performance *without* relying on additional pretraining or complex joint training schemes [S2].",
+    "sources": [
+      {
+        "n": 1,
+        "paper_title": "Dense Passage Retrieval for Open-Domain Question Answering",
+        "paper_id": "2004.04906",
+        "page_start": 7,
+        "page_end": 7,
+        "chunk_id": "2004.04906_dcd1d776_c0017"
+      },
+      {
+        "n": 2,
+        "paper_title": "Dense Passage Retrieval for Open-Domain Question Answering",
+        "paper_id": "2004.04906",
+        "page_start": 9,
+        "page_end": 9,
+        "chunk_id": "2004.04906_dcd1d776_c0024"
+      },
+      {
+        "n": 3,
+        "paper_title": "Dense Passage Retrieval for Open-Domain Question Answering",
+        "paper_id": "2004.04906",
+        "page_start": 5,
+        "page_end": 5,
+        "chunk_id": "2004.04906_dcd1d776_c0013"
+      },
+      {
+        "n": 4,
+        "paper_title": "Dense Passage Retrieval for Open-Domain Question Answering",
+        "paper_id": "2004.04906",
+        "page_start": 8,
+        "page_end": 8,
+        "chunk_id": "2004.04906_dcd1d776_c0022"
+      },
+      {
+        "n": 5,
+        "paper_title": "Dense Passage Retrieval for Open-Domain Question Answering",
+        "paper_id": "2004.04906",
+        "page_start": 5,
+        "page_end": 5,
+        "chunk_id": "2004.04906_dcd1d776_c0012"
+      }
+    ],
+    "seconds": 8.1,
+    "status": "success",
+    "retrieval_hit_at_5": true,
+    "page_hit_at_5": false,
+    "cited_evidence_page": false,
+    "citation_valid": true,
+    "citation_count": 4,
+    "invalid_citations": [],
+    "keyword_recall": 0.571,
+    "matched_keywords": [
+      "DPR",
+      "BM25",
+      "ORQA",
+      "pretraining"
+    ]
+  },
+  {
+    "index": 40,
+    "question": "What is \"Dense Passage Retrieval\" (DPR) as defined in this paper's context, and how does it contrast with traditional sparse retrieval?",
+    "expected_answer": "Dense Passage Retrieval (DPR) uses dense representations, where embeddings are learned from questions and passages by a simple dual-encoder framework. It contrasts with traditional sparse retrieval (like TF-IDF or BM25) which uses high-dimensional, sparse vectors based on keyword matching, while dense representations map synonyms or paraphrases to vectors that are close to each other.",
+    "expected_paper_id": "2004.04906",
+    "expected_pages": [
+      1,
+      2
+    ],
+    "run": {
+      "date": "2026-12-01",
+      "model": "gemini-3.5-flash-lite",
+      "k": 5,
+      "rerank": true,
+      "rerank_pool": 40
+    },
+    "generated_answer": "Based on the provided excerpts, Dense Passage Retrieval (DPR) is a dense passage retriever that uses a dense encoder ($E_P(\\cdot)$) to map any text passage to a d-dimensional real-valued vector, building an index for all passages in a low-dimensional and continuous space to efficiently retrieve the top-$k$ passages relevant to an input question [S1]. \n\nDPR contrasts with traditional sparse retrieval methods (such as TF-IDF or BM25) in the following ways:\n* **Representation:** Traditional sparse retrieval represents questions and contexts as high-dimensional, sparse vectors that efficiently match keywords using an inverted index [S4]. In contrast, DPR uses dense representations alone, learning embeddings from a small number of questions and passages via a simple dual-encoder framework [S2].\n* **Handling Synonyms and Paraphrases:** Dense encodings can map synonyms or paraphrases that consist of completely different tokens to vectors close to each other, whereas term-based (sparse) systems have difficulty matching such variations (e.g., matching \"bad guy\" with \"villain\") [S4].\n* **Learnability:** Dense encodings are learnable by adjusting embedding functions, providing the flexibility of task-specific representations [S4].",
+    "sources": [
+      {
+        "n": 1,
+        "paper_title": "Dense Passage Retrieval for Open-Domain Question Answering",
+        "paper_id": "2004.04906",
+        "page_start": 2,
+        "page_end": 2,
+        "chunk_id": "2004.04906_dcd1d776_c0004"
+      },
+      {
+        "n": 2,
+        "paper_title": "Dense Passage Retrieval for Open-Domain Question Answering",
+        "paper_id": "2004.04906",
+        "page_start": 1,
+        "page_end": 1,
+        "chunk_id": "2004.04906_dcd1d776_c0000"
+      },
+      {
+        "n": 3,
+        "paper_title": "Dense Passage Retrieval for Open-Domain Question Answering",
+        "paper_id": "2004.04906",
+        "page_start": 9,
+        "page_end": 9,
+        "chunk_id": "2004.04906_dcd1d776_c0024"
+      },
+      {
+        "n": 4,
+        "paper_title": "Dense Passage Retrieval for Open-Domain Question Answering",
+        "paper_id": "2004.04906",
+        "page_start": 1,
+        "page_end": 1,
+        "chunk_id": "2004.04906_dcd1d776_c0001"
+      },
+      {
+        "n": 5,
+        "paper_title": "Dense Passage Retrieval for Open-Domain Question Answering",
+        "paper_id": "2004.04906",
+        "page_start": 4,
+        "page_end": 4,
+        "chunk_id": "2004.04906_dcd1d776_c0010"
+      }
+    ],
+    "seconds": 7.3,
+    "status": "success",
+    "retrieval_hit_at_5": true,
+    "page_hit_at_5": true,
+    "cited_evidence_page": true,
+    "citation_valid": true,
+    "citation_count": 3,
+    "invalid_citations": [],
+    "keyword_recall": 1.0,
+    "matched_keywords": [
+      "Dense Passage Retrieval",
+      "DPR",
+      "sparse retrieval",
+      "dense representations",
+      "embeddings",
+      "TF-IDF",
+      "BM25"
+    ]
+  }
+]
