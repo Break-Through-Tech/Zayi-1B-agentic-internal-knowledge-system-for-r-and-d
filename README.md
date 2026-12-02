@@ -1,9 +1,9 @@
-﻿# Agentic Internal Knowledge System for R&D
+# Agentic Internal Knowledge System for R&D
 
 A local research assistant for Zayi's R&D engineers. It turns 10 curated ArXiv
 ML papers into a searchable knowledge base. From that base it answers
-questions and drafts structured triage memos. Every claim is cited to the
-paper and page it came from, and a reviewing engineer can edit, revise or
+questions and drafts structured triage memos. Answers are prompted to cite claims to the
+paper and page they came from, and a reviewing engineer can edit, revise or
 approve each memo before it is used.
 
 ### 👥 Team Members
@@ -13,7 +13,7 @@ approve each memo before it is used.
 | Deyon Wijewardana | @Ranidnu-W | Core project implementation, token-aware chunking, embeddings, ChromaDB knowledge base, retrieval evaluation, collection lifecycle fixes, reranking work, and repo-level maintenance |
 | MatthewZ1 | @MatthewZ1 | Corrected corrupted figure text, fixed ReAct paper OCR issues, updated data-source handling, and contributed to the corrected dataset workflow |
 | Brayden Uglione | @BrantisIsHacking | Updated text-cleaning and chunking notebooks, consolidated data-cleaning files, supported testing, and developed task delegation and progress tracking |
-| Tharun Kumar Malla Dinakaran | @Thxrunn | Developed EDA and text preprocessing notebooks to analyze, clean, validate, and prepare the research paper dataset for the RAG pipeline. |
+| Tharun Kumar Malla Dinakaran | @Thxrunn | Developed EDA and text preprocessing notebooks to analyze, clean, validate, and prepare the research paper dataset for the RAG pipeline. Added citation validation, API retry tests, optional claim-level verification, CLI integration and automated CLI tests. |
 | Atai Kydyrov | @atai20 | Findings formatting, markdown cleanup, notebook updates, and research-paper analysis documentation |
 | Claire Moon | @cmoon07 | Tested reference-page filtering against the retrieval eval set |
 | joseambrosioo | @joseambrosioo | Challenge project overview updates and project coordination documentation |
@@ -31,7 +31,8 @@ approve each memo before it is used.
 - Browser app (Gradio) and command-line tool built on the same pipeline.
 - Measured retrieval: reranking 40 candidates finds a page holding the answer
   in the top 5 for 36 of 40 ground-truth questions (31 without reranking).
-- Test suite (195 tests, no API key needed) covering every module.
+- Optional claim-level verification against cited passages, available through the CLI and Python API.
+- Automated tests covering retrieval, generation, citations, verification, retries, memos, UI and CLI (no LLM API key needed).
 
 ## Contents
 
@@ -48,7 +49,7 @@ approve each memo before it is used.
 
 ## Quickstart
 
-Requires Python 3.10 or newer (developed on 3.12). From a terminal:
+Python 3.12 is recommended and was used for the latest integration tests. From a terminal:
 
 ```bash
 git clone https://github.com/Break-Through-Tech/Zayi-1B-agentic-internal-knowledge-system-for-r-and-d.git
@@ -59,6 +60,19 @@ pip install -r requirements.txt
 cp .env.example .env              # then paste a Gemini key from https://aistudio.google.com/apikey
 python scripts/app.py             # opens http://127.0.0.1:7860
 ```
+
+On Windows PowerShell, after cloning and entering the repository, use:
+
+```powershell
+py -3.12 -m venv "$env:USERPROFILE\zayi-test-venv"
+& "$env:USERPROFILE\zayi-test-venv\Scripts\python.exe" -m pip install -r requirements.txt
+# Copy only if .env does not already exist
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+# Fill in the API key locally before launching
+& "$env:USERPROFILE\zayi-test-venv\Scripts\python.exe" scripts/app.py
+```
+
+A short virtual environment path outside OneDrive is recommended on Windows if package imports fail or are unusually slow. Never commit API keys.
 
 The first run downloads the embedding and reranking models (about 150 MB) and
 builds the vector store in `chroma/` (about a minute). Later runs start in
@@ -82,6 +96,8 @@ flowchart TD
     E --> R["Retrieve the 40 closest chunks (retriever.py)"]
     R --> K["Rerank with FlashRank, keep the best 5"]
     K --> G["Answer with [S#] citations (rag.py)"]
+    G --> V["Validate citation labels and presence"]
+    V --> W["Optional claim verification against cited passages"]
     K --> M["Five-section memo + automatic checks (memo.py)"]
     M --> H["Reviewer in the app: edit, revise, approve"]
     H -.->|revise with notes| M
@@ -112,7 +128,11 @@ flowchart TD
    prefix because the papers are full of their own `[12]`-style references.
    Rate limits and server errors are retried with backoff. A used-up daily
    quota is not retried. Every citation is checked against the retrieved
-   sources, and invalid or missing citations are flagged.
+   sources, and invalid or missing citations are flagged. Optional claim
+    verification splits the answer into sentence-like claims, combines their
+    cited passages, and asks the LLM to assess support. Missing or invalid
+    citations are flagged without an extra LLM call. Verification failures
+    are reported as insufficient evidence rather than silently accepted.
 7. **Memo and review.** `src/memo.py` uses the same excerpts and labels to
    write a memo with five fixed sections. It then checks three things: all
    sections are present, every citation points at a retrieved excerpt, and
@@ -135,10 +155,10 @@ testable on its own and every answer can be traced to its excerpts.
 | `src/knowledge_base.py` | ChromaDB build, freshness check, search, FlashRank rerank | `build_knowledge_base`, `search` |
 | `src/retriever.py` | LangChain retriever; opens or builds the store on demand | `get_retriever`, `PaperRetriever` |
 | `src/retrieval_eval.py` | hit@k and MRR over labeled queries | `evaluate_retrieval` |
-| `src/rag.py` | Prompt, LLM setup (Gemini or OpenRouter), retries, citation checks | `answer_question`, `build_rag_chain`, `validate_citations`, `citation_warning` |
+| `src/rag.py` | Prompt, LLM setup (Gemini or OpenRouter), retries, citation checks | `answer_question`, `build_rag_chain`, `validate_citations`, `citation_warning`, `verify_answer_claims` |
 | `src/memo.py` | Triage memo drafting, revision, checks and Markdown export | `build_memo`, `draft_memo`, `revise_memo`, `check_memo`, `memo_document` |
 | `src/ui.py` | Gradio app: chat thread, source cards, memo review panel | `build_app` |
-| `scripts/ask.py` | Command-line answers, memos and retrieval-only debugging | see `--help` |
+| `scripts/ask.py` | Command-line answers, optional claim verification, memos and retrieval-only debugging | see `--help` |
 | `scripts/app.py` | Launches the browser app | `--port`, `--no-browser` |
 | `scripts/run_rag.py` | Minimal Python example of one answer | |
 | `scripts/evaluate_rag.py` | End-to-end eval on the 40 ground-truth questions (uses the API) | `--limit`, `--rerank`, `--output`, `--resume` |
@@ -159,6 +179,7 @@ From the repo root, with the virtual environment active:
 python scripts/ask.py "How does Self-RAG decide when to retrieve?"
 python scripts/ask.py "How does Self-RAG decide when to retrieve?" --retrieve-only   # no API key needed
 python scripts/ask.py "FlashAttention for long-context training" --memo > memo.md    # triage memo
+python scripts/ask.py "How does LoRA reduce trainable parameters?" --verify
 ```
 
 | Option | Default | Meaning |
@@ -171,7 +192,11 @@ python scripts/ask.py "FlashAttention for long-context training" --memo > memo.m
 | `--retrieve-only` | off | Print the excerpts without calling the model |
 | `--memo` | off | Draft a triage memo (Markdown on stdout; failed checks on stderr) |
 
-Each answer or memo is one API call.
+| `--verify` | off | Check answer claims against cited passages; additional LLM calls |
+
+Standard answer or memo generation normally uses one LLM call, excluding retries. Verification adds one logical LLM call per claim with valid citations. It cannot be combined with `--retrieve-only` or `--memo`. The CLI prints supported claim counts, source labels, individual statuses and an overall result. A failed verification is a warning, not automatic answer correction or a nonzero exit code.
+
+Statuses: `supported`, `contradicted`, `insufficient_evidence`, `missing_citation`, `invalid_citation`. The verifier is sentence-based, not an atomic claim extractor, and its judgments are model-dependent. A passing result does not guarantee factual accuracy. No retrieved excerpts can yield an empty verification result; this is not evidence of correctness.
 
 ### Browser app
 
@@ -221,6 +246,18 @@ memo = build_memo("LoRA for fine-tuning large models")
 print(memo["passed"], [c for c in memo["checks"] if not c["ok"]])  # automatic checks
 print(memo_document(memo))                             # Markdown with a Sources list
 ```
+
+Optional claim verification from Python:
+
+```python
+from src.rag import answer_question
+
+result = answer_question("How does LoRA reduce trainable parameters?", verify=True)
+print(result["answer"])
+print(result["verification"])
+```
+
+By default the answer result retains `question`, `answer`, `sources` and `citations`. Enabling verification adds `verification`, containing `valid` and `claims`; each claim has `claim`, `source_numbers` and `status`. Verification is currently exposed in the CLI and Python API, not added to the browser or memo workflow by this change.
 
 Retrieval on its own (no API key):
 
@@ -275,7 +312,7 @@ Pipeline defaults (in code):
 
 ## Evaluation and reproducing the numbers
 
-Every reported number can be regenerated from the repo. The retrieval
+The repository contains the evaluation inputs and scripts. For reproducibility, record the Git commit, Python version, installed dependencies (`python -m pip freeze`), corpus, provider/model, retrieval settings and verification setting. Dependencies use minimum versions rather than a fully pinned lockfile; generated answers and manual grades may vary across runs. The retrieval
 evaluations make no API calls. The end-to-end evaluation uses one Gemini call
 per question.
 
@@ -303,7 +340,7 @@ Notes for a faithful rerun:
 - Correctness grades are manual (`data/eval/manual_scores.json`; correct = 1,
   partial = 0.5, wrong = 0), so a new run needs regrading before
   `generate_eval_report.py`.
-- 40 calls exceed the free tier's 20 requests a day. `--resume` skips
+- 40 calls may exceed the configured provider/model daily quota. `--resume` skips
   questions already answered with the same settings, and a run stops cleanly
   when the daily quota runs out, so it can be split across days:
   `python scripts/evaluate_rag.py --limit 40 --rerank --output data/eval/final_rag_evaluation.json --resume`.
@@ -312,10 +349,11 @@ Notes for a faithful rerun:
 ## Testing
 
 ```bash
-pytest -q
+python -m pytest tests/ -q
+python -m pytest tests/test_cli.py tests/test_claim_verification.py -q
 ```
 
-The suite (195 tests) takes under a minute. It uses small in-memory
+The Task 3 full-suite run on Windows with Python 3.12.10 recorded 211 passed and 1 skipped in 169.54 seconds. The 19 new CLI tests subsequently passed in 16.30 seconds. Run the combined suite to confirm the current total. Node.js on PATH is needed for the JavaScript syntax test; without it that test is skipped. Runtime depends on model caching and hardware. The suite uses small in-memory
 ChromaDB collections, the real embedding and reranking models, and fake
 LLMs, so it needs no API key and makes no API calls. Once the models are
 cached (after the first app or CLI run), it also runs offline. It covers chunking
@@ -327,13 +365,15 @@ rendering, including a syntax check of its JavaScript.
 
 | Symptom | Cause and fix |
 |---|---|
-| `429` / "daily API quota is used up" | Free-tier Gemini allows 20 requests a day per model, resetting at midnight Pacific. Use `--retrieve-only` or **Search only** meanwhile, set another `GEMINI_MODEL`, or switch to OpenRouter in `.env`. Per-minute limits are retried automatically. |
+| `429` / "daily API quota is used up" | Check the current quota for your Gemini project and model. Use `--retrieve-only` or **Search only** meanwhile, set another `GEMINI_MODEL`, or switch to OpenRouter in `.env`. Per-minute limits are retried automatically. |
 | "No Gemini API key found" / `401` / `403` | `.env` is missing or the key is wrong. It must sit in the repo root (next to `README.md`). |
 | `NoSuchFile` or ONNX errors from FlashRank | A corrupted reranker download. The code deletes and re-downloads it once automatically; if it persists, delete `~/.cache/flashrank` and rerun. |
 | Slow first question | Models load on first use (a few seconds), and the first ever run builds `chroma/` (about a minute). |
 | Stale or odd results after changing data or chunking | The store rebuilds itself when the corpus hash changes. To force it: `get_retriever(rebuild=True)`, or delete `chroma/`. |
 | `ModuleNotFoundError: src` in a notebook or script | Run from the repo root, or `export PYTHONPATH="$PWD"`. |
 | `ModuleNotFoundError` for a package | The virtual environment isn't active, or `requirements.txt` changed: `pip install -r requirements.txt`. |
+| Import errors or very slow imports in a OneDrive virtual environment | Try a fresh Python 3.12 environment outside OneDrive and reinstall requirements. |
+| JavaScript syntax test skipped | Install Node.js if authorized and ensure `node --version` works in the terminal. |
 | Port 7860 in use | `python scripts/app.py --port 8000` |
 | Math shows as raw TeX in the app | KaTeX loads from a CDN; it needs an internet connection. |
 
@@ -403,7 +443,7 @@ For a notebook kernel: `python -m ipykernel install --user --name zayi-rag`.
 │   ├── rag.py
 │   ├── memo.py
 │   └── ui.py
-├── tests/                        # one file per module, plus citation and retry tests
+├── tests/                        # one file per module, plus citation, retry, claim verification and CLI tests
 └── chroma/                       # local vector store, generated at runtime (gitignored)
 ```
 
