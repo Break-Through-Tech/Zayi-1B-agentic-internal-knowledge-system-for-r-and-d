@@ -191,7 +191,6 @@ python scripts/ask.py "How does LoRA reduce trainable parameters?" --verify
 | `--model` | from `.env` | Override the model name |
 | `--retrieve-only` | off | Print the excerpts without calling the model |
 | `--memo` | off | Draft a triage memo (Markdown on stdout; failed checks on stderr) |
-
 | `--verify` | off | Check answer claims against cited passages; additional LLM calls |
 
 Standard answer or memo generation normally uses one LLM call, excluding retries. Verification adds one logical LLM call per claim with valid citations. It cannot be combined with `--retrieve-only` or `--memo`. The CLI prints supported claim counts, source labels, individual statuses and an overall result. A failed verification is a warning, not automatic answer correction or a nonzero exit code.
@@ -322,6 +321,8 @@ per question.
 | Reference-page filtering experiment | printed | `python scripts/test_reference_filtering.py` | 0 |
 | End-to-end baseline, October: 27 correct / 9 partial / 4 wrong of 40; paper hit@5 95%; citation labels 100% valid | [`evaluation_report.md`](data/eval/evaluation_report.md) | `python scripts/evaluate_rag.py --limit 40`, then `python scripts/generate_eval_report.py` | 40 |
 | Page-level retrieval and reranking, November: page hit@5 0.78 without rerank → 0.90 with a pool of 40 | [`retrieval_tuning_report.md`](data/eval/retrieval_tuning_report.md) | `python scripts/run_gt_retrieval_eval.py` | 0 |
+| Final end-to-end evaluation, December: 32 correct / 6 partial / 2 wrong of 40 (AI-assisted grades, pending human review); page hit@5 37/40 | [`final_evaluation_report.md`](data/eval/final_evaluation_report.md) | `evaluate_rag.py` as in the notes below, then `python scripts/compare_evaluations.py` | 40 |
+| Triage memos, December: 10/10 pass the automatic checks; 8/10 approved as is or after small edits (AI-assisted verdicts, pending human review) | [`memo_evaluation_report.md`](data/eval/memo_evaluation_report.md) | `python scripts/evaluate_memos.py --resume`, then `--report` | 10 |
 
 Ground truth: `data/ground_truth_qa.json` (40 questions, 4 per paper, with
 reference answers and keywords). `data/eval/ground_truth_pages.json` labels
@@ -343,8 +344,13 @@ Notes for a faithful rerun:
 - 40 calls may exceed the configured provider/model daily quota. `--resume` skips
   questions already answered with the same settings, and a run stops cleanly
   when the daily quota runs out, so it can be split across days:
-  `python scripts/evaluate_rag.py --limit 40 --rerank --output data/eval/final_rag_evaluation.json --resume`.
-- Retrieval numbers are deterministic for a given corpus and config.
+  `python scripts/evaluate_rag.py --limit 40 --rerank --model gemini-3.5-flash-lite --output data/eval/final_rag_evaluation.json --resume`.
+  Keep `--model`: with another model the saved answers count as different
+  settings, and the run replaces them. Use a new `--output` for experiments.
+- Vector search gives the same results on every machine, but FlashRank scores
+  can differ slightly between platforms. That can reorder close candidates:
+  page hit@5 with a pool of 40 is 36/40 in the November sweep (macOS) and
+  37/40 in the final run (Windows); the difference is question 29.
 
 ## Testing
 
