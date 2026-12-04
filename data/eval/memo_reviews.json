@@ -1,0 +1,50 @@
+{
+  "method": "AI-assisted first pass: every claim compared with the excerpts it cites, doubtful numbers checked against the full paper text. Pending human review.",
+  "rubric": {
+    "approve": "usable as is",
+    "minor": "a few small edits",
+    "major": "a wrong result or a missing core part"
+  },
+  "reviews": {
+    "1": {
+      "verdict": "minor",
+      "notes": "Two 'limitations' are the problems RAG was built to solve (provenance, updating knowledge), not limits of RAG. The GPU note is wrong: the paper says training and inference can both run on one GPU. Typo 'open open-domain'."
+    },
+    "2": {
+      "verdict": "approve",
+      "notes": "Claims match the cited excerpts. Evidence section correctly marked not covered (survey)."
+    },
+    "3": {
+      "verdict": "approve",
+      "notes": "Claims match the cited excerpts, including the per-task comparisons. Limitations correctly marked not covered."
+    },
+    "4": {
+      "verdict": "approve",
+      "notes": "All 12 PopQA accuracy figures match Table 5. Limitations match the paper's own."
+    },
+    "5": {
+      "verdict": "approve",
+      "notes": "Claims match the cited excerpts (34% / 10% gains, one to six in-context examples). HotpotQA and FEVER are described without scores."
+    },
+    "6": {
+      "verdict": "minor",
+      "notes": "Says the query is placed at the beginning; the paper places it before and after the documents. Says experiments ran up to 32K and 100K tokens; the excerpt only says such context windows exist."
+    },
+    "7": {
+      "verdict": "major",
+      "notes": "Never names or explains the metrics Ragas computes (faithfulness, answer relevance, context relevance), so it doesn't answer the topic. Two of the five excerpts were reference lists and the metrics page wasn't retrieved."
+    },
+    "8": {
+      "verdict": "minor",
+      "notes": "Claims match the excerpts, but the evidence section mostly lists what was tested instead of results."
+    },
+    "9": {
+      "verdict": "major",
+      "notes": "Two wrong numbers with valid citations. GPT-2 at 4K context is given as 3.0 days and perplexity 17.6, which is the 2K row; the paper says 3.6 days and 17.5 (the excerpt ends before the 4K row). 'Baselines at 7% (random chance)' on Path-X misreads a cross mark that PDF extraction turned into '7'."
+    },
+    "10": {
+      "verdict": "minor",
+      "notes": "Claims match the excerpts. Leaves out how DPR is trained and says so; one limitation is worded more strongly than the source."
+    }
+  }
+}

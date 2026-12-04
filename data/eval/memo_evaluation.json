@@ -1,0 +1,698 @@
+[
+  {
+    "index": 1,
+    "paper_id": "2005.11401",
+    "topic": "Retrieval-augmented generation with a learned retriever and a seq2seq generator (RAG-Sequence vs RAG-Token)",
+    "run": {
+      "date": "2026-12-04",
+      "model": "gemini-3.5-flash",
+      "k": 5,
+      "rerank": true,
+      "rerank_pool": 40
+    },
+    "status": "success",
+    "seconds": 50.9,
+    "memo_file": "01-2005.11401.md",
+    "memo": "## Bottom line\nRetrieval-Augmented Generation (RAG) combines a parametric seq2seq generator (BART) with a non-parametric memory indexed by a dense neural retriever (DPR) [S1][S2]. The framework evaluates two latent document formulations—RAG-Sequence (using one document across the full output) and RAG-Token (allowing a different document per generated token)—and jointly trains both retriever and generator end-to-end [S1][S3]. RAG models achieve state-of-the-art performance on open-domain QA and generate more factual, diverse text than parametric-only baselines, while allowing knowledge to be updated by replacing the document index [S2][S4].\n\n## Key findings\n- RAG achieves state-of-the-art results on open open-domain QA tasks (Natural Questions, WebQuestions, CuratedTrec) and outperforms specialized pre-training objectives on TriviaQA [S4].\n- On open-ended generation tasks such as MS-MARCO and Jeopardy question generation, RAG generates responses that are more factual, specific, and diverse than a BART baseline [S4].\n- Unconstrained sequence generation with RAG outperforms previous task-specific retrieve-and-extract architectures on extractive QA tasks [S2][S4].\n- For sequence classification tasks where target outputs have a sequence length of one, the RAG-Sequence and RAG-Token models are mathematically equivalent [S1][S3].\n- Non-parametric memory vectors can be directly swapped to update the model's world knowledge without retraining [S4].\n\n## How it works\n- **Architecture**: RAG combines a dense retriever component ($p_\\eta$) using a DPR bi-encoder (BERT-base encoders for queries and documents) with a parametric generator ($p_\\theta$) using BART-large (400M parameters) [S1].\n- **Retrieval & Context**: Given an input $x$, the retriever computes top-$k$ document probabilities using Maximum Inner Product Search (MIPS) over dense Wikipedia document embeddings; retrieved passages $z$ are concatenated with input $x$ to condition BART [S1].\n- **RAG-Sequence Formulation**: Treats the retrieved document as a single latent variable for the whole generated sequence, marginalizing over top-$k$ documents to calculate the output probability sequence $p(y|x)$ [S3].\n- **RAG-Token Formulation**: Allows a different document to be drawn for each target token, marginalizing document probabilities per token so the generator can combine context from multiple passages [S3].\n- **Training**: Jointly trains the retriever and generator end-to-end on target output pairs without direct supervision on which specific document should be retrieved [S1][S4].\n\n## Evidence and results\n- **Open-domain QA**: RAG sets state-of-the-art performance on Natural Questions, WebQuestions, and CuratedTrec, while outperforming specialized pre-training approaches on TriviaQA [S4]. Open QA evaluation uses 15 retrieved documents for RAG-Token and 50 for RAG-Sequence with greedy decoding [S5].\n- **Fact Verification**: On FEVER fact verification, RAG scores within 4.3% of state-of-the-art pipeline models that rely on strong retrieval supervision [S4].\n- **Question Generation**: Evaluation on Open-MSMarco and Jeopardy question generation uses 10 retrieved documents with a beam size of 4 [S5].\n- **Compute and Memory Constraints**: Distributed training runs across 8 32GB NVIDIA V100 GPUs (though inference runs on a single GPU) [S5]. FAISS MIPS requires ~100 GB CPU memory for the uncompressed Wikipedia index, which compresses down to 36 GB [S5].\n\n## Limitations and open questions\n- Large pre-trained models remain limited in their ability to precisely access and manipulate knowledge [S2].\n- Providing clear provenance for model decisions and updating world knowledge seamlessly remain open research problems [S2].\n- RAG performs slightly below state-of-the-art pipeline architectures (within 4.3%) on tasks like FEVER that leverage strong explicit retrieval supervision [S4].\n- Human evaluation setup requires filtering low-quality annotators to obtain reliable factuality feedback [S5].",
+    "sources": [
+      {
+        "n": 1,
+        "paper_title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+        "paper_id": "2005.11401",
+        "page_start": 3,
+        "page_end": 3,
+        "chunk_id": "2005.11401_dcd1d776_c0006"
+      },
+      {
+        "n": 2,
+        "paper_title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+        "paper_id": "2005.11401",
+        "page_start": 1,
+        "page_end": 1,
+        "chunk_id": "2005.11401_dcd1d776_c0000"
+      },
+      {
+        "n": 3,
+        "paper_title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+        "paper_id": "2005.11401",
+        "page_start": 3,
+        "page_end": 3,
+        "chunk_id": "2005.11401_dcd1d776_c0005"
+      },
+      {
+        "n": 4,
+        "paper_title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+        "paper_id": "2005.11401",
+        "page_start": 2,
+        "page_end": 2,
+        "chunk_id": "2005.11401_dcd1d776_c0003"
+      },
+      {
+        "n": 5,
+        "paper_title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+        "paper_id": "2005.11401",
+        "page_start": 17,
+        "page_end": 17,
+        "chunk_id": "2005.11401_dcd1d776_c0042"
+      }
+    ],
+    "passed_checks": true,
+    "checks": {
+      "All sections present": true,
+      "Citations point at retrieved excerpts": true,
+      "Every section cited or marked not covered": true
+    },
+    "citations": 5,
+    "invalid_citations": [],
+    "citation_precision": 1.0,
+    "sections_not_covered": [],
+    "sources_from_topic_paper": 5
+  },
+  {
+    "index": 2,
+    "paper_id": "2312.10997",
+    "topic": "Naive, Advanced and Modular RAG paradigms from the RAG survey",
+    "run": {
+      "date": "2026-12-04",
+      "model": "gemini-3.5-flash",
+      "k": 5,
+      "rerank": true,
+      "rerank_pool": 40
+    },
+    "status": "success",
+    "seconds": 41.7,
+    "memo_file": "02-2312.10997.md",
+    "memo": "## Bottom line\nRetrieval-Augmented Generation (RAG) enhances Large Language Models (LLMs) by integrating external knowledge databases to reduce factual hallucinations and support knowledge-intensive tasks [S3][S5]. RAG technology has evolved across three developmental paradigms—Naive RAG, Advanced RAG, and Modular RAG—transitioning from basic sequential pipelines to highly flexible, non-sequential architectures [S1][S2][S4]. These newer paradigms address early limitations by introducing pre- and post-retrieval optimizations as well as specialized functional components like Search, Memory, and RAG-Fusion [S2][S4].\n\n## Key findings\n- RAG addresses core LLM challenges such as hallucinations, outdated knowledge, and non-transparent reasoning by combining intrinsic model parameters with external data [S3][S5].\n- RAG methodology has progressed through three primary stages: Naive RAG, Advanced RAG, and Modular RAG [S1][S3].\n- Advanced RAG optimizes Naive RAG's chain-like structure by incorporating pre-retrieval strategies (indexing and query optimization) and post-retrieval strategies (reranking and context compression) [S2].\n- Modular RAG enhances flexibility by supporting non-sequential flows (such as iterative and adaptive retrieval), module replacement, and specialized modules like Search, RAG-Fusion, and Memory [S2][S4].\n- RAG techniques can be combined with other AI approaches, including fine-tuning and reinforcement learning [S3].\n\n## How it works\n- **Naive RAG**: Operates as a sequential, chain-like framework consisting of three basic steps: indexing, retrieval via semantic similarity, and generation [S2][S5].\n- **Advanced RAG**: Retains a sequential structure but inserts optimization steps around retrieval [S2]. Pre-retrieval processes enhance data granularity, index structures, metadata, and query formulation (rewriting, expansion, transformation) [S2]. Post-retrieval processes compress context and rerank retrieved chunks to place key information at prompt edges to avoid diluting LLM focus [S2].\n- **Modular RAG**: Reorganizes pipelines and introduces standalone functional modules to support sequential processing, end-to-end training, or non-sequential methods like iterative and adaptive retrieval [S2][S4]. Key modules include:\n  - *Search module*: Enables direct queries across external search engines, databases, and knowledge graphs using LLM-generated query languages or code [S4].\n  - *RAG-Fusion*: Uses a multi-query strategy to expand user queries into diverse perspectives using parallel vector searches and re-ranking [S4].\n  - *Memory module*: Establishes an unbounded memory pool leveraging LLM memory to guide retrieval [S4].\n\n## Evidence and results\nNot covered in the retrieved excerpts.\n\n## Limitations and open questions\n- Naive RAG exhibits operational shortcomings that limit its effectiveness, prompting the need for more complex architectures [S1].\n- Directly supplying all retrieved documents to an LLM leads to information overload, which dilutes the model's focus with irrelevant content [S2].\n- Future research opportunities include improving system robustness and enhancing RAG's capability to process extended contexts [S3].\n- Extending RAG's principles into multimodal domains—handling diverse data formats such as images, videos, and code—remains an active area of expansion [S3].",
+    "sources": [
+      {
+        "n": 1,
+        "paper_title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+        "paper_id": "2312.10997",
+        "page_start": 2,
+        "page_end": 2,
+        "chunk_id": "2312.10997_dcd1d776_c0004"
+      },
+      {
+        "n": 2,
+        "paper_title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+        "paper_id": "2312.10997",
+        "page_start": 4,
+        "page_end": 4,
+        "chunk_id": "2312.10997_dcd1d776_c0007"
+      },
+      {
+        "n": 3,
+        "paper_title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+        "paper_id": "2312.10997",
+        "page_start": 16,
+        "page_end": 16,
+        "chunk_id": "2312.10997_dcd1d776_c0039"
+      },
+      {
+        "n": 4,
+        "paper_title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+        "paper_id": "2312.10997",
+        "page_start": 4,
+        "page_end": 4,
+        "chunk_id": "2312.10997_dcd1d776_c0008"
+      },
+      {
+        "n": 5,
+        "paper_title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+        "paper_id": "2312.10997",
+        "page_start": 1,
+        "page_end": 1,
+        "chunk_id": "2312.10997_dcd1d776_c0000"
+      }
+    ],
+    "passed_checks": true,
+    "checks": {
+      "All sections present": true,
+      "Citations point at retrieved excerpts": true,
+      "Every section cited or marked not covered": true
+    },
+    "citations": 5,
+    "invalid_citations": [],
+    "citation_precision": 1.0,
+    "sections_not_covered": [
+      "Evidence and results"
+    ],
+    "sources_from_topic_paper": 5
+  },
+  {
+    "index": 3,
+    "paper_id": "2310.11511",
+    "topic": "Self-RAG: adaptive retrieval and self-critique with reflection tokens",
+    "run": {
+      "date": "2026-12-04",
+      "model": "gemini-3.5-flash",
+      "k": 5,
+      "rerank": true,
+      "rerank_pool": 40
+    },
+    "status": "success",
+    "seconds": 49.7,
+    "memo_file": "03-2310.11511.md",
+    "memo": "## Bottom line\nSelf-Reflective Retrieval-Augmented Generation (Self-RAG) is a framework that trains an arbitrary language model to adaptively retrieve passages on demand and evaluate its outputs using special reflection tokens [S1][S3]. By replacing fixed, indiscriminate retrieval with reflection-guided segment-level beam search, Self-RAG improves text factuality and citation accuracy [S1][S2]. The approach allows customizable decoding behaviors during inference without requiring auxiliary classifier or Natural Language Inference models [S2][S4].\n\n## Key findings\n- Self-RAG models (7B and 13B parameters) significantly outperform standard retrieval-augmented models and larger LLMs across open-domain QA, reasoning, fact verification, and long-form generation [S1][S2].\n- Self-RAG outperforms retrieval-augmented ChatGPT on four tasks and outperforms Llama2-chat and Alpaca across all six evaluated tasks [S2].\n- Integrating reflection tokens enables autonomous retrieval decisions and dynamic self-critiquing directly within the language model's expanded vocabulary [S2][S3][S4].\n- Conventional RAG approaches that indiscriminately retrieve a fixed number of passages regardless of relevance reduce LM versatility and degrade performance on tasks like PopQA and ASQA [S1][S5].\n- Test-time decoding parameters can be flexibly tuned to balance trade-offs, such as citation precision versus completeness [S2][S5].\n\n## How it works\n- **Vocabulary expansion:** Self-RAG expands the generator model's vocabulary with special reflection tokens (categorized into \"retrieve\" and \"critic\" varieties), integrating text generation and self-reflection into a unified next-token prediction task [S2][S3][S4].\n- **Offline critic training:** Reflection tokens are inserted offline into the training corpus by a critic model supervised on data collected from prompting GPT-4, avoiding the overhead of hosting a critic model during generator training [S2].\n- **Adaptive retrieval:** The model autonomously determines when to engage retrieval during text generation based on reflection token predictions or adaptive thresholds [S4].\n- **Segment-level beam search:** When retrieval is triggered, the model evaluates candidate text segments across multiple paragraphs using beam search, scoring candidates with a weighted linear sum of reflection token probabilities (such as the ISSUP score measuring passage support) [S2][S4][S5].\n- **Inference-time customization:** Decoders can dynamically adjust reflection token weights and retrieval frequencies at test time to satisfy hard or soft user constraints without retraining [S2][S5].\n\n## Evidence and results\n- **Models and benchmark datasets:** Self-RAG was evaluated at 7B and 13B parameter scales across six downstream tasks, including PopQA, PubHealth, and ASQA (evaluated on 150 sampled instances for ASQA) [S1][S2][S5].\n- **Model comparisons:** Self-RAG outperforms ChatGPT and retrieval-augmented Llama2-chat on open-domain QA, reasoning, and fact verification tasks [S1]. It specifically beats retrieval-augmented ChatGPT on four tasks and outperforms Llama2-chat and Alpaca across all six tasks [S2].\n- **Ablation findings:** In ablation experiments using a 50k instance training size on PopQA, PubHealth, and ASQA, removing the retriever or critic components resulted in significant performance drops compared to full Self-RAG [S5]. Using top-1 passage retrieval (\"Retrieve top 1\") caused large performance drops on PopQA and ASQA, while removing the ISSUP score during segment beam search degraded performance on ASQA [S5].\n\n## Limitations and open questions\nNot covered in the retrieved excerpts.",
+    "sources": [
+      {
+        "n": 1,
+        "paper_title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "paper_id": "2310.11511",
+        "page_start": 1,
+        "page_end": 1,
+        "chunk_id": "2310.11511_dcd1d776_c0000"
+      },
+      {
+        "n": 2,
+        "paper_title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "paper_id": "2310.11511",
+        "page_start": 2,
+        "page_end": 2,
+        "chunk_id": "2310.11511_dcd1d776_c0003"
+      },
+      {
+        "n": 3,
+        "paper_title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "paper_id": "2310.11511",
+        "page_start": 10,
+        "page_end": 10,
+        "chunk_id": "2310.11511_dcd1d776_c0027"
+      },
+      {
+        "n": 4,
+        "paper_title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+        "paper_id": "2312.10997",
+        "page_start": 12,
+        "page_end": 12,
+        "chunk_id": "2312.10997_dcd1d776_c0028"
+      },
+      {
+        "n": 5,
+        "paper_title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "paper_id": "2310.11511",
+        "page_start": 9,
+        "page_end": 9,
+        "chunk_id": "2310.11511_dcd1d776_c0023"
+      }
+    ],
+    "passed_checks": true,
+    "checks": {
+      "All sections present": true,
+      "Citations point at retrieved excerpts": true,
+      "Every section cited or marked not covered": true
+    },
+    "citations": 5,
+    "invalid_citations": [],
+    "citation_precision": 1.0,
+    "sections_not_covered": [
+      "Limitations and open questions"
+    ],
+    "sources_from_topic_paper": 4
+  },
+  {
+    "index": 4,
+    "paper_id": "2401.15884",
+    "topic": "Corrective RAG (CRAG): grading retrieval quality and falling back to web search",
+    "run": {
+      "date": "2026-12-04",
+      "model": "gemini-3.5-flash",
+      "k": 5,
+      "rerank": true,
+      "rerank_pool": 40
+    },
+    "status": "success",
+    "seconds": 60.4,
+    "memo_file": "04-2401.15884.md",
+    "memo": "## Bottom line\n\nCorrective Retrieval Augmented Generation (CRAG) is a plug-and-play framework designed to improve generation robustness when initial document retrieval is inaccurate or unreliable [S4][S5]. It uses a lightweight retrieval evaluator to assess document quality and trigger explicit retrieval actions, combining standard retrieval with fallback web searches and document refinement [S4][S5]. Across short- and long-form generation tasks, CRAG significantly improves generation performance and demonstrates superior robustness to low-quality retrieval compared to standard RAG methods [S1][S4][S5].\n\n## Key findings\n\n- CRAG addresses a key flaw in conventional RAG models, which indiscriminately accept retrieved documents even when they contain inaccurate or misleading information that leads to hallucinations [S4][S5].\n- The framework introduces a lightweight retrieval evaluator that quantifies document confidence to trigger one of three actions: Correct, Incorrect, or Ambiguous [S4][S5].\n- When retrieval quality is low or uncertain (Incorrect or Ambiguous), CRAG triggers large-scale web searches to complement static corpora with broader external knowledge [S4][S5].\n- CRAG employs a decompose-then-recompose algorithm to remove non-essential text and extract key insights from retrieved and web documents [S4][S5].\n- Experiments show that Self-CRAG maintains higher generation quality than Self-RAG as initial retriever performance degrades [S1].\n\n## How it works\n\n- **Retrieval Evaluation & Action Triggering**: A lightweight external evaluator scores the relevance and reliability of retrieved documents relative to the query [S4][S5]. Based on confidence level, it triggers a \"Correct\", \"Incorrect\", or \"Ambiguous\" knowledge retrieval action [S4].\n- **Web Search Integration**: For Incorrect or Ambiguous triggers, CRAG uses the Google Search API to retrieve dynamic external web knowledge, prioritizing authoritative sources like Wikipedia to limit unreliable information [S3][S4].\n- **Information Refinement**: Retrieved documents undergo a decompose-then-recompose process to isolate relevant segments, filter out redundant context, and recompose key information for generation [S3][S4][S5].\n- **Plug-and-Play Architecture**: CRAG operates as an adaptable extension that seamlessly integrates into standard RAG and advanced frameworks like Self-RAG [S4][S5].\n\n## Evidence and results\n\n- **Evaluated Datasets & Metrics**: CRAG was evaluated on four datasets covering short-form generation (PopQA), long-form generation (Biography), true-or-false questions (PubHealth), and multiple-choice questions (Arc-Challenge), measuring performance using accuracy (PopQA, PubHealth, Arc-Challenge) and FactScore (Biography) [S3].\n- **PopQA Accuracy (LLaMA2-hf-7b generator)**: CRAG achieved 54.9% accuracy compared to standard RAG (50.5%), RAG with web search (52.2%), Self-CRAG (49.0%), Self-RAG (29.0%), and Self-RAG with web search (24.9%) [S1].\n- **PopQA Accuracy (SelfRAG-LLaMA2-7b generator)**: Self-CRAG achieved 61.8% accuracy and CRAG achieved 59.8%, outperforming standard RAG (52.8%), RAG with web search (53.8%), Self-RAG (54.9%), and Self-RAG with web search (57.9%) [S1].\n- **Robustness to Degrading Retrieval**: When accurate retrieval context was deliberately removed at random to simulate low-quality retrieval on PopQA, Self-CRAG's performance dropped much more slightly than Self-RAG's, demonstrating higher resilience to poor initial retrieval [S1].\n\n## Limitations and open questions\n\n- Fine-tuning an external retrieval evaluator is currently an inevitable requirement for deploying CRAG [S2].\n- Eliminating the separate external evaluator and directly equipping LLMs with internal retrieval evaluation capabilities remains open for future work [S2].\n- Incorporating dynamic knowledge from large-scale web searches carries the risk of introducing biases or unverified facts if search results are not properly filtered or restricted to authoritative sources [S3].",
+    "sources": [
+      {
+        "n": 1,
+        "paper_title": "Corrective Retrieval Augmented Generation (CRAG)",
+        "paper_id": "2401.15884",
+        "page_start": 9,
+        "page_end": 9,
+        "chunk_id": "2401.15884_dcd1d776_c0020"
+      },
+      {
+        "n": 2,
+        "paper_title": "Corrective Retrieval Augmented Generation (CRAG)",
+        "paper_id": "2401.15884",
+        "page_start": 10,
+        "page_end": 10,
+        "chunk_id": "2401.15884_dcd1d776_c0022"
+      },
+      {
+        "n": 3,
+        "paper_title": "Corrective Retrieval Augmented Generation (CRAG)",
+        "paper_id": "2401.15884",
+        "page_start": 6,
+        "page_end": 6,
+        "chunk_id": "2401.15884_dcd1d776_c0013"
+      },
+      {
+        "n": 4,
+        "paper_title": "Corrective Retrieval Augmented Generation (CRAG)",
+        "paper_id": "2401.15884",
+        "page_start": 2,
+        "page_end": 2,
+        "chunk_id": "2401.15884_dcd1d776_c0002"
+      },
+      {
+        "n": 5,
+        "paper_title": "Corrective Retrieval Augmented Generation (CRAG)",
+        "paper_id": "2401.15884",
+        "page_start": 1,
+        "page_end": 1,
+        "chunk_id": "2401.15884_dcd1d776_c0000"
+      }
+    ],
+    "passed_checks": true,
+    "checks": {
+      "All sections present": true,
+      "Citations point at retrieved excerpts": true,
+      "Every section cited or marked not covered": true
+    },
+    "citations": 5,
+    "invalid_citations": [],
+    "citation_precision": 1.0,
+    "sections_not_covered": [],
+    "sources_from_topic_paper": 5
+  },
+  {
+    "index": 5,
+    "paper_id": "2210.03629",
+    "topic": "ReAct: interleaving reasoning traces and actions in language model agents",
+    "run": {
+      "date": "2026-12-04",
+      "model": "gemini-3.5-flash",
+      "k": 5,
+      "rerank": true,
+      "rerank_pool": 40
+    },
+    "status": "success",
+    "seconds": 40.9,
+    "memo_file": "05-2210.03629.md",
+    "memo": "## Bottom line\nReAct is a prompting paradigm that combines verbal reasoning traces and task-specific actions in an interleaved manner within large language models [S2][S3]. It allows an agent to dynamically create, maintain, and adjust high-level plans while simultaneously interacting with external environments to gather context [S2][S3]. This synergy improves performance, human interpretability, and trustworthiness over baselines that rely solely on reasoning or acting [S1][S3][S5].\n\n## Key findings\n- Interleaving reasoning traces (\"thoughts\") with environment actions allows models to dynamically induce and track plans, handle exceptions, and reduce hallucination or error propagation [S2][S3][S4].\n- On interactive decision-making benchmarks (ALFWorld and WebShop), ReAct outperforms imitation and reinforcement learning baselines by absolute success rates of 34% and 10% respectively, using only one or two in-context examples [S3].\n- ReAct prompts are intuitive and flexible to design without ad-hoc formatting, generalizing well across diverse domains such as multi-hop question answering, fact verification, text games, and web navigation [S5].\n- The decision-making process is human-aligned and controllable, enabling humans to inspect reasoning correctness and edit thoughts on the fly to adjust agent behavior [S5].\n\n## How it works\nReAct augments an agent's environment action space $\\mathcal{A}$ to $\\hat{\\mathcal{A}} = \\mathcal{A} \\cup \\mathcal{L}$, where $\\mathcal{L}$ represents a language space of reasoning traces or \"thoughts\" [S4]. A thought $\\hat{a}_t \\in \\mathcal{L}$ does not alter the external environment or yield an observation feedback; instead, it processes the existing trajectory context $c_t$ to synthesize useful information and updates the context to $c_{t+1} = (c_t, \\hat{a}_t)$ to support subsequent reasoning or acting steps [S4].\n\nThe language model automatically determines the asynchronous occurrence of thoughts and actions [S5]. Thoughts fulfill functions such as decomposing task goals, creating action plans, injecting commonsense knowledge, extracting key information from observations, tracking progress, and adjusting plans when exceptions occur [S4]. Actions interface directly with external sources—such as a Wikipedia API—to retrieve supplementary information back into the reasoning loop [S2][S3][S5].\n\n## Evidence and results\n- **ALFWorld and WebShop:** ReAct exceeds conventional imitation and reinforcement learning methods by absolute success rates of 34% and 10% respectively, using 1–2 in-context examples [S3].\n- **HotpotQA & FEVER:** Evaluated on HotpotQA (multi-hop question answering requiring reasoning over multiple Wikipedia passages) and FEVER (fact verification classifying claims as SUPPORTS, REFUTES, or NOT ENOUGH INFO) [S3][S5].\n- **Mitigating Reasoning Errors:** By interacting with a Wikipedia API, ReAct overcomes prevalent hallucination and error propagation issues observed in chain-of-thought reasoning [S3].\n- **Sample Efficiency:** ReAct demonstrates strong task generalization while learning solely from one to six in-context examples [S5].\n\n## Limitations and open questions\n- Learning effectively within the unlimited language action space $\\mathcal{L}$ is challenging and relies heavily on strong pre-trained language priors [S4].\n- Complex tasks with large action spaces require more demonstrations, which can easily exceed the input context window limit of in-context learning [S1].\n- Scaling ReAct by fine-tuning on larger datasets across more tasks and combining it with reinforcement learning remain open research directions [S1][S4].\n- Incorporating human feedback into the ReAct framework in a complementary manner was identified as future work [S1].",
+    "sources": [
+      {
+        "n": 1,
+        "paper_title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+        "paper_id": "2210.03629",
+        "page_start": 9,
+        "page_end": 9,
+        "chunk_id": "2210.03629_dcd1d776_c0024"
+      },
+      {
+        "n": 2,
+        "paper_title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+        "paper_id": "2210.03629",
+        "page_start": 2,
+        "page_end": 2,
+        "chunk_id": "2210.03629_dcd1d776_c0006"
+      },
+      {
+        "n": 3,
+        "paper_title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+        "paper_id": "2210.03629",
+        "page_start": 1,
+        "page_end": 1,
+        "chunk_id": "2210.03629_dcd1d776_c0000"
+      },
+      {
+        "n": 4,
+        "paper_title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+        "paper_id": "2210.03629",
+        "page_start": 3,
+        "page_end": 3,
+        "chunk_id": "2210.03629_dcd1d776_c0008"
+      },
+      {
+        "n": 5,
+        "paper_title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+        "paper_id": "2210.03629",
+        "page_start": 4,
+        "page_end": 4,
+        "chunk_id": "2210.03629_dcd1d776_c0010"
+      }
+    ],
+    "passed_checks": true,
+    "checks": {
+      "All sections present": true,
+      "Citations point at retrieved excerpts": true,
+      "Every section cited or marked not covered": true
+    },
+    "citations": 5,
+    "invalid_citations": [],
+    "citation_precision": 1.0,
+    "sections_not_covered": [],
+    "sources_from_topic_paper": 5
+  },
+  {
+    "index": 6,
+    "paper_id": "2307.03172",
+    "topic": "How language models use long input contexts and where relevant information should go",
+    "run": {
+      "date": "2026-12-04",
+      "model": "gemini-3.5-flash",
+      "k": 5,
+      "rerank": true,
+      "rerank_pool": 40
+    },
+    "status": "success",
+    "seconds": 38.8,
+    "memo_file": "06-2307.03172.md",
+    "memo": "## Bottom line\nLanguage models struggle to robustly use information located in the middle of long input contexts, exhibiting a U-shaped performance curve with strong biases toward the beginning (primacy bias) and end (recency bias) of the context [S1][S2][S3]. Even models explicitly designed for extended contexts suffer from this degradation, sometimes performing worse when key information is in the middle than when answering without any input documents [S1][S3]. Consequently, positioning critical information at the very start or end of an input context is essential to maximize model accuracy [S1][S2].\n\n## Key findings\n- Language model performance degrades significantly when changing the position of relevant information within long input contexts [S1][S4].\n- Models display a U-shaped performance curve, performing best when relevant information is at the beginning or end of the input context and worst when it is in the middle [S1][S2][S3].\n- Extended-context models often perform identically to standard-context models, indicating that larger context windows do not guarantee better context utilization [S3].\n- Placing relevant information in the middle of a long context can lower a model's multi-document question-answering performance below its closed-book baseline [S3].\n- In open-domain question answering, model reader performance saturates far before retriever recall saturates, yielding diminishing returns from additional context [S4][S5].\n\n## How it works\n- Researchers evaluated language model performance by controlling both context length and the position of relevant information across multi-document question answering and synthetic key-value retrieval tasks [S1][S2][S3].\n- The multi-document question answering setup provides a question and $k$ documents (1 target answer document and $k-1$ distractor documents), allowing controlled placement of the target document at the beginning, middle, or end of the context [S2][S5].\n- The key-value retrieval task provides JSON-formatted key-value pairs and tests the model's basic capability to retrieve a value matching a specified key from varying context positions [S3].\n- The studies analyzed the influence of model architecture (decoder-only vs. encoder-decoder), instruction fine-tuning, and query-aware contextualization (such as placing the query at the beginning of the context) [S3][S4].\n\n## Evidence and results\n- **Closed-book baseline comparison:** When relevant information is placed in the middle of the input context, GPT-3.5-Turbo's multi-document QA performance drops below its closed-book baseline of 56.1% [S3].\n- **Retriever-reader saturation:** In an open-domain QA case study on NaturalQuestions-Open using Wikipedia documents, increasing the retrieved documents from 20 to 50 (~4K tokens baseline) only marginally improved performance by ~1.5% for GPT-3.5-Turbo and ~1% for Claude-1.3 [S1][S5].\n- **Evaluated models:** Controlled experiments evaluated open models (MPT-30B-Instruct, LongChat-13B (16K)) and closed models (GPT-3.5-Turbo, Claude-1.3) across context lengths ranging up to 32K and 100K tokens [S2].\n\n## Limitations and open questions\n- Transformer self-attention mechanisms are technically capable of retrieving any token equally, making the exact underlying cause of serial-position degradation unclear [S4].\n- Encoder-decoder models are relatively robust to information position changes within their training sequence length, but still exhibit U-shaped performance degradation when evaluated on sequences longer than those seen during training [S3].\n- It remains an open question how to best modify architectures, instruction fine-tuning, or contextualization strategies to ensure models have minimal performance variance between best- and worst-case information positioning [S3][S4][S5].",
+    "sources": [
+      {
+        "n": 1,
+        "paper_title": "Lost in the Middle: How Language Models Use Long Contexts",
+        "paper_id": "2307.03172",
+        "page_start": 1,
+        "page_end": 1,
+        "chunk_id": "2307.03172_dcd1d776_c0000"
+      },
+      {
+        "n": 2,
+        "paper_title": "Lost in the Middle: How Language Models Use Long Contexts",
+        "paper_id": "2307.03172",
+        "page_start": 2,
+        "page_end": 2,
+        "chunk_id": "2307.03172_dcd1d776_c0002"
+      },
+      {
+        "n": 3,
+        "paper_title": "Lost in the Middle: How Language Models Use Long Contexts",
+        "paper_id": "2307.03172",
+        "page_start": 2,
+        "page_end": 2,
+        "chunk_id": "2307.03172_dcd1d776_c0003"
+      },
+      {
+        "n": 4,
+        "paper_title": "Lost in the Middle: How Language Models Use Long Contexts",
+        "paper_id": "2307.03172",
+        "page_start": 11,
+        "page_end": 11,
+        "chunk_id": "2307.03172_dcd1d776_c0026"
+      },
+      {
+        "n": 5,
+        "paper_title": "Lost in the Middle: How Language Models Use Long Contexts",
+        "paper_id": "2307.03172",
+        "page_start": 3,
+        "page_end": 3,
+        "chunk_id": "2307.03172_dcd1d776_c0005"
+      }
+    ],
+    "passed_checks": true,
+    "checks": {
+      "All sections present": true,
+      "Citations point at retrieved excerpts": true,
+      "Every section cited or marked not covered": true
+    },
+    "citations": 5,
+    "invalid_citations": [],
+    "citation_precision": 1.0,
+    "sections_not_covered": [],
+    "sources_from_topic_paper": 5
+  },
+  {
+    "index": 7,
+    "paper_id": "2309.15217",
+    "topic": "Reference-free evaluation of RAG pipelines with Ragas",
+    "run": {
+      "date": "2026-12-04",
+      "model": "gemini-3.5-flash",
+      "k": 5,
+      "rerank": true,
+      "rerank_pool": 40
+    },
+    "status": "success",
+    "seconds": 42.6,
+    "memo_file": "07-2309.15217.md",
+    "memo": "## Bottom line\nRagas (Retrieval Augmented Generation Assessment) is a framework designed for the reference-free evaluation of Retrieval Augmented Generation (RAG) pipelines without requiring ground-truth human annotations [S1][S3]. It evaluates distinct RAG dimensions, including retrieval context focus, generation faithfulness, and overall output quality, to enable faster evaluation cycles [S1]. Ragas integrates with RAG frameworks like Llama-Index and LangChain and utilizes LLMs to adjudicate quality scores [S3][S5].\n\n## Key findings\n- Ragas enables reference-free evaluation of RAG systems, assessing context usefulness and correctness proxies without relying on human ground-truth annotations [S1][S3].\n- The framework evaluates both retrieval capabilities (identifying relevant, focused context passages) and LLM generation performance (faithfully exploiting context passages and generation quality) [S1].\n- Ragas provides out-of-the-box integration with widely used RAG development frameworks, specifically Llama-Index and LangChain [S3].\n- Ragas belongs to an emerging class of automated evaluation tools (alongside ARES and TruLens) that use LLMs to adjudicate quality scores [S5].\n\n## How it works\nRagas evaluates RAG pipelines across distinct dimensions by assessing how effectively the retrieval module finds relevant, focused context passages and how faithfully the LLM generator utilizes those passages [S1]. \n\nIn settings where reference ground-truth answers are unavailable, Ragas estimates proxies for answer correctness as well as the usefulness of retrieved passages [S3]. The framework integrates directly into standard developer workflows through integrations with Llama-Index and LangChain [S3]. \n\nMethodologically, Ragas operates as an automated evaluation instrument that leverages LLMs to adjudicate quality scores across RAG evaluation aspects [S5].\n\n## Evidence and results\nNot covered in the retrieved excerpts.\n\n## Limitations and open questions\n- Traditional metrics used across RAG evaluation aspects do not yet represent a mature or standardized evaluation approach [S5].\n- Evaluation methods that depend on inspecting token probabilities or internal model hidden layers are unsuitable for LLMs accessed strictly via APIs [S3].\n- The expansion of LLM context windows beyond 200,000 tokens introduces open questions regarding when long-context prompting can replace RAG versus when RAG remains necessary [S5].",
+    "sources": [
+      {
+        "n": 1,
+        "paper_title": "RAGAS: Automated Evaluation of Retrieval Augmented Generation",
+        "paper_id": "2309.15217",
+        "page_start": 1,
+        "page_end": 1,
+        "chunk_id": "2309.15217_dcd1d776_c0000"
+      },
+      {
+        "n": 2,
+        "paper_title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+        "paper_id": "2312.10997",
+        "page_start": 17,
+        "page_end": 17,
+        "chunk_id": "2312.10997_dcd1d776_c0040"
+      },
+      {
+        "n": 3,
+        "paper_title": "RAGAS: Automated Evaluation of Retrieval Augmented Generation",
+        "paper_id": "2309.15217",
+        "page_start": 2,
+        "page_end": 2,
+        "chunk_id": "2309.15217_dcd1d776_c0002"
+      },
+      {
+        "n": 4,
+        "paper_title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+        "paper_id": "2312.10997",
+        "page_start": 20,
+        "page_end": 20,
+        "chunk_id": "2312.10997_dcd1d776_c0066"
+      },
+      {
+        "n": 5,
+        "paper_title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+        "paper_id": "2312.10997",
+        "page_start": 14,
+        "page_end": 14,
+        "chunk_id": "2312.10997_dcd1d776_c0034"
+      }
+    ],
+    "passed_checks": true,
+    "checks": {
+      "All sections present": true,
+      "Citations point at retrieved excerpts": true,
+      "Every section cited or marked not covered": true
+    },
+    "citations": 3,
+    "invalid_citations": [],
+    "citation_precision": 1.0,
+    "sections_not_covered": [
+      "Evidence and results"
+    ],
+    "sources_from_topic_paper": 2
+  },
+  {
+    "index": 8,
+    "paper_id": "2106.09685",
+    "topic": "LoRA for parameter-efficient fine-tuning of large language models",
+    "run": {
+      "date": "2026-12-04",
+      "model": "gemini-3.5-flash",
+      "k": 5,
+      "rerank": true,
+      "rerank_pool": 40
+    },
+    "status": "success",
+    "seconds": 45.7,
+    "memo_file": "08-2106.09685.md",
+    "memo": "## Bottom line\nLow-Rank Adaptation (LoRA) is a parameter-efficient fine-tuning technique that freezes pre-trained model weights and injects trainable rank decomposition matrices into Transformer layers [S1]. It significantly reduces GPU memory requirements and trainable parameter counts while achieving performance on par with or better than full fine-tuning across natural language understanding (NLU) and generation (NLG) tasks [S1][S5]. Furthermore, LoRA introduces no additional inference latency when low-rank weights are merged and drastically reduces storage overhead for deploying multiple task-specific models [S1][S5].\n\n## Key findings\n- LoRA reduces the number of trainable parameters by 10,000 times and GPU memory requirements by 3 times compared to fine-tuning GPT-3 175B with Adam [S1].\n- Storing 100 adapted instances of a 175B parameter model requires approximately 354 GB of storage with LoRA, compared to roughly 35 TB for fully fine-tuned models [S5].\n- LoRA introduces no additional inference latency when low-rank decomposition matrices are absorbed back into the pre-trained weights [S1][S5].\n- The approach matches or outperforms full fine-tuning and baseline adaptation methods across RoBERTa, DeBERTa, GPT-2, and GPT-3 models [S1][S3][S4][S5].\n- LoRA demonstrates superior parameter scalability over prefix-tuning methods, which suffer performance degradation when scaling up special token counts [S3].\n\n## How it works\nLoRA freezes the pre-trained weight matrix $W \\in \\mathbb{R}^{d \\times d}$ and injects trainable rank decomposition matrices $A$ and $B$ into the layers of the Transformer architecture [S1]. During initialization, matrix $B$ is set to 0 ($B=0$) and matrix $A$ is initialized from a Gaussian distribution ($A = \\mathcal{N}(0, \\sigma^2)$) [S1]. Gradient updates are calculated solely for matrices $A$ and $B$, leaving the vast majority of pre-trained parameters frozen [S1][S5].\n\nTo eliminate inference latency during deployment, matrices $A$ and $B$ can be absorbed directly into the pre-trained weight matrix $W$ [S1][S5]. Alternatively, when inference latency is not critical, $A$ and $B$ can remain unmerged to dynamically select task-specific LoRA modules for different samples within a batch [S5].\n\n## Evidence and results\n- Evaluated on natural language understanding (NLU) benchmarks like GLUE using RoBERTa base (125M), RoBERTa large (355M), and DeBERTa XXL (1.5B) [S2][S5].\n- Evaluated on natural language generation (NLG) models using GPT-2 medium and large across datasets including E2E NLG Challenge, WebNLG, and DART [S4].\n- Evaluated on large-scale GPT-3 175B models using WikiSQL, SAMSum, and MultiNLI-matched datasets, matching or exceeding fine-tuning baselines [S3][S5].\n- Achieved high training throughput on NVIDIA Tesla V100 GPUs while dramatically cutting trainable parameters and memory footprints [S1][S5].\n\n## Limitations and open questions\n- It is not straightforward to batch inputs belonging to different tasks (each requiring different $A$ and $B$ matrices) in a single forward pass if $A$ and $B$ are merged into $W$ to eliminate inference latency [S5].\n- A full investigation into why prefix-tuning methods experience severe performance drops when scaling up special tokens (>256 for prefix-embedding, >32 for prefix-layer)—suspected to be caused by input distribution shifts away from pre-training data—remains an open question outside the scope of the study [S3].",
+    "sources": [
+      {
+        "n": 1,
+        "paper_title": "LoRA: Low-Rank Adaptation of Large Language Models",
+        "paper_id": "2106.09685",
+        "page_start": 1,
+        "page_end": 1,
+        "chunk_id": "2106.09685_dcd1d776_c0000"
+      },
+      {
+        "n": 2,
+        "paper_title": "LoRA: Low-Rank Adaptation of Large Language Models",
+        "paper_id": "2106.09685",
+        "page_start": 7,
+        "page_end": 7,
+        "chunk_id": "2106.09685_dcd1d776_c0018"
+      },
+      {
+        "n": 3,
+        "paper_title": "LoRA: Low-Rank Adaptation of Large Language Models",
+        "paper_id": "2106.09685",
+        "page_start": 8,
+        "page_end": 8,
+        "chunk_id": "2106.09685_dcd1d776_c0021"
+      },
+      {
+        "n": 4,
+        "paper_title": "LoRA: Low-Rank Adaptation of Large Language Models",
+        "paper_id": "2106.09685",
+        "page_start": 7,
+        "page_end": 7,
+        "chunk_id": "2106.09685_dcd1d776_c0019"
+      },
+      {
+        "n": 5,
+        "paper_title": "LoRA: Low-Rank Adaptation of Large Language Models",
+        "paper_id": "2106.09685",
+        "page_start": 5,
+        "page_end": 5,
+        "chunk_id": "2106.09685_dcd1d776_c0011"
+      }
+    ],
+    "passed_checks": true,
+    "checks": {
+      "All sections present": true,
+      "Citations point at retrieved excerpts": true,
+      "Every section cited or marked not covered": true
+    },
+    "citations": 5,
+    "invalid_citations": [],
+    "citation_precision": 1.0,
+    "sections_not_covered": [],
+    "sources_from_topic_paper": 5
+  },
+  {
+    "index": 9,
+    "paper_id": "2205.14135",
+    "topic": "FlashAttention for long-context training",
+    "run": {
+      "date": "2026-12-04",
+      "model": "gemini-3.5-flash",
+      "k": 5,
+      "rerank": true,
+      "rerank_pool": 40
+    },
+    "status": "success",
+    "seconds": 59.0,
+    "memo_file": "09-2205.14135.md",
+    "memo": "## Bottom line\nFlashAttention is an exact, IO-aware, memory-efficient attention implementation designed to accelerate Transformer training and scale context lengths on GPUs [S1][S2]. It trains GPT-2 with a 4K context length faster than Megatron-LM with a 1K context length while improving perplexity by 0.7 [S2][S4]. It also enables Transformers to achieve better-than-random performance for the first time on extreme long-context tasks like Path-X (16K sequence length) and Path-256 (64K sequence length) [S1][S2][S5].\n\n## Key findings\n- **Faster Training Speed:** FlashAttention trains BERT-large 15% faster than the MLPerf 1.1 record, trains GPT-2 up to 3x faster than HuggingFace and Megatron-LM baselines, and achieves a 2.4x average speedup on Long-Range Arena (LRA) tasks [S1][S4].\n- **Linear Memory Scaling:** Its memory footprint scales linearly with sequence length, making it both faster and more memory-efficient than standard attention up to 2K sequence length [S1][S2].\n- **Quality Gains via Longer Context:** Scaling sequence lengths improves model quality, delivering a 0.7 perplexity improvement on GPT-2 and 6.4 points of lift on long-document classification [S1][S2][S4].\n- **Extreme Context Capability:** FlashAttention produces the first Transformer models to achieve non-random accuracy on Path-X (16K context length) and Path-256 (64K context length using block-sparse FlashAttention) [S1][S5].\n- **Exact Attention Accuracy:** FlashAttention computes exact attention, yielding validation perplexity curves identical to standard baseline implementations like HuggingFace [S1][S3].\n\n## How it works\n- FlashAttention is an exact attention primitive designed around hardware IO-awareness for GPUs [S1].\n- It includes a block-sparse variant (Block-sparse FlashAttention) to scale runtime and memory linearly for sequence lengths up to 64K [S1][S2][S5].\n- Training is implemented using mixed-precision (FP16) execution [S3].\n- To handle long-context downstream tasks (Path-X and Path-256), models are pretrained on shorter sequence lengths (Path-64) for 200 epochs, after which positional embeddings are spatially upsampled gridwise before fine-tuning on the downstream task using linear warmup and cosine decay learning rates [S3][S5].\n\n## Evidence and results\n- **BERT-large Training:** Reaches target accuracy (72.0% masked language modeling) on Wikipedia in 17.4 minutes on 8 A100 GPUs, compared to 20.0 minutes for the Nvidia MLPerf 1.1 baseline (15% faster) [S2].\n- **GPT-2 Small on OpenWebText:** At 1K context length, FlashAttention trains in 2.7 days (1.7x speedup vs. Megatron-LM's 4.7 days) [S4]. At 4K context length, FlashAttention trains in 3.0 days (30% faster than Megatron-LM at 1K context) while improving validation perplexity from 18.2 to 17.6 [S4].\n- **LRA Benchmarks:** Achieves an average 2.4x geometric mean speedup for FlashAttention (2.8x for Block-sparse FlashAttention) over standard Transformer baselines, scoring 37.6 on ListOps, 63.9 on Text, 81.4 on Retrieval, 43.5 on Image, and 72.7 on Pathfinder (59.8 average vs. 59.3 baseline) [S4].\n- **Path-X and Path-256:** FlashAttention achieves 61.4% accuracy on Path-X (16K sequence length) compared to 7% (random chance) for baseline models [S5]. Block-sparse FlashAttention achieves 63.1% accuracy on Path-256 (64K sequence length) [S5].\n- **Runtime Scaling:** FlashAttention is up to 3x faster than standard attention across sequence lengths from 128 to 2K [S1][S2].\n\n## Limitations and open questions\n- **Speed Relative to Approximate Attention:** Beyond sequence lengths of 1K, some approximate attention methods (e.g., Linformer) start becoming faster than standard FlashAttention, though Block-sparse FlashAttention remains faster than all approximate methods tested [S1].\n- **Overfitting on Long Sequences:** Additional fine-tuning on Path-X beyond an extra 200 epochs leads to model overfitting [S3].\n- **Benchmark Task Characteristics:** Path-256 requires longer sequence lengths (64K) than Path-X (16K), but contains relatively shorter paths, making high accuracy easier to attain [S5].\n- **Baseline Precision Limitations:** Certain baseline attention methods could not be run with mixed precision during benchmarking due to instability (Performer) or lack of FP16 support (Local Attention) [S3].",
+    "sources": [
+      {
+        "n": 1,
+        "paper_title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+        "paper_id": "2205.14135",
+        "page_start": 3,
+        "page_end": 3,
+        "chunk_id": "2205.14135_dcd1d776_c0005"
+      },
+      {
+        "n": 2,
+        "paper_title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+        "paper_id": "2205.14135",
+        "page_start": 7,
+        "page_end": 7,
+        "chunk_id": "2205.14135_dcd1d776_c0018"
+      },
+      {
+        "n": 3,
+        "paper_title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+        "paper_id": "2205.14135",
+        "page_start": 27,
+        "page_end": 27,
+        "chunk_id": "2205.14135_dcd1d776_c0069"
+      },
+      {
+        "n": 4,
+        "paper_title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+        "paper_id": "2205.14135",
+        "page_start": 8,
+        "page_end": 8,
+        "chunk_id": "2205.14135_dcd1d776_c0021"
+      },
+      {
+        "n": 5,
+        "paper_title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+        "paper_id": "2205.14135",
+        "page_start": 9,
+        "page_end": 9,
+        "chunk_id": "2205.14135_dcd1d776_c0024"
+      }
+    ],
+    "passed_checks": true,
+    "checks": {
+      "All sections present": true,
+      "Citations point at retrieved excerpts": true,
+      "Every section cited or marked not covered": true
+    },
+    "citations": 5,
+    "invalid_citations": [],
+    "citation_precision": 1.0,
+    "sections_not_covered": [],
+    "sources_from_topic_paper": 5
+  },
+  {
+    "index": 10,
+    "paper_id": "2004.04906",
+    "topic": "Dense passage retrieval for open-domain question answering",
+    "run": {
+      "date": "2026-12-04",
+      "model": "gemini-3.5-flash",
+      "k": 5,
+      "rerank": true,
+      "rerank_pool": 40
+    },
+    "status": "success",
+    "seconds": 48.7,
+    "memo_file": "10-2004.04906.md",
+    "memo": "## Bottom line\nDense Passage Retrieval (DPR) replaces traditional sparse vector space models (such as TF-IDF or BM25) by using a dual-encoder framework to map questions and passages into low-dimensional continuous vectors [S1][S3]. Learned from a small number of questions and passages, DPR outperforms strong Lucene-BM25 systems by 9% to 19% absolute in top-20 passage retrieval accuracy [S1]. This dense retrieval approach enables a two-stage open-domain QA system to establish a new state-of-the-art on multiple open-domain QA benchmarks [S1][S5].\n\n## Key findings\n- DPR outperforms a strong Lucene-BM25 baseline by an absolute 9% to 19% in top-20 passage retrieval accuracy on open-domain QA benchmarks [S1].\n- Dense vector representations complement sparse vector methods by assigning high similarity scores to semantically relevant text pairs even without exact token matching [S4].\n- Structuring the corpus into fixed-length text passages performs better in both retrieval and final QA accuracy compared to using natural paragraphs [S3][S5].\n- Integrating DPR into an end-to-end open-domain QA framework establishes a new state-of-the-art across multiple benchmarks [S1].\n\n## How it works\n- **Two-stage QA framework**: An open-domain QA system first uses a retriever function to filter a large corpus down to a small set of $k$ candidate passages, which a machine reader then evaluates to extract the answer span [S1][S5].\n- **Dual-encoder architecture**: DPR uses a dense passage encoder $E_P(\\cdot)$ to map text passages into $d$-dimensional real-valued vectors and build an index for all passages in a continuous space [S3].\n- **Passage retrieval at scale**: Input questions are mapped into the same continuous space at run-time to efficiently retrieve the top-$k$ relevant passages (typically $k=20\\text{--}100$) from corpora containing millions of fixed-length passages [S3][S5].\n\n## Evidence and results\n- **Retrieval accuracy**: DPR demonstrates a 9% to 19% absolute accuracy improvement over Lucene-BM25 in top-20 passage retrieval across open-domain QA datasets [S1].\n- **Corpus scale**: The dense retriever was evaluated on indexing collections of up to 21 million text passages [S3].\n- **QA performance degradation context**: In conventional setups, failing to retrieve good contexts causes drastic performance drops, such as SQuAD v1.1 exact match scores dropping from above 80% to under 40% [S1].\n\n## Limitations and open questions\n- Historically, dense vector representations alone have been inferior to sparse vector methods, requiring specialized training architectures to be effective [S4].\n- Open-domain QA accuracy suffers from huge performance degradation when context retrieval is suboptimal, highlighting an ongoing dependency on retriever performance [S1].\n- The provided excerpts do not detail the exact training loss, optimization hyperparameters, or runtime latency numbers for indexing and search [S1][S3].",
+    "sources": [
+      {
+        "n": 1,
+        "paper_title": "Dense Passage Retrieval for Open-Domain Question Answering",
+        "paper_id": "2004.04906",
+        "page_start": 1,
+        "page_end": 1,
+        "chunk_id": "2004.04906_dcd1d776_c0000"
+      },
+      {
+        "n": 2,
+        "paper_title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+        "paper_id": "2312.10997",
+        "page_start": 19,
+        "page_end": 19,
+        "chunk_id": "2312.10997_dcd1d776_c0057"
+      },
+      {
+        "n": 3,
+        "paper_title": "Dense Passage Retrieval for Open-Domain Question Answering",
+        "paper_id": "2004.04906",
+        "page_start": 2,
+        "page_end": 2,
+        "chunk_id": "2004.04906_dcd1d776_c0004"
+      },
+      {
+        "n": 4,
+        "paper_title": "Dense Passage Retrieval for Open-Domain Question Answering",
+        "paper_id": "2004.04906",
+        "page_start": 9,
+        "page_end": 9,
+        "chunk_id": "2004.04906_dcd1d776_c0023"
+      },
+      {
+        "n": 5,
+        "paper_title": "Dense Passage Retrieval for Open-Domain Question Answering",
+        "paper_id": "2004.04906",
+        "page_start": 2,
+        "page_end": 2,
+        "chunk_id": "2004.04906_dcd1d776_c0003"
+      }
+    ],
+    "passed_checks": true,
+    "checks": {
+      "All sections present": true,
+      "Citations point at retrieved excerpts": true,
+      "Every section cited or marked not covered": true
+    },
+    "citations": 4,
+    "invalid_citations": [],
+    "citation_precision": 1.0,
+    "sections_not_covered": [],
+    "sources_from_topic_paper": 4
+  }
+]
