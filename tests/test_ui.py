@@ -265,14 +265,24 @@ def test_invalid_citation_warns_but_keeps_answer():
     assert '<a href="#t1-s1">S1</a>' in done and turn.memo
 
 
+def test_several_invalid_citations_use_plural_warning():
+    backend, _, _ = _backend(reply="Claim [S1]. Made-up claims [S7] and [S9].")
+    turn, snaps = _run(backend)
+    done = snaps[-1][1]
+    assert set(turn.invalid) == {7, 9}
+    assert "[S7], [S9], which are not among the retrieved excerpts" in done
+    assert "is not one of" not in done
+    assert 'href="#t1-s7"' not in done and 'href="#t1-s9"' not in done  # labels stay plain text
+
+
 def test_search_failure_is_reported():
     backend, calls, _ = _backend(search_error=RuntimeError("index <missing>"))
     turn, snaps = _run(backend)
     done = snaps[-1][1]
     assert turn.phase == "error" and calls["llm"] == 0
     assert "Search failed (RuntimeError): index &lt;missing&gt;" in done and "Sources" not in done
-
-
+    
+    
 def test_answer_failure_keeps_sources_visible():
     backend, _, _ = _backend(llm_error=MissingConfigError("No Gemini API key found."))
     turn, snaps = _run(backend)
