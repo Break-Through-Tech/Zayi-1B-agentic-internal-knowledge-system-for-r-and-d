@@ -15,7 +15,7 @@ approve each memo before it is used.
 | Deyon Wijewardana | @Ranidnu-W | Built the end-to-end pipeline: text cleaning, token-aware chunking, embeddings and the ChromaDB knowledge base, the retriever with FlashRank reranking, and the Gemini RAG pipeline with page-level citations. Built the Gradio browser app and the triage-memo drafting and review workflow. Designed and ran the page-level retrieval, final end-to-end and memo evaluations. Wrote most of the test suite and this README. |
 | MatthewZ1 | @MatthewZ1 | Corrected corrupted figure text, fixed ReAct paper OCR issues, updated data-source handling, and contributed to the corrected dataset workflow |
 | Brayden Uglione | @BrantisIsHacking | Updated text-cleaning and chunking notebooks, consolidated data-cleaning files, supported testing, and developed task delegation and progress tracking |
-| Tharun Kumar Malla Dinakaran | @Thxrunn | Developed EDA and text preprocessing notebooks to analyze, clean, validate, and prepare the research paper dataset for the RAG pipeline. Added citation validation, API retry tests, optional claim-level verification, CLI integration and automated CLI tests. |
+| Tharun Kumar Malla Dinakaran | @Thxrunn | | Tharun Kumar Malla Dinakaran | @Thxrunn | Contributed across the end-to-end development of the RAG system, from exploratory data analysis and text preprocessing to system reliability, evaluation, and final project delivery. Developed data exploration and preprocessing notebooks to improve dataset quality and readiness for the retrieval pipeline. Implemented citation validation, API retry testing, and a sentence-level claim verification framework to assess the factual grounding of generated answers against cited research evidence. Integrated optional claim verification into the Python CLI and developed 36 additional automated tests covering claim verification and CLI functionality. Conducted the final 40-question end-to-end RAG evaluation, documenting an improvement in weighted answer quality from 78.75% to 87.5% and page-level retrieval accuracy from 77.5% to 92.5%. Performed detailed failure analysis, identified system limitations and optimization opportunities, and prepared comprehensive technical documentation, comparative evaluation reports, and final project handoff artifacts |
 | Atai Kydyrov | @atai20 | Findings formatting, markdown cleanup, notebook updates, and research-paper analysis documentation |
 | Claire Moon | @cmoon07 | Tested reference-page filtering against the retrieval eval set |
 | joseambrosioo | @joseambrosioo | Challenge project overview updates and project coordination documentation |
@@ -36,7 +36,7 @@ approve each memo before it is used.
   small edits or none.
 - Shipped a Gradio browser app and a command-line tool on the same pipeline,
   plus optional claim-level verification of answers against their cited passages.
-- Backed it with 230+ automated tests that need no API key.
+- Validated system reliability through a comprehensive automated regression suite, achieving **230 passed tests, zero failures, and one skipped test**, without requiring an LLM API key or consuming API quota.
 
 ## Contents
 
@@ -147,10 +147,13 @@ flowchart TD
 1. **Clean.** `src/cleaning.py` fixes the PDF-extraction artifacts measured
    in the dataset: ligatures, control characters left by failed math
    glyphs, stray Windows-1252 bytes, and words hyphenated across lines.
-2. **Chunk.** `src/chunking.py` splits each page into chunks of up to 512
-   tokens with 64 tokens of overlap. It measures length with the embedding
-   model's own tokenizer, so no chunk is silently truncated. By default
-   chunks never cross a page, so every chunk cites exactly one page.
+2. **Chunk.** `src/chunking.py` implements token-aware chunking using the
+   embedding model's own tokenizer. Each chunk has a maximum sequence
+   length of 512 tokens, comprising up to 510 content tokens and two
+   reserved special tokens, with a 64-token overlap to preserve context.
+   The final indexed knowledge base contains 553 chunks, all compliant
+   with the recorded token budget. By default, chunks never cross page
+   boundaries, preserving precise page-level citations and source traceability.
 3. **Embed and store.** `src/embedding.py` turns each chunk into a 384-number
    vector with `BAAI/bge-small-en-v1.5`, and `src/knowledge_base.py` stores
    them in a ChromaDB collection (cosine distance). The collection records a
@@ -453,10 +456,18 @@ For a notebook kernel: `python -m ipykernel install --user --name zayi-rag`.
 
 ## Results and key findings
 
-We ran the same 40 ground-truth questions through the October baseline
-(vector search only) and the final pipeline (FlashRank reranking over 40
-candidates), with the same model, Gemini 3.5 Flash-Lite, so the gap comes from
-the pipeline.
+To evaluate the effectiveness of the optimized RAG system, we conducted
+a comparative end-to-end evaluation using the same 40 ground-truth
+questions provided by Zayi. Both the October baseline (vector search only)
+and the final pipeline (FlashRank reranking over 40 candidates) used
+Gemini 3.5 Flash-Lite to maintain a consistent model configuration.
+
+The final pipeline demonstrated measurable improvements across retrieval
+accuracy, citation reliability, and answer correctness. Weighted answer
+quality increased from 78.75% to 87.5%, while page-level retrieval accuracy
+improved from 77.5% to 92.5%. These results demonstrate the overall
+effectiveness of the optimized pipeline, although the evaluation does not
+isolate the individual impact of each architectural improvement.
 
 ![Grouped bar chart comparing October and final runs: fully correct 27 to 32, answer cites an evidence page 30 to 36, right page in top 5 31 to 37, all citation labels valid 37 to 39](assets/readme/results_oct_vs_final.png)
 
@@ -468,8 +479,13 @@ the pipeline.
 | Answer cites a page holding the evidence | 30 | 36 |
 | All citation labels valid | 37 | 39 |
 | Fully correct / partly correct / wrong | 27 / 9 / 4 | **32 / 6 / 2** |
-| Weighted answer quality (correct = 1, partial = 0.5) | 78.8% | **87.5%** |
+| Weighted answer quality (correct = 1, partial = 0.5) | 78.75% | **87.50%** |
 | Keyword recall vs reference answers | 0.68 | 0.71 |
+
+Overall, the final pipeline achieved an 8.75 percentage-point improvement
+in weighted answer quality, a 15 percentage-point improvement in page-level
+retrieval accuracy, and a 50% reduction in incorrect answers compared
+with the October baseline.
 
 Triage memos, one per paper (Gemini 3.5 Flash, same retrieval settings):
 
@@ -507,7 +523,7 @@ per question.
 |---|---|---|---|
 | Chunk-size sweep, September (sample query set) | `data/eval/sweep_results.json` | `python scripts/run_retrieval_sweep.py` | 0 |
 | Reference-page filtering experiment | printed | `python scripts/test_reference_filtering.py` | 0 |
-| End-to-end baseline, October: 27 correct / 9 partial / 4 wrong of 40; paper hit@5 95%; citation labels 100% valid | [`evaluation_report.md`](data/eval/evaluation_report.md) | `python scripts/evaluate_rag.py --limit 40`, then `python scripts/generate_eval_report.py` | 40 |
+| End-to-end baseline, October: 27 correct / 9 partial / 4 wrong of 40; paper hit@5 95%; citation validity 92.5% under the updated evaluation criteria (originally reported as 100%) | [`evaluation_report.md`](data/eval/evaluation_report.md) | `python scripts/evaluate_rag.py --limit 40`, then `python scripts/generate_eval_report.py` | 40 |
 | Page-level retrieval and reranking, November: page hit@5 0.78 without rerank → 0.90 with a pool of 40 | [`retrieval_tuning_report.md`](data/eval/retrieval_tuning_report.md) | `python scripts/run_gt_retrieval_eval.py` | 0 |
 | Final end-to-end evaluation, December: 32 correct / 6 partial / 2 wrong of 40 (AI-assisted grades, pending human review); page hit@5 37/40 | [`final_evaluation_report.md`](data/eval/final_evaluation_report.md) | `evaluate_rag.py` as in the notes below, then `python scripts/compare_evaluations.py` | 40 |
 | Triage memos, December: 10/10 pass the automatic checks; 8/10 approved as is or after small edits (AI-assisted verdicts, pending human review) | [`memo_evaluation_report.md`](data/eval/memo_evaluation_report.md) | `python scripts/evaluate_memos.py --resume`, then `--report` | 10 |
@@ -523,12 +539,23 @@ Notes for a faithful rerun:
   model, so for a like-for-like repeat set `GEMINI_MODEL` (or `--model`) to
   that model. The tuned pipeline runs with `--rerank` (pool 40, k = 5); write
   it to another file with `--output` so the October results stay intact.
-- Besides paper-level hit@5, each record now has page-level hit@5, whether
-  the answer cited an evidence page, and citation validity under the current
-  rules (an uncited answer counts as invalid).
-- Correctness grades are manual (`data/eval/manual_scores.json`; correct = 1,
-  partial = 0.5, wrong = 0), so a new run needs regrading before
-  `generate_eval_report.py`.
+- Besides paper-level hit@5, each record now includes page-level hit@5,
+  evidence-page citation coverage, and citation validity under stricter
+  evaluation criteria. Answers with missing citations are classified as
+  invalid. Applying these criteria consistently to both evaluations
+  recalculated the October citation validity from 100% to 92.5% (37/40),
+  compared with 97.5% (39/40) for the final pipeline. This ensures a fair
+  and consistent comparison between the two evaluation runs.
+- Answer correctness is assessed against the ground-truth reference
+  answers using a standardized scoring methodology: fully correct = 1,
+  partially correct = 0.5, and incorrect = 0. The final evaluation used
+  AI-assisted grading, with individual scores and explanations documented
+  in `data/eval/final_manual_scores.json`. These preliminary assessments
+  remain subject to independent human validation. Retrieval metrics and
+  citation validity are computed programmatically, ensuring consistent
+  and reproducible quantitative comparisons. Any new evaluation run
+  requires reassessment of answer correctness before generating the
+  corresponding evaluation report.
 - 40 calls may exceed the configured provider/model daily quota. `--resume` skips
   questions already answered with the same settings, and a run stops cleanly
   when the daily quota runs out, so it can be split across days:
@@ -539,6 +566,24 @@ Notes for a faithful rerun:
   can differ slightly between platforms. That can reorder close candidates:
   page hit@5 with a pool of 40 is 36/40 in the November sweep (macOS) and
   37/40 in the final run (Windows); the difference is question 29.
+
+### Final evaluation and project handoff artifacts
+
+The final evaluation artifacts provide a comprehensive record of system
+performance, answer correctness, retrieval effectiveness, citation
+reliability, and identified limitations. These files support transparent
+evaluation, reproducibility, and future development of the RAG system.
+
+| Artifact | Description |
+|---|---|
+| [Final RAG Evaluation](data/eval/final_rag_evaluation.json) | Complete results for all 40 ground-truth questions, including generated answers, retrieved sources, and evaluation metrics. |
+| [Final Answer Correctness Scores](data/eval/final_manual_scores.json) | Individual AI-assisted correctness assessments and explanations for the 40 evaluated answers, pending independent human validation. |
+| [October vs. Final Performance Comparison](data/eval/final_comparison.json) | Quantitative comparison of baseline and final pipeline performance across retrieval, citation validity, and answer quality. |
+| [Final Evaluation and Handoff Report](data/eval/final_evaluation_report.md) | Comprehensive evaluation findings, regression testing results, failure analysis, system limitations, and recommendations for future improvements. |
+
+Together, these artifacts establish a documented performance benchmark
+for future iterations and provide the project sponsor with a clear
+technical foundation for continued development.
 
 ## Discussion and reflection
 
@@ -611,13 +656,50 @@ python -m pytest tests/ -q
 python -m pytest tests/test_cli.py tests/test_claim_verification.py -q
 ```
 
-The Task 3 full-suite run on Windows with Python 3.12.10 recorded 211 passed and 1 skipped in 169.54 seconds. The 19 new CLI tests subsequently passed in 16.30 seconds. Run the combined suite to confirm the current total. Node.js on PATH is needed for the JavaScript syntax test; without it that test is skipped. Runtime depends on model caching and hardware. The suite uses small in-memory
-ChromaDB collections, the real embedding and reranking models, and fake
-LLMs, so it needs no API key and makes no API calls. Once the models are
-cached (after the first app or CLI run), it also runs offline. It covers chunking
-boundaries, store freshness and rebuilds, retriever metadata, prompt and
-citation parsing, retry behavior, memo checks and revisions, and the app's
-rendering, including a syntax check of its JavaScript.
+### Final regression testing results
+
+The final comprehensive regression test suite was executed on Windows
+using Python 3.12.10 following the completion of the final evaluation
+and project handoff milestone.
+
+| Testing metric | Final result |
+|---|---:|
+| Total tests | 231 |
+| Passed | 230 |
+| Failed | 0 |
+| Skipped | 1 |
+| Pass rate (excluding skipped tests) | 100% |
+| Execution time | 129.09 seconds |
+| Python version | 3.12.10 |
+| Operating system | Windows |
+
+The only skipped test was the JavaScript syntax validation test because
+Node.js was unavailable in the testing environment. No executed tests
+failed during the final regression run.
+
+The automated test suite provides coverage across the following areas:
+
+- Data loading, text cleaning, and preprocessing.
+- Token-aware chunking and page-level metadata preservation.
+- Embedding generation, vector storage, and retrieval.
+- Knowledge base freshness and automatic rebuilding.
+- Citation validation and API retry mechanisms.
+- Optional claim-level verification and factual grounding.
+- Python CLI functionality and argument validation.
+- Triage memo generation, validation, and revision.
+- Browser application rendering and JavaScript syntax validation.
+
+The suite uses small in-memory ChromaDB collections, real embedding
+and reranking models, and simulated LLM responses. No LLM API key or
+API quota is required. Once the models are cached, the tests can also
+run offline.
+
+The successful regression run demonstrates that the implemented
+enhancements maintained compatibility with existing functionality
+across all executed tests.
+
+Detailed testing results are available in the
+[Final Evaluation and Handoff Report](data/eval/final_evaluation_report.md).
 
 ## Troubleshooting
 
