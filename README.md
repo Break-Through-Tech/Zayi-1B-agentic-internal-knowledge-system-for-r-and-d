@@ -1,4 +1,6 @@
-# Agentic Internal Knowledge System for R&D
+# Zayi R&D Knowledge Assistant: Cited Answers and Triage Memos from Research Papers
+
+**Break Through Tech AI Studio, Fall 2026 · Challenge project built for and with [Zayi](#project-overview)**
 
 A local research assistant for Zayi's R&D engineers. It turns 10 curated ArXiv
 ML papers into a searchable knowledge base. From that base it answers
@@ -10,7 +12,7 @@ approve each memo before it is used.
 
 | Name | GitHub Handle | Contribution |
 |---|---|---|
-| Deyon Wijewardana | @Ranidnu-W | Core project implementation, token-aware chunking, embeddings, ChromaDB knowledge base, retrieval evaluation, collection lifecycle fixes, reranking work, and repo-level maintenance |
+| Deyon Wijewardana | @Ranidnu-W | Built the end-to-end pipeline: text cleaning, token-aware chunking, embeddings and the ChromaDB knowledge base, the retriever with FlashRank reranking, and the Gemini RAG pipeline with page-level citations. Built the Gradio browser app and the triage-memo drafting and review workflow. Designed and ran the page-level retrieval, final end-to-end and memo evaluations. Wrote most of the test suite and this README. |
 | MatthewZ1 | @MatthewZ1 | Corrected corrupted figure text, fixed ReAct paper OCR issues, updated data-source handling, and contributed to the corrected dataset workflow |
 | Brayden Uglione | @BrantisIsHacking | Updated text-cleaning and chunking notebooks, consolidated data-cleaning files, supported testing, and developed task delegation and progress tracking |
 | Tharun Kumar Malla Dinakaran | @Thxrunn | Developed EDA and text preprocessing notebooks to analyze, clean, validate, and prepare the research paper dataset for the RAG pipeline. Added citation validation, API retry tests, optional claim-level verification, CLI integration and automated CLI tests. |
@@ -23,29 +25,67 @@ approve each memo before it is used.
 
 ## 🎯 Project Highlights
 
-- End-to-end local pipeline: cleaned paper text → token-aware chunks →
-  `bge-small` embeddings in ChromaDB → FlashRank reranking → Gemini answers
-  with `[S1]`-style citations that point at specific paper pages.
-- Triage memos with a human-in-the-loop review step: five fixed sections,
-  automatic checks, then edit, revise with notes, or approve and download.
-- Browser app (Gradio) and command-line tool built on the same pipeline.
-- Measured retrieval: reranking 40 candidates finds a page holding the answer
-  in the top 5 for 36 of 40 ground-truth questions (31 without reranking).
-- Optional claim-level verification against cited passages, available through the CLI and Python API.
-- Automated tests covering retrieval, generation, citations, verification, retries, memos, UI and CLI (no LLM API key needed).
+- Built an end-to-end local RAG pipeline (cleaned paper text → token-aware
+  chunks → `bge-small` embeddings in ChromaDB → FlashRank reranking → Gemini)
+  whose answers cite the specific paper page behind each claim.
+- Raised fully correct answers on Zayi's 40 ground-truth questions from 27 to
+  32 against our October baseline, with the same model; the page holding the
+  answer now reaches the top 5 for 37 of 40 questions (was 31).
+- Delivered the triage memos the brief asked for, with a human-in-the-loop
+  review step: 10/10 drafts passed the automatic checks and 8/10 needed only
+  small edits or none.
+- Shipped a Gradio browser app and a command-line tool on the same pipeline,
+  plus optional claim-level verification of answers against their cited passages.
+- Backed it with 230+ automated tests that need no API key.
 
 ## Contents
 
+- [Project overview](#project-overview)
 - [Quickstart](#quickstart)
-- [How it works](#how-it-works)
+- [How it works](#how-it-works) and [why these tools](#why-these-tools)
 - [Module map](#module-map)
 - [Usage](#usage): [command line](#command-line), [browser app](#browser-app), [Python](#python)
 - [Configuration](#configuration)
+- [Data and exploration](#data-and-exploration), [Notebooks](#notebooks)
+- [Results and key findings](#results-and-key-findings)
 - [Evaluation and reproducing the numbers](#evaluation-and-reproducing-the-numbers)
+- [Discussion and reflection](#discussion-and-reflection)
+- [Next steps](#next-steps)
 - [Testing](#testing)
 - [Troubleshooting](#troubleshooting)
-- [Data](#data), [Notebooks](#notebooks), [Repository structure](#repository-structure)
+- [Repository structure](#repository-structure)
 - [Project context and status](#project-context-and-status)
+- [License](#license)
+
+## Project overview
+
+**Objective.** Zayi's R&D engineers read dense research PDFs to find
+architectural patterns they can use. Each useful claim has to be found,
+checked against the paper and written up by hand, which is slow. The brief
+asked for an internal knowledge system that drafts a structured, cited
+"triage memo" that the reviewing engineer barely has to correct.
+
+**Scope.** 10 curated ArXiv machine learning papers (218 pages, from the
+original RAG paper to LoRA and FlashAttention) and 40 ground-truth questions
+from Zayi, four per paper, with reference answers to measure against. The
+system runs locally on a laptop; only the answer-writing step calls an LLM API.
+
+**Goals.**
+1. Find the right passage and page, not just the right paper, for each question.
+2. Answer only from retrieved excerpts, with every claim cited to a page.
+3. Draft triage memos in a fixed structure, and keep a person in charge of
+   approving them.
+4. Measure all of this against Zayi's ground truth instead of judging by eye.
+
+**Motivation and business relevance.** For an R&D team, a wrong but
+confident summary is worse than none: it can steer an architecture decision.
+That is why the system is built around verifiable citations (every claim
+links to the page it came from) and a human approval step, rather than
+free-form chat. The time saved is in finding and drafting; the engineer keeps
+the final say. The same pipeline can take in Zayi's own internal documents
+in place of public papers: they enter as plain page-level text, so the
+pipeline could index internal documents the same way, which is where an
+internal knowledge system earns its keep.
 
 ## Quickstart
 
@@ -144,6 +184,18 @@ flowchart TD
 The pipeline is deliberately linear (no agent loop), so every step is
 testable on its own and every answer can be traced to its excerpts.
 
+### Why these tools
+
+| Choice | Why we picked it | What we compared it with |
+|---|---|---|
+| Chunks of 512 tokens, 64 overlap, one page each | The embedding model reads at most 512 tokens; word-sized chunks overflowed it (see [Data and exploration](#data-and-exploration)). One page per chunk makes page-level citations possible. | 256 and 384 tokens: neither beat 512 at getting the answer's page into the top 5 once reranking was on |
+| `BAAI/bge-small-en-v1.5` embeddings | Small enough to run on a laptop CPU, strong retrieval for its size, free and local | Chosen up front (sentence-transformers, per the advisor's stack); not benchmarked against other embedders |
+| ChromaDB | Local, persistent, no server to run; stores paper and page metadata next to each vector | Part of the advisor's suggested stack |
+| FlashRank cross-encoder reranking | Reads question and passage together, so it is far more precise than vector search; runs locally with no API calls, about 3 s per question | Vector search alone (October baseline) and rerank pools of 20, 40 and 80 candidates |
+| LangChain + Gemini (Flash-Lite for evaluation) | Advisor's suggested stack; a free tier was enough for development | OpenRouter is wired in as a fallback provider |
+| A linear pipeline instead of an agent loop | Every step can be tested on its own and every answer traced to its excerpts; a human reviewer handles revision | LangGraph self-correction was a stretch goal we left for later |
+| Hit@k, page hits and citation checks instead of ROUGE/BLEU | Exact word overlap rewards wording, not correctness; retrieval and citation checks are deterministic and need no API calls | ROUGE/BLEU, suggested in the brief |
+
 ## Module map
 
 | File | What it does | Main entry points |
@@ -168,6 +220,7 @@ testable on its own and every answer can be traced to its excerpts.
 | `scripts/test_reference_filtering.py` | Experiment: does dropping bibliography pages help retrieval? | |
 | `scripts/compare_evaluations.py` | October vs final comparison tables from saved results (no API calls) | |
 | `scripts/evaluate_memos.py` | Memo evaluation: one memo per paper, checks, citation precision, review verdicts | `--resume`, `--report` |
+| `scripts/make_readme_figures.py` | Regenerates the README figures from the data and saved results (no API calls) | |
 
 ## Usage
 
@@ -309,6 +362,141 @@ Pipeline defaults (in code):
 | LLM temperature | provider default | `src/rag.py` | Google recommends leaving Gemini 3 models at their default |
 | Retries | up to 4 attempts, exponential backoff | `src/rag.py` | Rate limits and 5xx only; daily quota and bad keys fail fast |
 
+## Data and exploration
+
+### Datasets
+
+| Dataset | Source | Size | Structure |
+|---|---|---|---|
+| `data/curated_papers_text.json` | Provided by Zayi: text extracted from 10 public ArXiv papers | 10 papers, 218 pages, about 123,000 words (0.8 MB) | One record per paper (`id`, `title`, `category`, `pdf_url`, `total_pages`) with a list of `pages` (`page_number`, `text`) |
+| `data/ground_truth_qa.json` | Provided by Zayi | 40 questions, 4 per paper | `question`, `ground_truth_answer`, `expected_section`, `key_keywords` |
+| `data/eval/ground_truth_pages.json` | Added by the team | 40 labels | The page(s) holding each answer's evidence, with a note per question |
+
+The papers span ten topics: RAG, a RAG survey, Self-RAG, Corrective RAG,
+ReAct agents, long-context use ("Lost in the Middle"), RAG evaluation
+(Ragas), LoRA, FlashAttention and dense passage retrieval. They range from 8
+to 34 pages.
+
+Other files under `data/`:
+
+- `curated_papers_text_corrected.json`: the same papers with corrupted
+  figure pages fixed (used automatically when present; see `src/data_io.py`)
+- `cleaned_papers_text.json`: cleaned per-page output from the preprocessing
+  notebook
+- `eval_queries_sample.json`: the smaller labeled query set used for the
+  September chunking sweep
+- `eval/`: evaluation outputs and reports
+
+### Preprocessing, cleaning and assumptions
+
+- **Source data is never modified.** Fixes go into separate files, so
+  `curated_papers_text.json` stays exactly as provided.
+- **Corrupted figure text repaired.** Three figure spans in the ReAct paper
+  came out of the PDF with a broken font encoding (every character shifted by
+  a constant). They were decoded and checked against images of the pages
+  (`notebooks/02_text_preprocessing.ipynb`).
+- **Extraction artifacts cleaned** (`src/cleaning.py`): ligatures, control
+  characters left by failed math glyphs, stray Windows-1252 bytes, and words
+  hyphenated across line breaks. Cleaning is deliberately conservative:
+  technical symbols and numbers are kept.
+- **Metadata kept on every chunk**: paper id, title, category and page, so any
+  answer can cite its page.
+- **Reference lists kept.** A teammate tested dropping everything after each
+  paper's References heading. It gave no measurable retrieval benefit, so the
+  extra preprocessing was not adopted.
+- **Assumptions:** the extracted text is in reading order, and tables are
+  flattened into plain text. The second one matters: one memo error (see
+  [Discussion](#discussion-and-reflection)) came from reading the wrong row of
+  a flattened table.
+
+### What exploration showed
+
+![Histogram of words per page: most pages hold 400 to 800 words, with a mean of 562; five pages exceed 1,000 words, four of them the RAG survey's reference list](assets/readme/eda_words_per_page.png)
+
+**Page length varies widely, so pages are not good retrieval units on their
+own.** Most pages hold 400–800 words (mean about 560), but some are short
+section ends and the longest are dense reference lists: four of the five
+pages over 1,000 words are the RAG survey's bibliography. This is why text is
+split into chunks rather than indexed one page at a time, and why each chunk
+still records its page.
+
+![Two histograms: 61 percent of 400-word chunks exceed the 512-token limit, while every final token-sized chunk fits](assets/readme/eda_chunk_tokens.png)
+
+**Word counts badly underestimate length in model tokens.** Our first
+chunks were 400 words with 80 words of overlap. Measured with the embedding
+model's tokenizer, 61% of them ran past its 512-token limit, and anything
+past the limit is cut off without a warning. Technical text (formulas,
+numbers, citations) splits into many tokens per word. Sizing chunks with the
+model's own tokenizer fixed it: the final 553 chunks all fit, the largest at
+510 tokens.
+
+Other findings that shaped the design:
+
+- **The right paper is easy; the right page is hard.** October's search found
+  the right paper in the top 5 for 38 of 40 questions but the right page for
+  only 31, so we labelled evidence pages and measured at page level from then on.
+- **Some questions don't name their paper.** "The paper" in one question
+  meant CRAG, but search went to the RAG survey. With ten related papers,
+  wording overlaps a lot.
+
+Figures are regenerated by `python scripts/make_readme_figures.py` (no API
+calls). The notebooks below hold the full exploration.
+
+## Notebooks
+
+- `notebooks/01_data_exploration.ipynb`: dataset inspection and EDA
+- `notebooks/02_text_preprocessing.ipynb`: cleaning and normalization
+- `notebooks/03_text_chunking.ipynb`: chunking experiments and statistics
+- `notebooks/04_knowledge_base.ipynb`: embedding, ChromaDB indexing, sample searches
+
+For a notebook kernel: `python -m ipykernel install --user --name zayi-rag`.
+
+## Results and key findings
+
+We ran the same 40 ground-truth questions through the October baseline
+(vector search only) and the final pipeline (FlashRank reranking over 40
+candidates), with the same model, Gemini 3.5 Flash-Lite, so the gap comes from
+the pipeline.
+
+![Grouped bar chart comparing October and final runs: fully correct 27 to 32, answer cites an evidence page 30 to 36, right page in top 5 31 to 37, all citation labels valid 37 to 39](assets/readme/results_oct_vs_final.png)
+
+| Metric (out of 40 questions) | October baseline | Final pipeline |
+|---|---:|---:|
+| Right paper in the top 5 | 38 | 39 |
+| Right **page** in the top 5 | 31 | 37 |
+| Right page ranked **first** | 11 | 23 |
+| Answer cites a page holding the evidence | 30 | 36 |
+| All citation labels valid | 37 | 39 |
+| Fully correct / partly correct / wrong | 27 / 9 / 4 | **32 / 6 / 2** |
+| Weighted answer quality (correct = 1, partial = 0.5) | 78.8% | **87.5%** |
+| Keyword recall vs reference answers | 0.68 | 0.71 |
+
+Triage memos, one per paper (Gemini 3.5 Flash, same retrieval settings):
+
+| Metric | Result |
+|---|---:|
+| Passed all three automatic checks | 10/10 |
+| Citation precision (cited sources that match a retrieved excerpt) | 47/47 |
+| Usable as is / after small edits / needs real changes | 4 / 4 / 2 |
+| First-pass approval rate (as is + small edits) | **8/10** |
+
+Key findings:
+
+1. **Retrieval decides answer quality.** When the right page was retrieved,
+   32 of 37 answers were fully correct; when it wasn't, none of the 3 were.
+2. **Reranking was the single biggest improvement.** It doubled how often the
+   answer's page came first (11 → 23) for about 3 seconds per question on a
+   laptop and no API calls.
+3. **Valid citations are not the same as correct claims.** Every memo passed
+   its automatic checks, yet one still quoted a wrong number. That is why the
+   human review step is part of the design, not an extra.
+
+Correctness grades and memo verdicts were an AI-assisted first pass and still
+need a human check; the retrieval and citation numbers are computed by script.
+Full reports: [final evaluation](data/eval/final_evaluation_report.md),
+[memo evaluation](data/eval/memo_evaluation_report.md),
+[retrieval tuning](data/eval/retrieval_tuning_report.md).
+
 ## Evaluation and reproducing the numbers
 
 The repository contains the evaluation inputs and scripts. For reproducibility, record the Git commit, Python version, installed dependencies (`python -m pip freeze`), corpus, provider/model, retrieval settings and verification setting. Dependencies use minimum versions rather than a fully pinned lockfile; generated answers and manual grades may vary across runs. The retrieval
@@ -352,6 +540,70 @@ Notes for a faithful rerun:
   page hit@5 with a pool of 40 is 36/40 in the November sweep (macOS) and
   37/40 in the final run (Windows); the difference is question 29.
 
+## Discussion and reflection
+
+**What worked, and why**
+
+- **Measuring the right thing.** Paper-level hit rates looked excellent (95%)
+  and hid the real problem. Labelling the evidence page for each question
+  showed where retrieval failed and made every later improvement measurable.
+- **Fixing chunk size at the source.** Counting chunk length in the embedding
+  model's own tokens removed a silent loss of text that word counts would
+  never have shown.
+- **Two-stage retrieval.** A fast but rough vector search for a shortlist,
+  then a precise cross-encoder to pick the best five, gave the largest gain
+  for the least cost.
+- **A simple, testable pipeline.** Keeping it linear, and testing every stage
+  with small in-memory stores and fake LLMs, let us change chunking,
+  retrieval and prompts quickly without breaking the app, and without
+  spending API quota on tests.
+- **Citations designed to be checked.** Excerpts are labelled `[S1]`–`[S5]`
+  (not `[1]`, which the papers already use for their own references), so
+  every label can be validated automatically and clicked through to its page.
+
+**What didn't work, and why**
+
+- **Answers split across chunks.** On two Ragas questions the right page was
+  found, but the formula's second step sat in the next chunk, so the answer
+  was incomplete.
+- **Questions that don't name their paper.** "The paper" meant CRAG, but
+  search went to the RAG survey. With ten closely related papers, ambiguous
+  wording sends retrieval to the wrong one.
+- **Ranking misses.** For two questions the evidence page never reached the
+  top 5, even with reranking.
+- **Checks that look at labels, not meaning.** The FlashAttention memo passed
+  every check yet reported 3.0 training days where the paper says 3.6: the
+  excerpt ended one table row too early. Label checks can't catch that; the
+  optional claim verifier can in principle, but we have not measured its
+  accuracy yet.
+- **API limits shaped the process.** The Gemini free tier allows about 20
+  requests a day, so a 40-question evaluation had to be spread across days.
+  We made the evaluation resumable instead of paying for more quota.
+- **Things we tried and dropped:** smaller chunks (256 and 384 tokens) did not
+  beat 512 once reranking was on; removing reference sections gave no
+  measurable benefit; ROUGE/BLEU were left out because they score wording,
+  not correctness.
+
+## Next steps
+
+1. **Finish the stretch goals.** Add LangGraph self-correction, so the system
+   retries retrieval or rewrites its draft when a check fails, alongside the
+   human review step that already exists.
+2. **Make it model-agnostic.** Prompts, retries and the evaluation were tuned
+   and measured on Gemini. OpenRouter already works as a fallback; next is a
+   provider-neutral setup that also covers local models, and running the same
+   40-question evaluation on several models to compare quality and cost.
+3. **Fix the failures we found:** fetch the neighbouring chunk with each hit,
+   ask which paper is meant (or filter by paper) when a question doesn't say,
+   and combine keyword and vector search for ranking misses.
+4. **Check meaning, not just labels.** Measure the claim verifier against
+   human judgments, then run it on memos before they reach the reviewer.
+5. **Human-grade the results.** Replace the AI-assisted grades and memo
+   verdicts with reviews by Zayi engineers, and grow the test set beyond 40
+   questions.
+6. **Scale to internal documents.** Load Zayi's own documents through the
+   same pipeline and test retrieval as the corpus grows.
+
 ## Testing
 
 ```bash
@@ -383,29 +635,6 @@ rendering, including a syntax check of its JavaScript.
 | Port 7860 in use | `python scripts/app.py --port 8000` |
 | Math shows as raw TeX in the app | KaTeX loads from a CDN; it needs an internet connection. |
 
-## Data
-
-The 10 papers are stored as page-level text under `data/`:
-
-- `curated_papers_text.json`: original extraction
-- `curated_papers_text_corrected.json`: with corrupted figure pages fixed by
-  OCR (used automatically when present; see `src/data_io.py`)
-- `cleaned_papers_text.json`: cleaned per-page output from the preprocessing
-  task
-- `ground_truth_qa.json`: the 40-question evaluation set
-- `eval_queries_sample.json`: the smaller labeled query set used for the
-  September sweep
-- `eval/`: evaluation outputs and reports
-
-## Notebooks
-
-- `notebooks/01_data_exploration.ipynb`: dataset inspection and EDA
-- `notebooks/02_text_preprocessing.ipynb`: cleaning and normalization
-- `notebooks/03_text_chunking.ipynb`: chunking experiments and statistics
-- `notebooks/04_knowledge_base.ipynb`: embedding, ChromaDB indexing, sample searches
-
-For a notebook kernel: `python -m ipykernel install --user --name zayi-rag`.
-
 ## Repository structure
 
 ```text
@@ -419,6 +648,7 @@ For a notebook kernel: `python -m ipykernel install --user --name zayi-rag`.
 ├── FindingsOnResearchPapers.md
 ├── Getting-Started-for-Fellows.md
 ├── assets/                       # app logo and background photo
+│   └── readme/                   # README figures (scripts/make_readme_figures.py)
 ├── data/
 │   ├── curated_papers_text.json
 │   ├── curated_papers_text_corrected.json
@@ -432,8 +662,11 @@ For a notebook kernel: `python -m ipykernel install --user --name zayi-rag`.
 ├── scripts/
 │   ├── app.py
 │   ├── ask.py
+│   ├── compare_evaluations.py
+│   ├── evaluate_memos.py
 │   ├── evaluate_rag.py
 │   ├── generate_eval_report.py
+│   ├── make_readme_figures.py
 │   ├── run_gt_retrieval_eval.py
 │   ├── run_rag.py
 │   ├── run_retrieval_sweep.py
@@ -466,7 +699,7 @@ For a notebook kernel: `python -m ipykernel install --user --name zayi-rag`.
 | September: data review, EDA, cleaning, chunking, embeddings + ChromaDB | Done |
 | October: retriever and baseline RAG pipeline, end-to-end evaluation | Done |
 | November: page-level retrieval eval, reranking, citation reliability, browser app, triage memos with review | Done |
-| November: final 40-question evaluation with the tuned pipeline | In progress |
+| December: final 40-question evaluation with the tuned pipeline, memo evaluation, project handoff | Done |
 
 Stretch goals from the project brief:
 
@@ -480,8 +713,12 @@ Stretch goals from the project brief:
 
 ## License
 
-This repository does not contain a license file. Confirm the appropriate
-license with the challenge advisor before any public distribution.
+This project was developed in partnership with Zayi as part of Break Through
+Tech AI Studio (Fall 2026). It is not released under an open-source license:
+the code and documentation are shared to document the team's work, and reuse
+beyond that requires permission from Zayi and the team. The papers in `data/`
+remain the work of their authors and are available on ArXiv; the app's
+background photo is credited above under its Unsplash License.
 
 ## References
 
